@@ -44,22 +44,31 @@ function parseUrl(value) {
   }
 }
 
-export async function fetchDeals() {
-  const primary = await readDeals(feedUrl);
-  return primary ?? readDeals(contentsUrl, 'application/vnd.github.raw+json');
+export async function fetchDeals(observe = () => {}) {
+  const primary = await readDeals(feedUrl, 'application/json', observe);
+  return primary ?? readDeals(contentsUrl, 'application/vnd.github.raw+json', observe);
 }
 
-async function readDeals(url, accept = 'application/json') {
+async function readDeals(url, accept, observe) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 3500);
   try {
     const response = await fetch(url, {
       headers: { Accept: accept, 'User-Agent': 'BuyWithWhy-Campaigns' },
       redirect: 'error',
-      signal: AbortSignal.timeout(3500),
-      cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 180, '300-599': 0 } },
+      signal: controller.signal,
     });
-    return response.ok ? normalizeDeals(await response.json()) : null;
-  } catch {
+    observe(String(response.status));
+    if (!response.ok) return null;
+    const feed = await response.json();
+    const deals = normalizeDeals(feed);
+    observe(`items${deals?.products.length ?? 0}.feed${Number.isFinite(Date.parse(feed?.updatedAt)) ? Date.parse(feed.updatedAt) : 0}.now${Date.now()}`);
+    return deals;
+  } catch (error) {
+    observe(error?.name ?? 'error');
     return null;
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
