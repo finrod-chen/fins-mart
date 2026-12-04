@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+export function getStaticPaths(){return [
+['about','關於','Fins Mart 提供選購條件與公開規格比較。'],
+['method','選品方法','先確認型號、變體、規格來源與推廣資格，再依買家需求評估。未實測不宣稱實測。'],
+['disclosure','聯盟揭露','未來本站可能包含聯盟連結，透過連結購買，我們可能取得佣金。'],
+['privacy','隱私','目前原型未接入分析工具；正式上線前將更新資料處理說明。'],
+['contact','聯絡','正式聯絡方式待確認。']
+].map(([info,title,body])=>({params:{info},props:{title,body}}));}
+const {title,body}=Astro.props;
+---
+<Base title={title} description={body}><h1>{title}</h1><p>{body}</p></Base>

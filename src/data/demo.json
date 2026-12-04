@@ -1,0 +1,52 @@
+[
+  {
+    "id": "demo-1",
+    "name": "夾式理線槽",
+    "demo": true
+  },
+  {
+    "id": "demo-2",
+    "name": "黏貼式理線槽",
+    "demo": true
+  },
+  {
+    "id": "demo-3",
+    "name": "桌下網籃",
+    "demo": true
+  },
+  {
+    "id": "demo-4",
+    "name": "排插固定架",
+    "demo": true
+  },
+  {
+    "id": "demo-5",
+    "name": "理線夾",
+    "demo": true
+  },
+  {
+    "id": "demo-6",
+    "name": "束線帶",
+    "demo": true
+  },
+  {
+    "id": "demo-7",
+    "name": "線材收納盒",
+    "demo": true
+  },
+  {
+    "id": "demo-8",
+    "name": "桌邊掛架",
+    "demo": true
+  },
+  {
+    "id": "demo-9",
+    "name": "桌下抽屜",
+    "demo": true
+  },
+  {
+    "id": "demo-10",
+    "name": "桌面增高架",
+    "demo": true
+  }
+]
