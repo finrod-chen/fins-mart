@@ -44,5 +44,13 @@ const { href, pageSlug, productId, platform, placement, test = false } = Astro.p
         test: test === 'true',
       },
     }));
+    if (test !== 'true' && pageSlug && productId && platform && placement &&
+        location.hostname === 'buywithwhy.finrod.xyz') {
+      const params = new URLSearchParams({ page: pageSlug, product: productId, platform, placement });
+      const endpoint = `/api/outbound?${params}`;
+      if (!navigator.sendBeacon(endpoint)) {
+        void fetch(endpoint, { method: 'POST', keepalive: true }).catch(() => {});
+      }
+    }
   }
 </script>
