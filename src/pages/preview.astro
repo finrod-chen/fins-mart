@@ -3,4 +3,24 @@ import Base from '../layouts/Base.astro';
 import ProductCard from '../components/ProductCard.astro';
 import demo from '../data/demo.json';
 ---
-<Base title="商品卡測試" description="僅供版型驗證" draft={true}><h1>商品卡版型測試</h1><p>以下十張卡皆非真實商品，不提供購買連結。</p><div class="cards">{demo.map(product=><ProductCard product={product}/>)}</div></Base>
+
+<Base title="商品卡測試" description="僅供版型驗證" draft={true}>
+  <h1>商品卡版型測試</h1>
+  <p>以下十張卡皆為測試資料。第一張卡的連結會開啟 example.com，用於驗證出站點擊。</p>
+  <p id="outbound-test-status" role="status">等待測試點擊</p>
+  <div class="cards">
+    {demo.map((product, index) => <ProductCard product={product} showTestLink={index === 0} />)}
+  </div>
+</Base>
+
+<script>
+  document.addEventListener('fins:outbound-click', (event) => {
+    if (!(event instanceof CustomEvent) || event.detail.test !== true) return;
+
+    const status = document.querySelector('#outbound-test-status');
+    if (!status) return;
+
+    const { page_slug, product_id, platform, placement } = event.detail;
+    status.textContent = `已收到測試點擊：${page_slug} / ${product_id} / ${platform} / ${placement}`;
+  });
+</script>
