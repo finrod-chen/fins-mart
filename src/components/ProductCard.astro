@@ -5,6 +5,9 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
 ---
 <article class="product-card">
   {product.demo && <small>測試資料・非實際商品</small>}
+  {product.image_url && (
+    <img class="product-image" src={product.image_url} alt="" width="480" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+  )}
   <h3>{product.name}</h3>
   {product.demo ? (
     <>
@@ -22,10 +25,13 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
         <div><strong>下單前確認</strong><p>{product.avoid_if}</p></div>
       </div>
       {product.specs && <dl>{Object.entries(product.specs).map(([label, value]) => <><dt>{label}</dt><dd>{String(value)}</dd></>)}</dl>}
-      <p class="product-meta">{product.source === 'coupang_search' ? '依酷澎商品標題整理，尺寸與變體以賣場為準。' : '依公開規格整理，未實測。'}更新日 <time datetime={product.reviewed_at}>{product.reviewed_at.slice(0, 10)}</time>。</p>
+      <p class="product-meta">
+        {product.source !== 'coupang_search' && '依公開規格整理，未實測。'}
+        更新日 <time datetime={product.reviewed_at}>{product.reviewed_at.slice(0, 10)}</time>。
+      </p>
       {product.spec_source_refs?.length > 0 && <ul>{product.spec_source_refs.map((href, index) => <li><a href={href}>規格來源 {index + 1}</a></li>)}</ul>}
       {visibleOffers.map(offer => <p class="product-cta"><OutboundLink href={offer.affiliate_url} pageSlug={pageSlug} productId={product.product_id} platform={offer.platform} placement="product_card">
-        到酷澎查看（另開分頁）
+        去看看
       </OutboundLink></p>)}
     </>
   )}
@@ -33,6 +39,7 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
 
 <style>
   .product-card { display: grid; align-content: start; gap: .85rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 1.15rem; background: var(--surface); }
+  .product-image { width: 100%; aspect-ratio: 2 / 1; max-height: 15rem; padding: .5rem; object-fit: contain; border-radius: .75rem; background: #fff; }
   .product-card h3 { font-family: var(--serif); font-size: clamp(1.15rem, 2.5vw, 1.45rem); }
   .product-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; padding-block: .95rem; border-block: 1px solid var(--line); }
   .product-details strong { color: var(--pine); font-size: .85rem; }
