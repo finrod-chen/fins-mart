@@ -5,6 +5,9 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
 ---
 <article class="product-card">
   {product.demo && <small>測試資料・非實際商品</small>}
+  {product.image_url && (
+    <img class="product-image" src={product.image_url} alt="" width="480" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+  )}
   <h3>{product.name}</h3>
   {product.demo ? (
     <>
@@ -36,6 +39,7 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
 
 <style>
   .product-card { display: grid; align-content: start; gap: .85rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 1.15rem; background: var(--surface); }
+  .product-image { width: 100%; aspect-ratio: 2 / 1; max-height: 15rem; padding: .5rem; object-fit: contain; border-radius: .75rem; background: #fff; }
   .product-card h3 { font-family: var(--serif); font-size: clamp(1.15rem, 2.5vw, 1.45rem); }
   .product-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; padding-block: .95rem; border-block: 1px solid var(--line); }
   .product-details strong { color: var(--pine); font-size: .85rem; }

@@ -7,6 +7,13 @@ function unique(rows,key){const seen=new Set();for(const row of rows){const id=k
 function required(row,keys){for(const k of keys)assert(typeof row[k]==='string' && row[k].trim(), 'Missing '+k);}
 const ids=unique(products,p=>p.product_id);
 for (const p of products) {
+  if (p.image_url !== undefined) {
+    const url = new URL(p.image_url);
+    const isCdnImage = /^[a-z0-9-]+\.coupangcdn\.com$/.test(url.hostname) && url.pathname.startsWith('/image/');
+    const isPartnerImage = url.hostname === 'ads-partners.tw.coupang.com' && /^\/image\d*\//.test(url.pathname);
+    assert(p.source === 'coupang_search' && typeof p.image_url === 'string' && url.protocol === 'https:' &&
+      !url.username && !url.password && !url.port && (isCdnImage || isPartnerImage), 'Invalid Coupang product image URL');
+  }
   assert(p.category === undefined || categoryIds.has(p.category), 'Invalid product category');
   assert(p.topic === undefined || (p.topic === 'desk-organization' && p.category === 'home'), 'Invalid product topic');
   required(p, ['product_id', 'name', 'suitable_for', 'avoid_if', 'reviewed_at']);
