@@ -1,0 +1,48 @@
+---
+interface Props {
+  href: string;
+  pageSlug: string;
+  productId: string;
+  platform: string;
+  placement: string;
+  test?: boolean;
+}
+
+const { href, pageSlug, productId, platform, placement, test = false } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel={test ? 'noopener noreferrer' : 'sponsored noopener noreferrer'}
+  data-fins-outbound
+  data-page-slug={pageSlug}
+  data-product-id={productId}
+  data-platform={platform}
+  data-placement={placement}
+  data-test={String(test)}
+><slot /></a>
+
+<script>
+  document.addEventListener('click', recordOutbound);
+  document.addEventListener('auxclick', recordOutbound);
+
+  function recordOutbound(event: MouseEvent) {
+    if (event.defaultPrevented || event.button !== (event.type === 'auxclick' ? 1 : 0)) return;
+    const target = event.target instanceof Element
+      ? event.target.closest<HTMLAnchorElement>('a[data-fins-outbound]')
+      : null;
+    if (!target) return;
+
+    const { pageSlug, productId, platform, placement, test } = target.dataset;
+    document.dispatchEvent(new CustomEvent('fins:outbound-click', {
+      detail: {
+        page_slug: pageSlug,
+        product_id: productId,
+        platform,
+        placement,
+        test: test === 'true',
+      },
+    }));
+  }
+</script>
