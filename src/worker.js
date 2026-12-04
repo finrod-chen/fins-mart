@@ -1,5 +1,6 @@
 import catalog from './data/catalog.json';
 import { categories, productCategory } from './data/categories.js';
+import { dealsPageSlug, dealsPath, fetchDeals, renderDealsPage } from './lib/coupang-deals.js';
 
 const productionHost = 'buywithwhy.finrod.xyz';
 const allowedTopics = new Set(categories.map(category => `topics/${category.id}`));
@@ -10,8 +11,12 @@ const visibleOffers = new Set(
 const catalogProducts = new Map(catalog.products.map(product => [product.product_id, product]));
 
 export default {
-  fetch(request, env) {
+  async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === dealsPath && request.method === 'GET') {
+      const page = await env.ASSETS.fetch(new Request(url));
+      return page.ok ? renderDealsPage(page, await fetchDeals()) : page;
+    }
     if (url.pathname !== '/api/outbound') {
       return env.ASSETS.fetch(request);
     }
@@ -30,7 +35,10 @@ export default {
     const fitsCategory = product && allowedTopics.has(page) && page === `topics/${productCategory(product)}`;
     const fitsDesk = product && page === 'topics/desk-organization' &&
       (!product.category || product.topic === 'desk-organization');
-    if ((!fitsCategory && !fitsDesk) || !visibleOffers.has(`${id}:${platform}`) || placement !== 'product_card') {
+    const isCatalogClick = (fitsCategory || fitsDesk) && visibleOffers.has(`${id}:${platform}`) && placement === 'product_card';
+    const isDealClick = page === dealsPageSlug && placement === 'deal_card' && platform === 'coupang' &&
+      (await fetchDeals())?.products.some(product => product.id === id);
+    if (!isCatalogClick && !isDealClick) {
       return new Response(null, { status: 400 });
     }
     const eventType = request.headers.get('X-BWW-Test') === '1' ? 'qa' : 'outbound';

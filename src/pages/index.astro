@@ -22,6 +22,14 @@ import { categories } from '../data/categories.js';
     />
   </section>
 
+  <section class="campaign-strip" aria-labelledby="special-title">
+    <div>
+      <h2 id="special-title">酷澎每日特價</h2>
+      <p>查看 Goldbox 當期商品與更新時間。</p>
+    </div>
+    <a href="/specials/coupang/" class="button-link">逛酷澎專題 <span aria-hidden="true">↗</span></a>
+  </section>
+
   <section id="categories" class="guide-section" aria-labelledby="category-title">
     <div class="section-header">
       <h2 id="category-title">按品類探索</h2>
@@ -73,6 +81,8 @@ import { categories } from '../data/categories.js';
   .guide-links { display: grid; border-top: 1px solid var(--line); }
   .guide-links a { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-block: 1rem; font-weight: 650; text-decoration: none; }
   .guide-links a:hover span:first-child { text-decoration: underline; }
+  .campaign-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.7rem, 6vw, 4rem); padding: clamp(1.35rem, 4vw, 2.25rem); border-radius: 1.15rem; background: #efe3d1; }
+  .campaign-strip p { color: var(--soft-ink); margin-top: .35rem; }
   @media (max-width: 47rem) {
     .hero { grid-template-columns: 1fr; border-radius: 1.35rem; }
     .hero-photo { min-height: 0; aspect-ratio: 3 / 2; }
