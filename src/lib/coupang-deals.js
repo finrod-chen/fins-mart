@@ -1,6 +1,7 @@
 export const dealsPath = '/specials/coupang/';
 export const dealsPageSlug = 'specials/coupang';
 const feedUrl = 'https://raw.githubusercontent.com/finrod-chen/fins-profolio/main/src/data/recommends.json';
+const contentsUrl = 'https://api.github.com/repos/finrod-chen/fins-profolio/contents/src/data/recommends.json?ref=main';
 const day = 86_400_000;
 const hour = 3_600_000;
 
@@ -44,10 +45,16 @@ function parseUrl(value) {
 }
 
 export async function fetchDeals() {
+  const primary = await readDeals(feedUrl);
+  return primary ?? readDeals(contentsUrl, 'application/vnd.github.raw+json');
+}
+
+async function readDeals(url, accept = 'application/json') {
   try {
-    const response = await fetch(feedUrl, {
+    const response = await fetch(url, {
+      headers: { Accept: accept, 'User-Agent': 'BuyWithWhy-Campaigns' },
       redirect: 'error',
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(3500),
       cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 180, '300-599': 0 } },
     });
     return response.ok ? normalizeDeals(await response.json()) : null;
