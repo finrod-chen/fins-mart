@@ -14,7 +14,8 @@ const path = Astro.url.pathname;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | Fins Mart</title>
+    <title>{title} | 敗有理 Buy With Why</title>
+    <link rel="icon" type="image/svg+xml" href="/brand/buy-with-why-mark.svg" />
     <meta name="description" content={description} />
     <meta name="robots" content={indexable ? 'index,follow' : 'noindex,follow'} />
     {canonical && <link rel="canonical" href={canonical} />}
@@ -23,7 +24,9 @@ const path = Astro.url.pathname;
     <a class="skip-link" href="#main-content">跳到主要內容</a>
     <header class="site-header">
       <div class="shell header-inner">
-        <a class="wordmark" href="/" aria-label="Fins Mart 首頁">Fins<span>Mart</span><span class="wordmark-dot" aria-hidden="true">.</span></a>
+        <a class="wordmark" href="/" aria-label="敗有理 Buy With Why 首頁">
+          <img src="/brand/buy-with-why.svg" width="238" height="80" alt="" />
+        </a>
         <nav aria-label="主選單">
           {categories.map(category => (
             <a href={`/topics/${category.id}/`} aria-current={path === `/topics/${category.id}/` ? 'page' : undefined}>{category.name}</a>
@@ -39,7 +42,9 @@ const path = Astro.url.pathname;
 
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a href="/" class="wordmark" aria-label="Fins Mart 首頁">Fins<span>Mart</span><span class="wordmark-dot" aria-hidden="true">.</span></a>
+        <a class="wordmark" href="/" aria-label="敗有理 Buy With Why 首頁">
+          <img src="/brand/buy-with-why.svg" width="238" height="80" alt="" />
+        </a>
         <nav aria-label="網站資訊">
           <a href="/about/">關於</a>
           <a href="/disclosure/">聯盟揭露</a>

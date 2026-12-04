@@ -1,4 +1,4 @@
-# Fins Mart
+# 敗有理 Buy With Why
 Astro 靜態站 Phase 1 原型。Node 22；npm ci；npm run dev；npm run build。
 Cloudflare Workers Builds 跟隨 main，使用 `npm run build` 並部署 `dist/`。目前全站預設 noindex，兩篇選購文維持草稿。`/preview/` 使用測試商品及測試出站連結。
 
