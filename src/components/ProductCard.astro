@@ -1,10 +1,30 @@
 ---
 import OutboundLink from './OutboundLink.astro';
-const { product, showTestLink = false } = Astro.props;
+const { product, offers = [], showTestLink = false, pageSlug = 'preview' } = Astro.props;
+const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable');
 ---
-<article><small>測試資料・非實際商品</small><h3>{product.name}</h3><p>購買前確認尺寸、安裝方式及材質限制。</p><p>尚無已查核商品或分潤連結。</p>  {showTestLink && (
-    <OutboundLink href="https://example.com/" pageSlug="preview" productId={product.id} platform="test" placement="product_card" test>
-      測試出站點擊（另開分頁）
-    </OutboundLink>
+<article>
+  {product.demo && <small>測試資料・非實際商品</small>}
+  <h3>{product.name}</h3>
+  {product.demo ? (
+    <>
+      <p>購買前確認尺寸、安裝方式及材質限制。</p>
+      <p>尚無已查核商品或分潤連結。</p>
+      {showTestLink && <OutboundLink href="https://example.com/" pageSlug={pageSlug} productId={product.id} platform="test" placement="product_card" test>
+        測試出站點擊（另開分頁）
+      </OutboundLink>}
+    </>
+  ) : (
+    <>
+      <p>{product.brand} {product.model} · {product.variant}</p>
+      <p>{product.suitable_for}</p>
+      <p>{product.avoid_if}</p>
+      <dl>{Object.entries(product.specs).map(([label, value]) => <><dt>{label}</dt><dd>{String(value)}</dd></>)}</dl>
+      <p>依公開規格整理，未實測。查核日 <time datetime={product.reviewed_at}>{product.reviewed_at.slice(0, 10)}</time>。</p>
+      <ul>{product.spec_source_refs.map((href, index) => <li><a href={href}>規格來源 {index + 1}</a></li>)}</ul>
+      {visibleOffers.map(offer => <p><OutboundLink href={offer.affiliate_url} pageSlug={pageSlug} productId={product.product_id} platform={offer.platform} placement="product_card">
+        到酷澎查看（另開分頁）
+      </OutboundLink></p>)}
+    </>
   )}
 </article>
