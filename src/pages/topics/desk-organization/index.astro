@@ -1,4 +1,23 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import catalog from '../../../data/catalog.json';
 ---
-<Base title="租屋與小空間桌面收納" description="免打孔桌下收納的尺寸與安裝選購指南。"><a href="/">首頁</a><h1>租屋與小空間桌面收納</h1><p>依桌板厚度、橫樑位置與拆卸限制選擇。</p><div class="cards"><article><h2>3 公分桌板怎麼選理線槽？</h2><a href="/guides/desk-clamp-30mm/">閱讀指南</a></article><article><h2>夾式與黏貼式比較</h2><a href="/compare/clamp-vs-adhesive/">閱讀比較</a></article></div></Base>
+<Base title="租屋與小空間桌面收納" description="免打孔桌下收納的尺寸與安裝選購指南。">
+  <a href="/">首頁</a>
+  <h1>租屋與小空間桌面收納</h1>
+  <p>依桌板厚度、橫樑位置與拆卸限制選擇。</p>
+  <div class="cards">
+    <article><h2>3 公分桌板怎麼選理線槽？</h2><a href="/guides/desk-clamp-30mm/">閱讀指南</a></article>
+    <article><h2>夾式與黏貼式比較</h2><a href="/compare/clamp-vs-adhesive/">閱讀比較</a></article>
+  </div>
+  {catalog.products.length > 0 && (
+    <section>
+      <h2>桌面理線商品</h2>
+      {catalog.offers.some(offer => offer.availability !== 'unavailable') && <p>本頁含聯盟連結，透過連結購買，我們可能取得佣金。<a href="/disclosure/">聯盟揭露</a></p>}
+      <div class="cards">
+        {catalog.products.map(product => <ProductCard product={product} offers={catalog.offers.filter(offer => offer.product_id === product.product_id)} pageSlug="topics/desk-organization" />)}
+      </div>
+    </section>
+  )}
+</Base>
