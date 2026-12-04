@@ -41,6 +41,9 @@ import { categories } from '../data/categories.js';
   <section class="guide-section" aria-labelledby="guide-title">
     <div class="section-header"><h2 id="guide-title">近期選購指南</h2></div>
     <div class="guide-links">
+      {categories.flatMap(({ guide }) => guide ? (
+        <a href={guide.href}><span>{guide.title}</span><span aria-hidden="true">↗</span></a>
+      ) : [])}
       <a href="/guides/desk-clamp-30mm/"><span>3 公分桌板能裝夾式理線槽嗎？</span><span aria-hidden="true">↗</span></a>
       <a href="/compare/clamp-vs-adhesive/"><span>夾式與黏貼式理線槽怎麼選？</span><span aria-hidden="true">↗</span></a>
     </div>

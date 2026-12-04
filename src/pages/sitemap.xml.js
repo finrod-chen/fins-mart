@@ -4,6 +4,7 @@ import { categories } from '../data/categories.js';
 const paths = [
   '/',
   ...categories.map(category => `/topics/${category.id}/`),
+  ...categories.flatMap(({ guide }) => guide ? [guide.href] : []),
   '/topics/desk-organization/',
   '/about/',
   '/method/',
