@@ -6,6 +6,8 @@ const paths = [
   ...categories.map(category => `/topics/${category.id}/`),
   ...categories.flatMap(({ guide }) => guide ? [guide.href] : []),
   '/topics/desk-organization/',
+  '/guides/desk-clamp-30mm/',
+  '/compare/clamp-vs-adhesive/',
   '/about/',
   '/method/',
   '/disclosure/',

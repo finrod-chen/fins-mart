@@ -3,5 +3,5 @@ export function canIndex(site, draft = false) {
     && import.meta.env.PUBLIC_ENABLE_INDEXING === 'true'
     && Boolean(site)
     && !draft
-    && import.meta.env.PUBLIC_CF_PAGES_BRANCH === 'main';
+    && import.meta.env.PUBLIC_RELEASE_BRANCH === 'main';
 }

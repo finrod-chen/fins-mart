@@ -4,7 +4,7 @@ export function getStaticPaths(){return [
 ['about','關於','敗有理 Buy With Why 整理食品、3C 與家居用品的選購條件。從成分、相容性、尺寸和使用情境出發，找出下單前值得比較的資訊。'],
 ['method','選品方法','先確認型號、變體、規格來源與推廣資格，再依買家需求評估。未實測不宣稱實測。'],
 ['disclosure','聯盟揭露','本站部分頁面包含酷澎聯盟連結。若你透過這些連結購買，本站可能取得佣金。'],
-['privacy','隱私','目前原型未接入分析工具；正式上線前將更新資料處理說明。'],
+['privacy','隱私','為了解商品連結的使用情形，本站以 Cloudflare Analytics Engine 記錄出站事件的頁面、商品、平台與連結位置。本站的這項分析不使用分析 Cookie，也不在事件資料集中儲存 IP 位址。點擊後，外部賣場依其隱私政策處理資料。'],
 ['contact','聯絡','正式聯絡方式待確認。']
 ].map(([info,title,body])=>({params:{info},props:{title,body}}));}
 const {title,body}=Astro.props;
