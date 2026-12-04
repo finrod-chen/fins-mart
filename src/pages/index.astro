@@ -1,52 +1,48 @@
 ---
 import Base from '../layouts/Base.astro';
+import { categories } from '../data/categories.js';
 ---
-<Base title="買之前，先搞懂" description="從尺寸、安裝限制與使用情境出發的選購指南。" wide>
+<Base title="買之前，先搞懂" description="食品、3C、家居的分類選購指南。從規格、成分、尺寸與使用情境出發，弄清楚買前要比較什麼。" wide>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="hero-topic">租屋與小空間 · 桌面收納</p>
+      <p class="hero-topic">食品 · 3C · 家居</p>
       <h1 id="hero-title">買之前，<br /><span>先搞懂。</span></h1>
-      <p class="hero-description">從桌板尺寸、安裝限制到日常使用，找到適合自己桌面的收納方式。</p>
-      <a href="/topics/desk-organization/" class="button-link">探索桌面收納 <span aria-hidden="true">↗</span></a>
+      <p class="hero-description">成分怎麼看、配件能不能用、尺寸放不放得下。從你的需求出發，把買前要確認的事弄清楚。</p>
+      <a href="#categories" class="button-link">探索選購分類 <span aria-hidden="true">↓</span></a>
     </div>
     <img
       class="hero-photo"
-      src="/images/desk-editorial.webp"
-      srcset="/images/desk-editorial-768.webp 768w, /images/desk-editorial.webp 1536w"
+      src="/images/shopping-editorial.webp"
+      srcset="/images/shopping-editorial-768.webp 768w, /images/shopping-editorial.webp 1536w"
       sizes="(max-width: 47rem) calc(100vw - 2rem), (max-width: 78rem) 54vw, 41rem"
       width="1536"
       height="1024"
       fetchpriority="high"
-      alt="午後自然光下的淺木色桌面，放著檯燈、筆電與小盆栽"
+      alt="食品包裝、充電配件與木質收納盒的選購情境"
     />
   </section>
 
-  <section class="guide-section" aria-labelledby="guide-title">
+  <section id="categories" class="guide-section" aria-labelledby="category-title">
     <div class="section-header">
-      <div>
-        <h2 id="guide-title">從你的桌面問題開始</h2>
-        <p>先確認安裝條件，再看有哪些做法和商品。</p>
-      </div>
+      <h2 id="category-title">按品類探索</h2>
     </div>
     <div class="entry-grid">
-      <a class="entry entry--sage" href="/guides/desk-clamp-30mm/">
-        <span class="entry-type">尺寸指南</span>
-        <h3>3 公分桌板<br />能裝夾式理線槽嗎？</h3>
-        <p>量夾距、橫樑空間和排插高度。</p>
-        <span class="entry-action">閱讀指南 <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="entry entry--sand" href="/compare/clamp-vs-adhesive/">
-        <span class="entry-type">安裝比較</span>
-        <h3>夾式和黏貼式<br />怎麼選？</h3>
-        <p>比較承重、拆卸與桌板表面限制。</p>
-        <span class="entry-action">比較做法 <span aria-hidden="true">↗</span></span>
-      </a>
-      <a class="entry entry--pine" href="/topics/desk-organization/#products">
-        <span class="entry-type">商品整理</span>
-        <h3>找適合的<br />桌面理線用品</h3>
-        <p>看看使用情境與下單前要確認的條件。</p>
-        <span class="entry-action">查看商品 <span aria-hidden="true">↗</span></span>
-      </a>
+      {categories.map(category => (
+        <a class:list={['entry', `entry--${category.color}`]} href={`/topics/${category.id}/`}>
+          <span class="entry-type">{category.name}</span>
+          <h3>{category.title}</h3>
+          <p>{category.description}</p>
+          <span class="entry-action">開始選購 <span aria-hidden="true">↗</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="guide-section" aria-labelledby="guide-title">
+    <div class="section-header"><h2 id="guide-title">近期選購指南</h2></div>
+    <div class="guide-links">
+      <a href="/guides/desk-clamp-30mm/"><span>3 公分桌板能裝夾式理線槽嗎？</span><span aria-hidden="true">↗</span></a>
+      <a href="/compare/clamp-vs-adhesive/"><span>夾式與黏貼式理線槽怎麼選？</span><span aria-hidden="true">↗</span></a>
     </div>
   </section>
 </Base>
@@ -66,16 +62,18 @@ import Base from '../layouts/Base.astro';
   .entry:hover .entry-action { text-decoration: underline; }
   .entry--sage { background: #e4ebdc; }
   .entry--sand { background: #efe4d5; }
-  .entry--pine, .entry--pine:hover { background: var(--pine); color: var(--surface); }
+  .entry--blue { background: #dfe9ec; }
   .entry-type { font-size: .76rem; font-weight: 700; letter-spacing: .09em; }
   .entry h3 { font: 700 clamp(1.25rem, 2.4vw, 1.85rem)/1.40 var(--serif); }
   .entry p { font-size: .89rem; }
   .entry-action { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 750; margin-top: .6rem; }
+  .guide-links { display: grid; border-top: 1px solid var(--line); }
+  .guide-links a { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-block: 1rem; font-weight: 650; text-decoration: none; }
+  .guide-links a:hover span:first-child { text-decoration: underline; }
   @media (max-width: 47rem) {
     .hero { grid-template-columns: 1fr; border-radius: 1.35rem; }
     .hero-photo { min-height: 0; aspect-ratio: 3 / 2; }
     .entry-grid { grid-template-columns: 1fr; }
     .entry { min-height: auto; }
-    .entry h3 br { display: none; }
   }
 </style>

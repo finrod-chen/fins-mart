@@ -1,7 +1,9 @@
 import { canIndex } from '../lib/indexing.js';
+import { categories } from '../data/categories.js';
 
 const paths = [
   '/',
+  ...categories.map(category => `/topics/${category.id}/`),
   '/topics/desk-organization/',
   '/about/',
   '/method/',
