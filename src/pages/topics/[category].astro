@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import CatalogSection from '../../components/CatalogSection.astro';
+import catalog from '../../data/catalog.json';
+import { categories, productCategory } from '../../data/categories.js';
+
+export function getStaticPaths() {
+  return categories.map(category => ({
+    params: { category: category.id },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const products = catalog.products.filter(product => productCategory(product) === category.id);
+---
+
+<Base title={`${category.name}選購`} description={category.description} wide>
+  <nav class="breadcrumb" aria-label="頁面位置"><a href="/">首頁</a><span aria-hidden="true">/</span><span aria-current="page">{category.name}</span></nav>
+  <section class:list={['category-heading', `category-heading--${category.color}`]} aria-labelledby="category-title">
+    <p>{category.name}選購</p>
+    <h1 id="category-title">{category.title}</h1>
+    <p>{category.description}</p>
+    {category.id === 'home' && <a href="/topics/desk-organization/" class="button-link">探索桌面收納 <span aria-hidden="true">↗</span></a>}
+  </section>
+  <section aria-labelledby="checklist-title" class="checklist">
+    <div class="section-header"><h2 id="checklist-title">購買前先確認</h2></div>
+    <div class="cards">
+      {category.checks.map(([question, answer]) => (
+        <article><h3>{question}</h3><p>{answer}</p></article>
+      ))}
+    </div>
+  </section>
+  {products.length > 0 && <CatalogSection products={products} pageSlug={`topics/${category.id}`} title={`${category.name}商品`} />}
+</Base>
+
+<style>
+  .breadcrumb { display: flex; gap: .65rem; margin-bottom: 1.15rem; font-size: .85rem; color: var(--soft-ink); }
+  .category-heading { border-radius: 1.75rem; padding: clamp(1.7rem, 6vw, 4.25rem); }
+  .category-heading--sage { background: #e3eadc; }
+  .category-heading--sand { background: #f0e3d0; }
+  .category-heading--blue { background: #dfe9ec; }
+  .category-heading p { margin-block: .5rem .9rem; max-width: 34rem; color: var(--soft-ink); }
+  .category-heading p:first-child { font-weight: 700; font-size: .86rem; }
+  .category-heading .button-link { margin-top: .35rem; }
+  .checklist { margin-top: clamp(2.8rem, 6vw, 4.8rem); }
+  .checklist article { padding: 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
+  .checklist h3 { font-family: var(--serif); margin-bottom: .5rem; }
+</style>

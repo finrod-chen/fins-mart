@@ -1,0 +1,26 @@
+---
+import ProductCard from './ProductCard.astro';
+import catalog from '../data/catalog.json';
+
+const { products, pageSlug, title, emptyText } = Astro.props;
+const productIds = new Set(products.map(product => product.product_id));
+const offers = catalog.offers.filter(offer => productIds.has(offer.product_id));
+---
+
+<section id="products" class="catalog-section" aria-labelledby="products-title">
+  <div class="section-header"><h2 id="products-title">{title}</h2></div>
+  {offers.some(offer => offer.availability !== 'unavailable') && (
+    <p class="disclosure">本頁含聯盟連結，透過連結購買，我們可能取得佣金。 <a href="/disclosure/">聯盟揭露</a></p>
+  )}
+  {products.length > 0 ? (
+    <div class="product-grid">
+      {products.map(product => <ProductCard product={product} offers={offers.filter(offer => offer.product_id === product.product_id)} pageSlug={pageSlug} />)}
+    </div>
+  ) : <p>{emptyText}</p>}
+</section>
+
+<style>
+  .catalog-section { margin-top: clamp(2.8rem, 6vw, 4.8rem); }
+  .disclosure { color: var(--soft-ink); margin-bottom: 1.15rem; font-size: .85rem; }
+  .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+</style>

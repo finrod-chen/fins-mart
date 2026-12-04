@@ -1,10 +1,14 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import { categories } from '../src/data/categories.js';
 const {products,offers,content}=JSON.parse(readFileSync(new URL('../src/data/catalog.json',import.meta.url)));
+const categoryIds = new Set(categories.map(category => category.id));
 function unique(rows,key){const seen=new Set();for(const row of rows){const id=key(row);assert(id && !seen.has(id),'Missing or duplicate key: '+id);seen.add(id);}return seen;}
 function required(row,keys){for(const k of keys)assert(typeof row[k]==='string' && row[k].trim(), 'Missing '+k);}
 const ids=unique(products,p=>p.product_id);
 for (const p of products) {
+  assert(p.category === undefined || categoryIds.has(p.category), 'Invalid product category');
+  assert(p.topic === undefined || (p.topic === 'desk-organization' && p.category === 'home'), 'Invalid product topic');
   required(p, ['product_id', 'name', 'suitable_for', 'avoid_if', 'reviewed_at']);
   assert(/^[a-z0-9][a-z0-9-]{0,79}$/.test(p.product_id), 'Invalid product ID');
   assert(p.suitable_for.length <= 100 && p.avoid_if.length <= 100, 'Card copy is too long');

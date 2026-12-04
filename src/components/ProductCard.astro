@@ -3,7 +3,7 @@ import OutboundLink from './OutboundLink.astro';
 const { product, offers = [], showTestLink = false, pageSlug = 'preview' } = Astro.props;
 const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable');
 ---
-<article>
+<article class="product-card">
   {product.demo && <small>測試資料・非實際商品</small>}
   <h3>{product.name}</h3>
   {product.demo ? (
@@ -16,15 +16,28 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
     </>
   ) : (
     <>
-      <p>{product.brand} {product.model} · {product.variant}</p>
-      <p>{product.suitable_for}</p>
-      <p>{product.avoid_if}</p>
+      {(product.brand || product.model || product.variant) && <p class="product-meta">{[product.brand, product.model, product.variant].filter(Boolean).join(' · ')}</p>}
+      <div class="product-details">
+        <div><strong>適合情境</strong><p>{product.suitable_for}</p></div>
+        <div><strong>下單前確認</strong><p>{product.avoid_if}</p></div>
+      </div>
       {product.specs && <dl>{Object.entries(product.specs).map(([label, value]) => <><dt>{label}</dt><dd>{String(value)}</dd></>)}</dl>}
-      <p>{product.source === 'coupang_search' ? '依酷澎商品標題整理，尺寸與變體以賣場為準。' : '依公開規格整理，未實測。'}更新日 <time datetime={product.reviewed_at}>{product.reviewed_at.slice(0, 10)}</time>。</p>
+      <p class="product-meta">{product.source === 'coupang_search' ? '依酷澎商品標題整理，尺寸與變體以賣場為準。' : '依公開規格整理，未實測。'}更新日 <time datetime={product.reviewed_at}>{product.reviewed_at.slice(0, 10)}</time>。</p>
       {product.spec_source_refs?.length > 0 && <ul>{product.spec_source_refs.map((href, index) => <li><a href={href}>規格來源 {index + 1}</a></li>)}</ul>}
-      {visibleOffers.map(offer => <p><OutboundLink href={offer.affiliate_url} pageSlug={pageSlug} productId={product.product_id} platform={offer.platform} placement="product_card">
+      {visibleOffers.map(offer => <p class="product-cta"><OutboundLink href={offer.affiliate_url} pageSlug={pageSlug} productId={product.product_id} platform={offer.platform} placement="product_card">
         到酷澎查看（另開分頁）
       </OutboundLink></p>)}
     </>
   )}
 </article>
+
+<style>
+  .product-card { display: grid; align-content: start; gap: .85rem; padding: clamp(1.2rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: 1.15rem; background: var(--surface); }
+  .product-card h3 { font-family: var(--serif); font-size: clamp(1.15rem, 2.5vw, 1.45rem); }
+  .product-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .85rem; padding-block: .95rem; border-block: 1px solid var(--line); }
+  .product-details strong { color: var(--pine); font-size: .85rem; }
+  .product-details p { margin-top: .2rem; font-size: .91rem; }
+  .product-meta { color: var(--soft-ink); font-size: .81rem; }
+  .product-cta :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; border-radius: 99px; padding: .5rem 1rem; background: var(--pine); color: var(--surface); font-weight: 700; font-size: .85rem; text-decoration: none; }
+  .product-cta :global(a:hover) { background: #1c382a; }
+</style>
