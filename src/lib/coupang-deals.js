@@ -55,7 +55,7 @@ async function readDeals(url, accept, observe) {
   try {
     const response = await fetch(url, {
       headers: { Accept: accept, 'User-Agent': 'BuyWithWhy-Campaigns' },
-      redirect: 'error',
+      redirect: 'manual',
       signal: controller.signal,
     });
     observe(String(response.status));
@@ -65,7 +65,7 @@ async function readDeals(url, accept, observe) {
     observe(`items${deals?.products.length ?? 0}.feed${Number.isFinite(Date.parse(feed?.updatedAt)) ? Date.parse(feed.updatedAt) : 0}.now${Date.now()}`);
     return deals;
   } catch (error) {
-    observe(error?.name ?? 'error');
+    observe(encodeURIComponent(String(error?.message ?? error).slice(0, 180)));
     return null;
   } finally {
     clearTimeout(timeout);
