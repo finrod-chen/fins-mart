@@ -3,21 +3,68 @@ import Base from '../../../layouts/Base.astro';
 import ProductCard from '../../../components/ProductCard.astro';
 import catalog from '../../../data/catalog.json';
 ---
-<Base title="租屋與小空間桌面收納" description="免打孔桌下收納的尺寸與安裝選購指南。">
-  <a href="/">首頁</a>
-  <h1>租屋與小空間桌面收納</h1>
-  <p>依桌板厚度、橫樑位置與拆卸限制選擇。</p>
-  <div class="cards">
-    <article><h2>3 公分桌板怎麼選理線槽？</h2><a href="/guides/desk-clamp-30mm/">閱讀指南</a></article>
-    <article><h2>夾式與黏貼式比較</h2><a href="/compare/clamp-vs-adhesive/">閱讀比較</a></article>
-  </div>
-  {catalog.products.length > 0 && (
-    <section>
-      <h2>桌面理線商品</h2>
-      {catalog.offers.some(offer => offer.availability !== 'unavailable') && <p>本頁含聯盟連結，透過連結購買，我們可能取得佣金。<a href="/disclosure/">聯盟揭露</a></p>}
-      <div class="cards">
+<Base title="租屋與小空間桌面收納" description="免打孔桌下收納的尺寸與安裝選購指南。" wide>
+  <nav class="breadcrumb" aria-label="頁面位置"><a href="/">首頁</a><span aria-hidden="true">/</span><span aria-current="page">桌面收納</span></nav>
+  <section class="topic-hero" aria-labelledby="topic-title">
+    <div>
+      <h1 id="topic-title">租屋與小空間<br />桌面收納</h1>
+      <p>依桌板厚度、橫樑位置與拆卸限制，挑選適合的免打孔收納方式。</p>
+      {catalog.products.length > 0 && <a href="#products" class="button-link button-link--light">查看理線商品 <span aria-hidden="true">↓</span></a>}
+    </div>
+    <img
+      src="/images/desk-editorial.webp"
+      srcset="/images/desk-editorial-768.webp 768w, /images/desk-editorial.webp 1536w"
+      sizes="(max-width: 44rem) calc(100vw - 2rem), (max-width: 78rem) 50vw, 38rem"
+      alt=""
+      width="1536"
+      height="1024"
+      fetchpriority="high"
+    />
+  </section>
+  <section class="topic-section" aria-labelledby="reading-title">
+    <div class="section-header"><h2 id="reading-title">選購指南</h2></div>
+    <div class="guide-grid">
+      <a href="/guides/desk-clamp-30mm/" class="guide-link">
+        <div><h3>3 公分桌板怎麼選理線槽？</h3><p>確認桌緣厚度、橫樑位置和排插尺寸。</p></div>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a href="/compare/clamp-vs-adhesive/" class="guide-link">
+        <div><h3>夾式與黏貼式比較</h3><p>比較桌板材質、承重和退租拆卸條件。</p></div>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+  <section id="products" class="topic-section" aria-labelledby="products-title">
+    <div class="section-header"><h2 id="products-title">桌面理線商品</h2></div>
+    {catalog.offers.some(offer => offer.availability !== 'unavailable') && (
+      <p class="disclosure">本頁含聯盟連結，透過連結購買，我們可能取得佣金。 <a href="/disclosure/">聯盟揭露</a></p>
+    )}
+    {catalog.products.length > 0 ? (
+      <div class="product-grid">
         {catalog.products.map(product => <ProductCard product={product} offers={catalog.offers.filter(offer => offer.product_id === product.product_id)} pageSlug="topics/desk-organization" />)}
       </div>
-    </section>
-  )}
+    ) : <p>目前沒有已上架的商品。</p>}
+  </section>
 </Base>
+
+<style>
+  .breadcrumb { display: flex; gap: .65rem; margin-bottom: 1.15rem; font-size: .85rem; color: var(--soft-ink); }
+  .topic-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-radius: 1.75rem; overflow: hidden; background: var(--pine); color: var(--surface); }
+  .topic-hero > div { padding: clamp(1.6rem, 5vw, 3.8rem); align-self: center; }
+  .topic-hero h1 { font-size: clamp(2.2rem, 5vw, 4.15rem); }
+  .topic-hero p { margin-block: .8rem 1.2rem; max-width: 23rem; color: #e1e9da; }
+  .topic-hero img { height: 100%; min-height: 21rem; object-fit: cover; object-position: center; }
+  .topic-section { margin-top: clamp(2.8rem, 6vw, 4.8rem); }
+  .guide-grid, .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+  .guide-link { display: flex; gap: 1rem; justify-content: space-between; align-items: center; background: #e6ecde; color: var(--ink); border-radius: 1rem; padding: 1.35rem; text-decoration: none; }
+  .guide-link:nth-child(2) { background: #efe4d5; }
+  .guide-link:hover h3 { text-decoration: underline; text-underline-offset: .22em; }
+  .guide-link h3 { font-family: var(--serif); font-size: 1.25rem; }
+  .guide-link p { margin-top: .3rem; color: var(--soft-ink); font-size: .875rem; }
+  .guide-link > span { font-size: 1.3rem; }
+  .disclosure { color: var(--soft-ink); margin-bottom: 1.15rem; font-size: .85rem; }
+  @media (max-width: 44rem) {
+    .topic-hero { grid-template-columns: 1fr; }
+    .topic-hero img { min-height: 0; max-height: 16rem; }
+  }
+</style>
