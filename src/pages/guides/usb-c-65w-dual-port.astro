@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/categories.js';
+const { title, description } = categories.find(category => category.id === 'tech').guide;
+---
+
+<Base {title} {description}>
+  <a href="/topics/tech/">3C 選購</a>
+  <h1>{title}</h1>
+  <p>要同時充筆電和手機，先看原廠的<strong>雙埠輸出表</strong>。充電器標示 65W，可能是單孔最高值。接上第二台設備後，筆電所在的孔可能降到 45W，實際能否符合需求，要以筆電和充電器的規格為準。</p>
+
+  <h2>用同一顆充電器看三種插法</h2>
+  <p>以下用 Anker 735（A2667）的原廠輸出表當例子。數字是該型號的規格上限，未進行實測。買其他型號時，找它自己的功率分配表。</p>
+  <table>
+    <thead><tr><th scope="col">插法</th><th scope="col">原廠標示輸出</th><th scope="col">購買前要想什麼</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">只用一個 USB-C</th><td>最高 65W</td><td>適合優先充一台需要較高功率的設備。</td></tr>
+      <tr><th scope="row">USB-C1 與 USB-C2 同時使用</th><td>最高 45W＋20W</td><td>筆電若希望維持 65W，要找雙埠時仍能給筆電 65W 的款式。</td></tr>
+      <tr><th scope="row">USB-C2 與 USB-A 同時使用</th><td>最高 12W＋12W</td><td>同樣插兩個孔，換一組孔位，分配可能完全不同。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>把筆電、充電器和線放在一起核對</h2>
+  <ol>
+    <li><strong>先查筆電。</strong>確認哪個 USB-C 孔支援充電，以及原廠建議的充電功率。</li>
+    <li><strong>再查插法。</strong>找原廠雙埠表，把筆電需要的功率對到實際要插的孔。</li>
+    <li><strong>最後查線材。</strong>若目標是超過 60W，線材也需要額定支援超過 60W。USB-IF 對通過其認證計畫的 USB-C 對 USB-C 線使用 60W 或 240W 的功率標誌，可作為核對線材的依據。</li>
+  </ol>
+
+  <h2>筆電原本配 65W，接到 45W 會怎樣？</h2>
+  <p>看筆電原廠對較低瓦數充電器的說明。有些設備在低負載時仍能充電，高負載時則可能充得慢或電量繼續下降。若需要邊工作邊維持原廠建議功率，就用雙埠時分給筆電的瓦數選購。</p>
+  <p>查核日 <time datetime="2026-12-05">2026 年 12 月 5 日</time>。<a href="https://service.anker.com/product-description/a085g000004x2BVAAY">Anker A2667 原廠輸出規格</a>、<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Cables+and+Connectors">USB-IF 線材功率標誌要求</a>。</p>
+</Base>
