@@ -5,16 +5,22 @@ function unique(rows,key){const seen=new Set();for(const row of rows){const id=k
 function required(row,keys){for(const k of keys)assert(typeof row[k]==='string' && row[k].trim(), 'Missing '+k);}
 const ids=unique(products,p=>p.product_id);
 for (const p of products) {
-  required(p, ['product_id', 'name', 'brand', 'model', 'variant', 'suitable_for', 'avoid_if', 'reviewed_at']);
+  required(p, ['product_id', 'name', 'suitable_for', 'avoid_if', 'reviewed_at']);
   assert(/^[a-z0-9][a-z0-9-]{0,79}$/.test(p.product_id), 'Invalid product ID');
   assert(p.suitable_for.length <= 100 && p.avoid_if.length <= 100, 'Card copy is too long');
+  assert(Number.isFinite(Date.parse(p.reviewed_at)), 'Invalid review date');
+  if (p.source === 'coupang_search') {
+    assert(/^coupang-\d{1,24}$/.test(p.product_id), 'Invalid Coupang product ID');
+    assert(p.specs === undefined && p.spec_source_refs === undefined, 'Search cards cannot claim verified specifications');
+    continue;
+  }
+  required(p, ['brand', 'model', 'variant']);
   assert(p.specs && !Array.isArray(p.specs) && typeof p.specs === 'object' && Object.keys(p.specs).length, 'Missing specifications');
   assert(Object.values(p.specs).every(v => typeof v === 'string' && v.trim()), 'Specifications must be nonempty text');
   assert(Array.isArray(p.spec_source_refs) && p.spec_source_refs.length && p.spec_source_refs.every(ref => {
     const url = new URL(ref);
     return url.protocol === 'https:' && !url.username && !url.password;
   }), 'Missing HTTPS specification sources');
-  assert(Number.isFinite(Date.parse(p.reviewed_at)), 'Invalid review date');
 }
 unique(offers,o=>JSON.stringify([o.platform,o.merchant_item_id,o.variant_id]));
 for (const o of offers) {
@@ -22,7 +28,11 @@ for (const o of offers) {
   assert(ids.has(o.product_id), 'Offer references an unknown product');
   assert(['available', 'unavailable', 'unknown'].includes(o.availability), 'Invalid availability');
   assert(Number.isFinite(Date.parse(o.checked_at)), 'Invalid offer check date');
-  assert(o.platform === 'coupang' && o.affiliate_approved === true, 'Offer needs explicit Coupang approval');
+  const sourceProduct = products.find(p => p.product_id === o.product_id);
+  const isSearchOffer = o.source === 'coupang_search' && sourceProduct?.source === 'coupang_search'
+    && o.product_id === 'coupang-' + o.merchant_item_id && o.variant_id === 'unverified'
+    && o.availability === 'unknown';
+  assert(o.platform === 'coupang' && (isSearchOffer || o.affiliate_approved === true), 'Unverified Coupang offer source');
   const url = new URL(o.affiliate_url);
   assert(url.protocol === 'https:' && !url.username && !url.password && !url.port, 'Invalid affiliate URL');
   const target = url.hostname === 'coupang.onelink.me'

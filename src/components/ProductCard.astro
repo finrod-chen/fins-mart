@@ -19,9 +19,9 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
       <p>{product.brand} {product.model} · {product.variant}</p>
       <p>{product.suitable_for}</p>
       <p>{product.avoid_if}</p>
-      <dl>{Object.entries(product.specs).map(([label, value]) => <><dt>{label}</dt><dd>{String(value)}</dd></>)}</dl>
-      <p>依公開規格整理，未實測。查核日 <time datetime={product.reviewed_at}>{product.reviewed_at.slice(0, 10)}</time>。</p>
-      <ul>{product.spec_source_refs.map((href, index) => <li><a href={href}>規格來源 {index + 1}</a></li>)}</ul>
+      {product.specs && <dl>{Object.entries(product.specs).map(([label, value]) => <><dt>{label}</dt><dd>{String(value)}</dd></>)}</dl>}
+      <p>{product.source === 'coupang_search' ? '依酷澎商品標題整理，尺寸與變體以賣場為準。' : '依公開規格整理，未實測。'}更新日 <time datetime={product.reviewed_at}>{product.reviewed_at.slice(0, 10)}</time>。</p>
+      {product.spec_source_refs?.length > 0 && <ul>{product.spec_source_refs.map((href, index) => <li><a href={href}>規格來源 {index + 1}</a></li>)}</ul>}
       {visibleOffers.map(offer => <p><OutboundLink href={offer.affiliate_url} pageSlug={pageSlug} productId={product.product_id} platform={offer.platform} placement="product_card">
         到酷澎查看（另開分頁）
       </OutboundLink></p>)}
