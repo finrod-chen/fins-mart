@@ -15,12 +15,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === dealsPath && request.method === 'GET') {
       const page = await env.ASSETS.fetch(new Request(url));
-      if (!page.ok) return page;
-      const feedChecks = [];
-      const deals = await fetchDeals(result => feedChecks.push(result));
-      const result = renderDealsPage(page, deals);
-      if (url.hostname.endsWith('.workers.dev')) result.headers.set('X-Deal-Feed', feedChecks.join(','));
-      return result;
+      return page.ok ? renderDealsPage(page, await fetchDeals()) : page;
     }
     if (url.pathname !== '/api/outbound') {
       return env.ASSETS.fetch(request);

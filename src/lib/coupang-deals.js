@@ -1,7 +1,6 @@
 export const dealsPath = '/specials/coupang/';
 export const dealsPageSlug = 'specials/coupang';
 const feedUrl = 'https://raw.githubusercontent.com/finrod-chen/fins-profolio/main/src/data/recommends.json';
-const contentsUrl = 'https://api.github.com/repos/finrod-chen/fins-profolio/contents/src/data/recommends.json?ref=main';
 const day = 86_400_000;
 const hour = 3_600_000;
 
@@ -10,7 +9,8 @@ export function normalizeDeals(feed, now = Date.now()) {
   const updatedAt = Date.parse(feed?.updatedAt);
   const cycleStart = Math.floor((now + hour) / day) * day - hour;
   if (!Number.isFinite(updatedAt) || updatedAt < cycleStart || updatedAt > now + 60_000) return null;
-  const source = feed.slots?.find(slot => slot.slot === 'goldbox')?.products;
+  if (!Array.isArray(feed.slots)) return null;
+  const source = feed.slots.find(slot => slot?.slot === 'goldbox')?.products;
   if (!Array.isArray(source)) return null;
 
   const seen = new Set();
@@ -44,28 +44,17 @@ function parseUrl(value) {
   }
 }
 
-export async function fetchDeals(observe = () => {}) {
-  const primary = await readDeals(feedUrl, 'application/json', observe);
-  return primary ?? readDeals(contentsUrl, 'application/vnd.github.raw+json', observe);
-}
-
-async function readDeals(url, accept, observe) {
+export async function fetchDeals() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 3500);
   try {
-    const response = await fetch(url, {
-      headers: { Accept: accept, 'User-Agent': 'BuyWithWhy-Campaigns' },
+    const response = await fetch(feedUrl, {
+      headers: { Accept: 'application/json' },
       redirect: 'manual',
       signal: controller.signal,
     });
-    observe(String(response.status));
-    if (!response.ok) return null;
-    const feed = await response.json();
-    const deals = normalizeDeals(feed);
-    observe(`items${deals?.products.length ?? 0}.feed${Number.isFinite(Date.parse(feed?.updatedAt)) ? Date.parse(feed.updatedAt) : 0}.now${Date.now()}`);
-    return deals;
-  } catch (error) {
-    observe(encodeURIComponent(String(error?.message ?? error).slice(0, 180)));
+    return response.ok ? normalizeDeals(await response.json()) : null;
+  } catch {
     return null;
   } finally {
     clearTimeout(timeout);
