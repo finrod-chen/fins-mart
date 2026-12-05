@@ -31,6 +31,7 @@ const path = Astro.url.pathname;
           {categories.map(category => (
             <a href={`/topics/${category.id}/`} aria-current={path === `/topics/${category.id}/` ? 'page' : undefined}>{category.name}</a>
           ))}
+          <a href="/specials/coupang/" aria-current={path === '/specials/coupang/' ? 'page' : undefined}>酷澎專題</a>
           <a href="/method/" aria-current={path === '/method/' ? 'page' : undefined}>選品方法</a>
         </nav>
       </div>
@@ -55,3 +56,7 @@ const path = Astro.url.pathname;
     </footer>
   </body>
 </html>
+
+<script>
+  import '../scripts/outbound.js';
+</script>

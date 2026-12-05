@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+
+<Base title="酷澎每日特價" description="追蹤酷澎 Goldbox 每日特價商品，查看更新時間與購買前要確認的活動條件。" wide>
+  <nav class="breadcrumb" aria-label="頁面位置"><a href="/">首頁</a><span aria-hidden="true">/</span><span aria-current="page">酷澎專題</span></nav>
+  <section class="campaign-heading" aria-labelledby="campaign-title">
+    <h1 id="campaign-title">酷澎每日特價</h1>
+    <p>每天整理酷澎 Goldbox 的當期商品。下單前請在賣場確認會員資格、活動價與可選規格。</p>
+  </section>
+  <section class="campaign-products" aria-labelledby="deals-title">
+    <div class="section-header"><h2 id="deals-title">本期商品</h2></div>
+    <p id="deal-status">目前沒有可確認的當期商品，請稍後再查看。</p>
+    <div id="deal-list" class="cards"></div>
+  </section>
+  <aside class="deal-disclosure" id="deal-disclosure" aria-label="聯盟連結揭露" hidden>
+    本頁含酷澎聯盟連結。透過這些連結購買，本站可能取得佣金。 <a href="/disclosure/">聯盟揭露</a>
+  </aside>
+</Base>
+
+<style>
+  .breadcrumb { display: flex; gap: .65rem; margin-bottom: 1.15rem; font-size: .85rem; color: var(--soft-ink); }
+  .campaign-heading { border-radius: 1.75rem; padding: clamp(1.7rem, 6vw, 4.25rem); background: #efe3d1; }
+  .campaign-heading p { margin-top: .8rem; max-width: 36rem; color: var(--soft-ink); }
+  .campaign-products { margin-top: clamp(2.6rem, 6vw, 4.5rem); }
+  #deal-status { margin-bottom: 1.1rem; color: var(--soft-ink); }
+  #deal-list :global(.deal-card) { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: 1rem; padding: 1.25rem; border-radius: 1.15rem; border: 1px solid var(--line); background: var(--surface); }
+  #deal-list :global(.deal-card img) { aspect-ratio: 5 / 3; object-fit: contain; border-radius: .65rem; background: white; }
+  #deal-list :global(.deal-card h3) { font-family: var(--serif); font-size: 1.1rem; }
+  .deal-disclosure { margin-top: 1.5rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--soft-ink); font-size: .9rem; }
+</style>
