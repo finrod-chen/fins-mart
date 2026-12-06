@@ -88,6 +88,16 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/92Uyi6IUerofU7J590ca1QbIdmdwkuC4Wv4N8DBDacQXMO_PhERNS8SbI34-nklGzQ7y-QNgQYdepi0gZr5jdqt7o3JtFKPYPg1y3qx7dsh0b3hmngIqjBZbSbQbDHm6m-joexokYY0HZe9xgB8YoDnaKf0ryQ3bb1i6JOgh57aWqnuFdMUHefHYMXDmgCctnuQHmtOoepR_dbprfXnn2OqXLw3XXSREy_xVtUJwVYpQ29LBNeaBnPDiEtemuu2SKpWDvLnrofvVfa0QAqmPxfsFAmshOC09XAELr5ogi5NyYwiyjYn3_MxwioHNKKB9evA0LdUz6lEjJW2d8ZAckYUxbw==",
       "suitable_for": "追求輕便與高效充電體驗的行動裝置使用者。",
       "avoid_if": "對特定裝置相容性存疑，或未確認輸出協議是否匹配。"
+    },
+    {
+      "product_id": "coupang-463473473470470",
+      "name": "ADATA 威剛 2C/1A 65W GaN氮化鎵 3孔 充電器",
+      "category": "tech",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-06T06:00:03.624Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/gPZzhxnpL3aH8PuCgFM4m0vnhQ8_gUn8zFDdpscljwgyoy_yxhFYKiGaYfuiTV7IZimbrlVjtY8qEMry9E35lsm0_Bh023EMqSLoSYZKitf9zc_xL6nO7_s4oVO-QjHwgK-_F6AGTLYJIrf0ArMajk8vM2vhCzQ3R1EzAdsSIVaKDPhk1lpNyBLBHpZOLz04Q8yL--HrKQzJ2LXkom0Ot5PbKQlxI08rR283h3nqkjDSZbedZln327mVL19cKqhwqSo8gBNOsDojqeadCm-ctpw7jibx6hm-g3R2_RE1-4b1O7u8bYqQHri9iGtOuoLDi_j3NmvPUAhpHZ-qIZGDnAqV",
+      "suitable_for": "適合尋求多裝置同步充電方案的科技使用者，特別是用戶希望以單一氮化鎵充電器替代傳統多頭充電器以簡化桌面與攜帶負荷。",
+      "avoid_if": "購買前請務必確認自身設備的充電協議相容性，並評估實際攜帶頻率與空間需求，避免盲目追求高瓦數造成不必要的資源浪費與成本投入。"
     }
   ],
   "offers": [
@@ -178,6 +188,16 @@
       "product_id": "coupang-479423702712330",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-14a24c33db6b0fe1&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D479423702712330%26itemId%3D567137831649281%26vendorItemId%3D567137827454977&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D479423702712330%26itemId%3D567137831649281%26vendorItemId%3D567137827454977%26traceid%3DV0-153-14a24c33db6b0fe1%26requestId%3D20261205030759933158455222%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
       "checked_at": "2026-12-04T19:08:00.364Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "463473473470470",
+      "variant_id": "unverified",
+      "product_id": "coupang-463473473470470",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-b3420dd20a1217cb&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D463473473470470%26itemId%3D463473448255493%26vendorItemId%3D463473448288260&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D463473473470470%26itemId%3D463473448255493%26vendorItemId%3D463473448288260%26traceid%3DV0-153-b3420dd20a1217cb%26requestId%3D20261206140003158158456537%26token%3D31850C%257CGM%26pt%3D0%26slot%3D1&vtm_channel=open_search",
+      "checked_at": "2026-12-06T06:00:03.624Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
