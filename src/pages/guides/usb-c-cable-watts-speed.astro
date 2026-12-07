@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/categories.js';
+
+const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
+---
+
+<Base {title} {description}>
+  <a href="/topics/tech/">3C 選購</a>
+  <h1>{title}</h1>
+  <p>替筆電換線，先用原廠建議的充電瓦數篩選。要接外接硬碟或螢幕，再另外查<strong>資料傳輸和影像相容性</strong>。例如 Apple 的 2 公尺 240W USB-C 充電線，原廠標示資料傳輸仍是 USB 2 速率。</p>
+
+  <h2>同一個 USB-C 接頭，三種用途看三種規格</h2>
+  <table>
+    <thead><tr><th scope="col">要做什麼</th><th scope="col">要找的規格</th><th scope="col">一起確認</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">替筆電充電</th><td>線材額定功率至少涵蓋筆電需要的功率。</td><td>筆電支援 USB-C 充電，充電器在你實際插的孔位能給到所需功率。</td></tr>
+      <tr><th scope="row">備份到外接 SSD</th><td>找明確標示的資料速率，例如 10Gbps。</td><td>電腦插孔與 SSD 也要支援同等速率。任一段較慢，就會限制可用速度。</td></tr>
+      <tr><th scope="row">一條線接螢幕</th><td>找螢幕原廠推薦線材，核對影像規格及支援的解析度、更新率。</td><td>筆電該孔支援影像輸出，螢幕的 USB-C 孔支援影像輸入。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>65W 筆電需要買哪一條？</h2>
+  <p>若要達到 65W，額定 60W 的線低於目標。挑明列支援所需功率的線材時，可以參考 USB-IF 的線材認證標誌。其 USB-C 對 USB-C 線材功率標誌分為 60W 和 240W，支援較高速傳輸的認證線材也會標註資料速率。線材標的瓦數代表它能承受的上限，設備實際能充多快也取決於充電器與筆電。</p>
+
+  <h2>加長線之前，核對同一型號的長度選項</h2>
+  <p>賣場常把多個長度或版本放在同一頁。選定長度後，重新核對該款的瓦數、傳輸速率與影像功能。只寫「快充」的商品描述，可以再找原廠規格表確認。若要同時接螢幕和充電，也要看螢幕能供給筆電多少功率。</p>
+
+  <p><a href="/guides/usb-c-65w-dual-port/">看 65W 充電器雙埠同時使用時怎麼分配功率</a></p>
+  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Cables+and+Connectors">USB-IF 線材標誌要求</a>、<a href="https://www.apple.com/tw/shop/product/myqt3fe/a/240w-usb-c-%E5%85%85%E9%9B%BB%E9%80%A3%E6%8E%A5%E7%B7%9A-2-%E5%85%AC%E5%B0%BA">Apple 240W 充電線規格</a>、<a href="https://support.apple.com/zh-tw/118204">Apple Thunderbolt Pro 影像規格</a>。</p>
+</Base>

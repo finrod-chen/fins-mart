@@ -1,0 +1,25 @@
+---
+const { guides } = Astro.props;
+---
+
+<ul class="guide-list" role="list">
+  {guides.map(guide => (
+    <li>
+      <a href={guide.href}>
+        <span class="guide-name">{guide.title}</span>
+        <span class="guide-description">{guide.description}</span>
+        <span class="guide-arrow" aria-hidden="true">↗</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .guide-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  li { border-bottom: 1px solid var(--line); }
+  a { display: grid; gap: .25rem 1rem; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; padding-block: 1rem; text-decoration: none; }
+  a:hover .guide-name { text-decoration: underline; }
+  .guide-name { font-size: 1.08rem; font-weight: 700; }
+  .guide-description { grid-column: 1; grid-row: 2; color: var(--soft-ink); font-size: .9rem; }
+  .guide-arrow { grid-column: 2; grid-row: 1; }
+</style>
