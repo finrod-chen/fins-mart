@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/categories.js';
+
+const { title, description } = categories.find(category => category.id === 'food').guides.find(guide => guide.href === Astro.url.pathname);
+---
+
+<Base {title} {description}>
+  <a href="/topics/food/">食品選購</a>
+  <h1>{title}</h1>
+  <p>辦公室只有飲水機，就找包裝上明確寫著<strong>可以直接用熱水沖泡</strong>的款式。想保留燕麥的片感，又有時間用鍋子煮，可以先比較原片或傳統壓片。台灣也有商品同時標「即沖即食」和「大燕麥片」，下單時要以那一款的沖泡說明為準。</p>
+
+  <h2>先決定你平常用什麼泡</h2>
+  <table>
+    <thead><tr><th scope="col">使用情境</th><th scope="col">可以先找</th><th scope="col">要確認的項目</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">只有熱水壺或飲水機</th><td>可直接沖泡的即食燕麥片。</td><td>每份用多少水、沖好後要等多久，是否有附調味。</td></tr>
+      <tr><th scope="row">有微波爐，想縮短準備時間</th><td>有微波做法的快煮或即食款。</td><td>原廠標示的功率、時間與份量。選能容納燕麥煮沸時膨起的微波容器。</td></tr>
+      <tr><th scope="row">在家煮，想保留顆粒感</th><td>原片或傳統壓片的大燕麥片。</td><td>包裝列的烹調時間、液體比例，以及原廠描述的口感。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>同一品牌的烹調時間也會不同</h2>
+  <p>以美國桂格的爐煮說明為例，傳統原片煮約 5 分鐘，Quick 1-Minute Oats 煮約 1 分鐘。台灣桂格則有標示「即沖即食」的薄片大燕麥片。比對自己要買的版本時，注意爐煮、微波和加熱水靜置是三種不同做法，時間應看相應欄位。</p>
+
+  <h2>先看一週會泡幾次，再挑包裝</h2>
+  <p>如果一週泡 5 次，每次量 40 公克，600 公克一袋約可沖 15 碗，也就是 3 週。若你平日想放兩包在公司、週末才在家煮，可以先買小袋或獨立包。想做鹹粥或自己調甜味的人，再核對完整成分是否有糖、奶粉或香料。份量和價格可以用<a href="/guides/rolled-oats-label/">每 100 公克的算法</a>一起比較。</p>
+
+  <p><a class="button-link" href="/topics/food/#products">看食品商品卡</a></p>
+  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://www.quakeroats.com/cooking-and-recipes/how-to-prepare-oats">Quaker 各款燕麥烹調說明</a>、<a href="https://www.sfworldwide.com/quakercereal/product-oats">台灣桂格燕麥片產品資料</a>。</p>
+</Base>
