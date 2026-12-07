@@ -88,6 +88,5 @@ export function renderDealsPage(page, deals) {
   return new HTMLRewriter()
     .on('#deal-status', { element: element => element.setInnerContent(`更新時間：${timestamp.format(new Date(deals.updatedAt))}（台灣時間）`) })
     .on('#deal-list', { element: element => element.setInnerContent(cards, { html: true }) })
-    .on('#deal-disclosure', { element: element => element.removeAttribute('hidden') })
     .transform(response);
 }

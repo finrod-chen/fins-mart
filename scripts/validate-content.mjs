@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { categories } from '../src/data/categories.js';
+import { giftGroups } from '../src/data/coupang-theme.js';
 const {products,offers,content}=JSON.parse(readFileSync(new URL('../src/data/catalog.json',import.meta.url)));
 const categoryIds = new Set(categories.map(category => category.id));
 function unique(rows,key){const seen=new Set();for(const row of rows){const id=key(row);assert(id && !seen.has(id),'Missing or duplicate key: '+id);seen.add(id);}return seen;}
@@ -55,6 +56,17 @@ for (const o of offers) {
 unique(content,c=>c.slug);unique(content,c=>c.intent_key);
 for(const c of content){required(c,['slug','intent_key','title','summary','reviewed_at','status']);assert(c.status==='published');assert(c.source_refs?.length);assert(Array.isArray(c.product_ids)&&c.product_ids.every(id=>ids.has(id)));}
 console.log('Catalog validation passed.');
+
+unique(giftGroups, group => group.id);
+unique(giftGroups, group => group.placement);
+const giftPicks = giftGroups.flatMap(group => group.picks);
+unique(giftPicks, pick => pick.id);
+for (const pick of giftPicks) {
+  required(pick, ['id', 'note']);
+  assert(ids.has(pick.id) && offers.some(offer => offer.product_id === pick.id && offer.platform === 'coupang'), `Unknown Coupang gift: ${pick.id}`);
+}
+assert(giftGroups.find(group => group.id === 'kids-gifts').picks.every(pick =>
+  products.some(product => product.product_id === pick.id && product.category === 'toys')), 'Children’s gifts must come from the toys category');
 
 const briefs = JSON.parse(readFileSync(new URL('../src/data/guide-briefs.json', import.meta.url)));
 const briefSlugs = unique(briefs, brief => brief.slug);
