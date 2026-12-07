@@ -21,6 +21,7 @@ const published = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone
       {paragraphs.map(paragraph => <p>{paragraph}</p>)}
     </>
   ))}
+  {category.id === 'toys' && <p><a class="button-link" href="/topics/toys/#products">看玩具商品卡</a></p>}
   <p><a href={`/guides/#${category.id}`}>看更多{category.name}選購指南</a></p>
   <p>發布日 <time datetime={guide.published_at}>{published}</time></p>
   <ul>{guide.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
