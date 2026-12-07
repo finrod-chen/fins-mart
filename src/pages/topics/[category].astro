@@ -32,11 +32,14 @@ const products = catalog.products.filter(product => productCategory(product) ===
         <article><h3>{question}</h3><p>{answer}</p></article>
       ))}
     </div>
+    {category.source && <p class="checklist-source"><a href={category.source.href}>{category.source.title}</a></p>}
   </section>
-  <section aria-labelledby="guide-title" class="checklist">
-    <div class="section-header"><h2 id="guide-title">{category.name}選購指南</h2></div>
-    <GuideList guides={category.guides} />
-  </section>
+  {category.guides.length > 0 && (
+    <section aria-labelledby="guide-title" class="checklist">
+      <div class="section-header"><h2 id="guide-title">{category.name}選購指南</h2></div>
+      <GuideList guides={category.guides} />
+    </section>
+  )}
   {products.length > 0 && <CatalogSection products={products} pageSlug={`topics/${category.id}`} title={`${category.name}商品`} />}
 </Base>
 
@@ -46,10 +49,12 @@ const products = catalog.products.filter(product => productCategory(product) ===
   .category-heading--sage { background: #e3eadc; }
   .category-heading--sand { background: #f0e3d0; }
   .category-heading--blue { background: #dfe9ec; }
+  .category-heading--rose { background: #f1e4e0; }
   .category-heading p { margin-block: .5rem .9rem; max-width: 34rem; color: var(--soft-ink); }
   .category-heading p:first-child { font-weight: 700; font-size: .86rem; }
   .category-heading .button-link { margin-top: .35rem; }
   .checklist { margin-top: clamp(2.8rem, 6vw, 4.8rem); }
   .checklist article { padding: 1.4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; }
   .checklist h3 { font-family: var(--serif); margin-bottom: .5rem; }
+  .checklist-source { margin-top: 1rem; }
 </style>
