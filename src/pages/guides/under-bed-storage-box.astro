@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/categories.js';
+
+const { title, description } = categories.find(category => category.id === 'home').guides.find(guide => guide.href === Astro.url.pathname);
+---
+
+<Base {title} {description}>
+  <a href="/topics/home/">家居選購</a>
+  <h1>{title}</h1>
+  <p>選床底收納箱，先量<strong>推入路線的最低高度</strong>，再量床邊能抽出幾公分。床側看起來很高，裡面的橫樑或中央支腳仍可能擋住。床邊靠牆、靠衣櫃或走道窄時，開蓋方式也會影響你能不能拿到最裡面的東西。</p>
+
+  <h2>下單前量三個尺寸</h2>
+  <ol>
+    <li><strong>淨高。</strong>從地面量到箱子經過處的最低點。地毯、床架橫樑和箱子的輪子都算進去。看含蓋、含輪的外高，尺寸剛好等於淨高時，改看更矮的款式。</li>
+    <li><strong>入口寬與床底深度。</strong>量床腳之間的開口，再從入口往裡量到第一個會碰到的位置。若有中央支腳，可以先比兩個小箱能不能各自通過。</li>
+    <li><strong>抽拉空間。</strong>從床沿往走道量到牆或櫃子。若要整盒抽出，走道至少要容得下沿抽拉方向的箱身，還要留握住把手的位置。</li>
+  </ol>
+
+  <h2>整床被子、換季衣物和常拿的小物怎麼選？</h2>
+  <table>
+    <thead><tr><th scope="col">使用情境</th><th scope="col">優先比較的款式</th><th scope="col">實際要看什麼</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">收換季衣物或備用寢具</th><td>有把手的布盒</td><td>先量折好後的厚度。布盒塞滿可能鼓起，要把鼓起的高度算進去。</td></tr>
+      <tr><th scope="row">常拿近端的小物</th><td>可掀半邊蓋的硬盒</td><td>量需要抽出多少才開得了蓋，以及蓋子翻起是否會碰到床架。</td></tr>
+      <tr><th scope="row">盒內裝比較重的東西</th><td>可核對承重的硬箱或有輪款</td><td>確認輪子適合目前的地板、能否過地毯邊，以及裝滿是否仍拉得動。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>同樣高 19 公分，走道還是得另外量</h2>
+  <p>IKEA 的 SKUBB 布盒有 65 × 53 × 19 公分款，附拉手。SOCKERBIT 硬盒則有 50 × 77 × 19 公分款，盒蓋可扣緊盒身。假設床邊走道只有 52 公分，沿 53 公分深的方向就無法整盒拉出。若改用 50 公分作抽拉深度，還要確認入口能容納 77 公分寬，並留出手能握住的位置。下單前可以用紙板剪出箱底大小，試一次推入和抽出的路線。</p>
+
+  <p><a href="/guides/#home">看更多家居選購指南</a></p>
+  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://www.ikea.com.tw/zh/products/clothes-and-shoe-organisers-and-accessories/clothes-and-shoes-organisers/skubb-art-50591057">IKEA SKUBB 尺寸與把手</a>、<a href="https://www.ikea.com.tw/zh/products/boxes-and-organisers/boxes-and-baskets/sockerbit-art-10411534">IKEA SOCKERBIT 尺寸與盒蓋說明</a>。</p>
+</Base>
