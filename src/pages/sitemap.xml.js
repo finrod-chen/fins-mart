@@ -1,14 +1,13 @@
 import { canIndex } from '../lib/indexing.js';
-import { categories } from '../data/categories.js';
+import { guideCategories as categories } from '../lib/guides.js';
 
 const paths = [
   '/',
   ...categories.map(category => `/topics/${category.id}/`),
-  ...categories.flatMap(({ guide }) => guide ? [guide.href] : []),
+  '/guides/',
+  ...categories.flatMap(({ guides }) => guides.map(guide => guide.href)),
   '/topics/desk-organization/',
   '/specials/coupang/',
-  '/guides/desk-clamp-30mm/',
-  '/compare/clamp-vs-adhesive/',
   '/about/',
   '/method/',
   '/disclosure/',

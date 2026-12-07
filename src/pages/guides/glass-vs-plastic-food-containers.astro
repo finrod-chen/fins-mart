@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/categories.js';
+
+const { title, description } = categories.find(category => category.id === 'home').guides.find(guide => guide.href === Astro.url.pathname);
+---
+
+<Base {title} {description}>
+  <a href="/topics/home/">家居選購</a>
+  <h1>{title}</h1>
+  <p>天天把便當放進背包，先比空盒重量和防漏說明。大多在家分裝、加熱，則可比較玻璃盒的耐熱範圍與清洗方式。買之前最值得確認的是<strong>盒身、盒蓋各自能不能微波，以及該怎麼排氣</strong>。</p>
+
+  <h2>按用途挑，先排除用不到的款式</h2>
+  <table>
+    <thead><tr><th scope="col">用途</th><th scope="col">選購時優先確認</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">通勤帶便當</th><td>空盒重量、裝入便當袋後能否平放，以及原廠是否明列適合盛裝液體。</td></tr>
+      <tr><th scope="row">用微波爐加熱</th><td>盒身及盒蓋各自的使用條件，包含原廠標示的溫度限制和盒蓋排氣方式。</td></tr>
+      <tr><th scope="row">分裝冷凍</th><td>有無冷凍適用標示，實際外尺寸是否能平放入冷凍抽屜，以及可否從冷凍直接加熱。</td></tr>
+      <tr><th scope="row">常裝醬汁或味道重的食物</th><td>內側轉角是否好刷洗、密封圈能否拆洗，以及蓋子或密封圈能不能單買。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>拿兩款同容量的盒子比一次</h2>
+  <p>以 IKEA 365+ 長方形 1 公升款為例，原廠標示玻璃盒身淨重 680 公克，聚丙烯塑膠盒身 120 公克，兩款搭配同一款盒蓋。塑膠款標示可微波至 100°C，加熱時須依說明讓蒸氣排出。玻璃款的盒身可進烤箱，盒蓋要先取下。選其他系列時，重新核對重量及耐熱說明。</p>
+
+  <h2>容量一樣，也要量外尺寸</h2>
+  <p>先量便當袋底部、冰箱分隔層，或微波爐轉盤的可用空間，再比含蓋長、寬、高。會堆疊好幾盒的人可以量一層能放多少個，並保留能伸手拿起來的空間。先買一個實際裝過平日份量，再決定要不要買多件組。</p>
+
+  <p><a href="/topics/home/">看更多家居選購指南</a></p>
+  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://www.ikea.com.tw/zh/products/storing/food-containers/ikea-365%2B-spr-69269072">IKEA 365+ 玻璃盒原廠規格</a>、<a href="https://www.ikea.com.tw/zh/products/storing/food-containers/ikea-365%2B-spr-39269078">IKEA 365+ 塑膠盒原廠規格</a>。</p>
+</Base>

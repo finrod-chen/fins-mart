@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { categories } from '../../data/categories.js';
-const { title, description } = categories.find(category => category.id === 'tech').guide;
+const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
 ---
 
 <Base {title} {description}>
@@ -29,5 +29,7 @@ const { title, description } = categories.find(category => category.id === 'tech
 
   <h2>筆電原本配 65W，接到 45W 會怎樣？</h2>
   <p>看筆電原廠對較低瓦數充電器的說明。有些設備在低負載時仍能充電，高負載時則可能充得慢或電量繼續下降。若需要邊工作邊維持原廠建議功率，就用雙埠時分給筆電的瓦數選購。</p>
+  <p><a href="/guides/usb-pd-pps-phone-charging/">用同一顆充電器幫手機快充時，怎麼確認 PD 和 PPS？</a></p>
+  <p><a href="/guides/usb-c-cable-watts-speed/">USB-C 線的瓦數與傳輸速度怎麼看？</a></p>
   <p>查核日 <time datetime="2026-12-05">2026 年 12 月 5 日</time>。<a href="https://service.anker.com/product-description/a085g000004x2BVAAY">Anker A2667 原廠輸出規格</a>、<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Cables+and+Connectors">USB-IF 線材功率標誌要求</a>。</p>
 </Base>

@@ -1,8 +1,8 @@
 import catalog from './data/catalog.json';
 import { categories, productCategory } from './data/categories.js';
 import { dealsPageSlug, dealsPath, fetchDeals, renderDealsPage } from './lib/coupang-deals.js';
+import { siteOrigin } from './lib/site.js';
 
-const productionHost = 'buywithwhy.finrod.xyz';
 const allowedTopics = new Set(categories.map(category => `topics/${category.id}`));
 const visibleOffers = new Set(
   catalog.offers.filter(offer => offer.availability !== 'unavailable')
@@ -23,7 +23,7 @@ export default {
     if (request.method !== 'POST') {
       return new Response(null, { status: 405, headers: { Allow: 'POST' } });
     }
-    if (url.hostname !== productionHost || request.headers.get('Origin') !== url.origin) {
+    if (url.origin !== siteOrigin || request.headers.get('Origin') !== siteOrigin) {
       return new Response(null, { status: 403 });
     }
 

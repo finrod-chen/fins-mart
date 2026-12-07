@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/categories.js';
+
+const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
+---
+
+<Base {title} {description}>
+  <a href="/topics/tech/">3C 選購</a>
+  <h1>{title}</h1>
+  <p>想讓手機跑到原廠標示的快充模式，先查手機型號要求的<strong>充電協議、輸出條件和線材</strong>。USB PD 是裝置與充電器協商供電的標準，PPS 是 USB PD 裡可讓裝置在支援範圍內調整輸出電壓的功能。手機若需要 PPS，就要看充電器的對應輸出表。</p>
+
+  <h2>看規格表的三個欄位</h2>
+  <table>
+    <thead><tr><th scope="col">欄位</th><th scope="col">怎麼用來選購</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">機身標示的最大瓦數</th><td>先用來篩選功率範圍，再往下看有沒有列出手機需要的充電模式。</td></tr>
+      <tr><th scope="row">PPS 電壓範圍和電流</th><td>用手機原廠的快充條件核對這一欄。只有「PD」或「GaN」的商品名稱時，去找原廠輸出表確認。</td></tr>
+      <tr><th scope="row">每個 USB-C 孔的輸出</th><td>確認哪個孔支援目標模式。如果會一起充筆電或耳機，再看多埠同插的規格。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>同一顆 65W 充電器，兩個 USB-C 孔有什麼差別？</h2>
+  <p>以三星 EP-T6530 為例，原廠列出 USB-C1 的其中一組 PPS 規格為 5–11V、最高 3.5A，USB-C2 的對應範圍則是最高 2.25A。三星也把這款的超快速充電 2.0 限定在單獨使用 USB-C1 時。插第二台裝置前，別把單埠的模式直接套用到雙埠。</p>
+
+  <h2>買充電頭，也要對照線材條件</h2>
+  <p>三星台灣的 EP-T4510 盒內附 5A USB-C 線材，原廠也提醒線材需求因快充規格而異。若只買充電頭或想沿用手邊的線，先看手機原廠對該模式的線材要求，再核對線材標示。商品頁沒寫清楚時，可以拿型號查原廠規格後再決定。</p>
+
+  <p><a href="/guides/usb-c-65w-dual-port/">看筆電和手機同時充電時的功率分配</a></p>
+  <p><a class="button-link" href="/topics/tech/#products">看 3C 充電器商品卡</a></p>
+  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://www.usb.org/sites/default/files/D2T2-1%20-%20USB%20Power%20Delivery.pdf#page=15">USB-IF 的 PPS 說明</a>、<a href="https://www.samsung.com/tw/support/mobile-devices/enable-fast-charging-and-fast-wireless-charging-samsung-galaxy/">三星手機快充與各孔規格表</a>、<a href="https://www.samsung.com/tw/mobile-accessories/45w-power-adapter-black-ep-t4510xbtgtw/">三星 EP-T4510 盒內配件</a>。</p>
+</Base>

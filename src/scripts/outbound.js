@@ -1,3 +1,5 @@
+import { siteOrigin } from '../lib/site.js';
+
 document.addEventListener('click', recordOutbound);
 document.addEventListener('auxclick', recordOutbound);
 
@@ -19,7 +21,7 @@ function recordOutbound(event) {
     },
   }));
   if (test !== 'true' && pageSlug && productId && platform && placement &&
-      location.hostname === 'buywithwhy.finrod.xyz') {
+      location.origin === siteOrigin) {
     const params = new URLSearchParams({ page: pageSlug, product: productId, platform, placement });
     const endpoint = `/api/outbound?${params}`;
     if (!navigator.sendBeacon(endpoint)) {

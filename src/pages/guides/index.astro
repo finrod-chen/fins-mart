@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import GuideList from '../../components/GuideList.astro';
+import { guideCategories as categories } from '../../lib/guides.js';
+---
+
+<Base title="選購指南" description="按食品、3C、家居找選購指南，快速比較成分、規格和使用情境。" wide>
+  <h1>選購指南</h1>
+  <nav class="guide-jumps" aria-label="指南品類">
+    {categories.map(category => <a href={`#${category.id}`}>{category.name}</a>)}
+  </nav>
+  <div class="guide-groups">
+    {categories.map(category => (
+      <section id={category.id} aria-labelledby={`${category.id}-title`}>
+        <div class="section-header">
+          <h2 id={`${category.id}-title`}>{category.name}</h2>
+          <a href={`/topics/${category.id}/`}>看{category.name}選購與商品</a>
+        </div>
+        <GuideList guides={category.guides} />
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .guide-jumps { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.2rem; }
+  .guide-jumps a { padding: .35rem 1rem; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; }
+  .guide-groups { display: grid; gap: clamp(2.2rem, 6vw, 4rem); margin-top: clamp(2.2rem, 6vw, 4rem); max-width: 66rem; }
+  section { scroll-margin-top: 1.5rem; }
+</style>
