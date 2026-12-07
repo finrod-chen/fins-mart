@@ -1,6 +1,6 @@
 # 敗有理 Buy With Why
 Astro 靜態站 Phase 1 原型。Node 22；npm ci；npm run dev；npm run build。
-Cloudflare Workers Builds 跟隨 main，使用 `npm run build` 並部署 `dist/`。目前全站預設 noindex，兩篇選購文維持草稿。`/preview/` 使用測試商品及測試出站連結。
+Cloudflare Workers Builds 跟隨 `main`，使用 `npm run build` 並部署 `dist/`。正式建置以 `PUBLIC_ENABLE_INDEXING=true` 和 `PUBLIC_RELEASE_BRANCH=main` 啟用搜尋索引，並在 `robots.txt` 公告 sitemap。未啟用索引的建置及使用測試商品的 `/preview/` 頁面皆為 `noindex`。
 
 ## 商品發布
 
