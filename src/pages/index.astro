@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import GuideList from '../components/GuideList.astro';
 import { categories } from '../data/categories.js';
 ---
 <Base title="買之前，先搞懂" description="食品、3C、家居的分類選購指南。從規格、成分、尺寸與使用情境出發，弄清楚買前要比較什麼。" wide>
@@ -47,14 +48,11 @@ import { categories } from '../data/categories.js';
   </section>
 
   <section class="guide-section" aria-labelledby="guide-title">
-    <div class="section-header"><h2 id="guide-title">近期選購指南</h2></div>
-    <div class="guide-links">
-      {categories.flatMap(({ guide }) => guide ? (
-        <a href={guide.href}><span>{guide.title}</span><span aria-hidden="true">↗</span></a>
-      ) : [])}
-      <a href="/guides/desk-clamp-30mm/"><span>3 公分桌板能裝夾式理線槽嗎？</span><span aria-hidden="true">↗</span></a>
-      <a href="/compare/clamp-vs-adhesive/"><span>夾式與黏貼式理線槽怎麼選？</span><span aria-hidden="true">↗</span></a>
+    <div class="section-header">
+      <h2 id="guide-title">近期選購指南</h2>
+      <a href="/guides/" class="text-link">查看全部指南</a>
     </div>
+    <GuideList guides={categories.map(category => category.guides[0])} />
   </section>
 </Base>
 
@@ -78,9 +76,6 @@ import { categories } from '../data/categories.js';
   .entry h3 { font: 700 clamp(1.25rem, 2.4vw, 1.85rem)/1.40 var(--serif); }
   .entry p { font-size: .89rem; }
   .entry-action { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 750; margin-top: .6rem; }
-  .guide-links { display: grid; border-top: 1px solid var(--line); }
-  .guide-links a { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); padding-block: 1rem; font-weight: 650; text-decoration: none; }
-  .guide-links a:hover span:first-child { text-decoration: underline; }
   .campaign-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.7rem, 6vw, 4rem); padding: clamp(1.35rem, 4vw, 2.25rem); border-radius: 1.15rem; background: #efe3d1; }
   .campaign-strip p { color: var(--soft-ink); margin-top: .35rem; }
   @media (max-width: 47rem) {

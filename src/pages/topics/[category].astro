@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CatalogSection from '../../components/CatalogSection.astro';
+import GuideList from '../../components/GuideList.astro';
 import catalog from '../../data/catalog.json';
 import { categories, productCategory } from '../../data/categories.js';
 
@@ -31,15 +32,10 @@ const products = catalog.products.filter(product => productCategory(product) ===
       ))}
     </div>
   </section>
-  {category.guide && (
-    <section aria-labelledby="guide-title" class="checklist">
-      <div class="section-header"><h2 id="guide-title">選購指南</h2></div>
-      <article>
-        <h3><a href={category.guide.href}>{category.guide.title}</a></h3>
-        <p>{category.guide.description}</p>
-      </article>
-    </section>
-  )}
+  <section aria-labelledby="guide-title" class="checklist">
+    <div class="section-header"><h2 id="guide-title">{category.name}選購指南</h2></div>
+    <GuideList guides={category.guides} />
+  </section>
   {products.length > 0 && <CatalogSection products={products} pageSlug={`topics/${category.id}`} title={`${category.name}商品`} />}
 </Base>
 

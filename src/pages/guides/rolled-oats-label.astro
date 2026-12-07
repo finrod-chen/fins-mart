@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { categories } from '../../data/categories.js';
-const { title, description } = categories.find(category => category.id === 'food').guide;
+const { title, description } = categories.find(category => category.id === 'food').guides.find(guide => guide.href === Astro.url.pathname);
 ---
 
 <Base {title} {description}>
@@ -26,5 +26,6 @@ const { title, description } = categories.find(category => category.id === 'food
 
   <h2>照片與選項對不上，先確認哪一包會到貨</h2>
   <p>同一頁面常有不同容量或口味。結帳前看所選規格的淨重、包數和口味，並核對對應的營養表。頁面只放共用圖片時，可以先向賣家索取該款的完整標示。</p>
+  <p><a href="/guides/drip-bag-vs-instant-coffee/">濾掛咖啡和即溶咖啡怎麼選？</a></p>
   <p>查核日 <time datetime="2026-12-05">2026 年 12 月 5 日</time>。<a href="https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f637152869676518024#page=7">食藥署包裝食品營養標示問答</a>。</p>
 </Base>
