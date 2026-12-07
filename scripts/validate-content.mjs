@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { categories } from '../src/data/categories.js';
 const {products,offers,content}=JSON.parse(readFileSync(new URL('../src/data/catalog.json',import.meta.url)));
@@ -55,3 +55,40 @@ for (const o of offers) {
 unique(content,c=>c.slug);unique(content,c=>c.intent_key);
 for(const c of content){required(c,['slug','intent_key','title','summary','reviewed_at','status']);assert(c.status==='published');assert(c.source_refs?.length);assert(Array.isArray(c.product_ids)&&c.product_ids.every(id=>ids.has(id)));}
 console.log('Catalog validation passed.');
+
+const briefs = JSON.parse(readFileSync(new URL('../src/data/guide-briefs.json', import.meta.url)));
+const briefSlugs = unique(briefs, brief => brief.slug);
+const manualGuidePaths = new Set(categories.flatMap(category => category.guides.map(guide => guide.href)));
+for (const brief of briefs) {
+  required(brief, ['slug', 'title', 'description']);
+  assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brief.slug) && brief.slug.length <= 70, 'Invalid guide slug');
+  assert(!manualGuidePaths.has(`/guides/${brief.slug}/`), `Guide already exists: ${brief.slug}`);
+  assert(categoryIds.has(brief.category), 'Unknown guide category');
+  assert(Array.isArray(brief.facts) && brief.facts.length >= 2 && brief.facts.every(fact => typeof fact === 'string' && fact.trim()), 'Missing guide facts');
+  assert(Array.isArray(brief.sources) && brief.sources.length > 0, 'Missing guide sources');
+  for (const source of brief.sources) {
+    required(source, ['title', 'url']);
+    const url = new URL(source.url);
+    assert(url.protocol === 'https:' && !url.username && !url.password && !url.port, 'Invalid guide source URL');
+  }
+}
+
+const generated = new URL('../src/data/generated-guides/', import.meta.url);
+const isPlainText = (value, min, max) => typeof value === 'string' && value === value.trim() &&
+  value.length >= min && value.length <= max && !/[<>\r\n]|https?:\/\/|\p{Cc}/iu.test(value);
+for (const file of existsSync(generated) ? readdirSync(generated) : []) {
+  assert(file.endsWith('.json') && briefSlugs.has(file.slice(0, -5)), `Unknown generated guide: ${file}`);
+  const article = JSON.parse(readFileSync(new URL(file, generated)));
+  assert.deepEqual(Object.keys(article).sort(), ['intro', 'published_at', 'sections']);
+  const { intro, published_at: date, sections } = article;
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().startsWith(date), `Invalid publication date: ${file}`);
+  assert(isPlainText(intro, 35, 250), `Invalid introduction: ${file}`);
+  assert(Array.isArray(sections) && sections.length >= 2 && sections.length <= 4, `Invalid sections: ${file}`);
+  for (const section of sections) {
+    assert.deepEqual(Object.keys(section).sort(), ['heading', 'paragraphs']);
+    assert(isPlainText(section.heading, 4, 42), `Invalid heading: ${file}`);
+    assert(Array.isArray(section.paragraphs) && section.paragraphs.length >= 1 && section.paragraphs.length <= 3, `Invalid paragraphs: ${file}`);
+    assert(section.paragraphs.every(text => isPlainText(text, 40, 420)), `Invalid paragraph: ${file}`);
+  }
+}
+console.log('Guide validation passed.');

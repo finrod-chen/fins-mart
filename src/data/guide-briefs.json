@@ -1,0 +1,45 @@
+[
+  {
+    "slug": "usb-c-hdmi-adapter-4k-60hz",
+    "category": "tech",
+    "title": "USB-C 轉 HDMI 怎麼挑？接 4K 螢幕前先確認 60Hz",
+    "description": "從電腦的影像輸出、轉接器型號和螢幕輸入規格，判斷整組能否達到 4K 60Hz。",
+    "sources": [
+      { "title": "Apple USB-C 數位 AV 多埠轉接器規格", "url": "https://support.apple.com/zh-tw/119850" }
+    ],
+    "facts": [
+      "把電腦輸出的 USB-C 孔、轉接器規格、HDMI 線和螢幕輸入都核對一遍。",
+      "4K 和更新率要一起看。Apple 兩種轉接器的官方支援頁分列解析度與更新率，A2119 在符合原廠列出的裝置與系統條件時支援 3840 × 2160、60Hz。",
+      "用型號向原廠核對。如果包裝只寫 4K，先找有沒有明列 60Hz，再決定。不要枚舉未查核的相容裝置、線材版本或其他數字。"
+    ]
+  },
+  {
+    "slug": "drip-coffee-single-serve-pack-size",
+    "category": "food",
+    "title": "濾掛咖啡一盒幾杯？看懂包數、單包克數和每杯成本",
+    "description": "用實際包數、每包份量和結帳總額比較兩盒濾掛，找適合自己飲用頻率的包裝。",
+    "sources": [
+      { "title": "星巴克台灣派克市場烘焙掛耳咖啡", "url": "https://www.starbucks.com.tw/coffee/our-coffees/product.jspx?id=165" }
+    ],
+    "facts": [
+      "原廠派克市場掛耳咖啡頁列每包 9 公克、一盒 6 入。如果每包沖一杯，這盒可以沖 6 杯。",
+      "比較一盒和多盒組合時，先算總包數，再用商品加運費扣折扣得到的實付金額除以預計沖的杯數。可以解釋算式，避免出現實際售價或價格範例。",
+      "單包克數和建議沖泡水量分開看。先依自己每週飲用量估算多久喝完，再比較小盒、多盒組和保存空間。"
+    ]
+  },
+  {
+    "slug": "stackable-storage-box-size",
+    "category": "home",
+    "title": "可堆疊收納盒怎麼選？同高的盒子容量也可能差一倍",
+    "description": "從外尺寸、擺放方向和盒蓋相容性挑收納盒，避免格子塞得下卻拿不出來。",
+    "sources": [
+      { "title": "IKEA 台灣 SAMLA 系列規格", "url": "https://www.ikea.com.tw/zh/galleries/samla" },
+      { "title": "IKEA 台灣 SAMLA 五公升盒蓋", "url": "https://www.ikea.com.tw/zh/products/boxes-and-organisers/boxes-and-baskets/samla-art-60455083" }
+    ],
+    "facts": [
+      "原廠 SAMLA 系列列有含蓋外尺寸 28 × 20 × 14 公分的 5 公升款，以及 39 × 28 × 14 公分的 11 公升款。相同高度可以有不同底面和容量。",
+      "先量層板可用寬度、深度、淨高，再核對含蓋外尺寸，以及取出和開蓋要留的位置。",
+      "原廠有 5 公升專用盒蓋，買盒蓋前要用型號或適用尺寸核對。成組堆疊時要查該款的堆疊條件，別自行推算承重。"
+    ]
+  }
+]
