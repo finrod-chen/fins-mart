@@ -2,6 +2,8 @@
   "name": "fins-mart",
   "compatibility_date": "2026-12-04",
   "main": "src/worker.js",
+  "workers_dev": true,
+  "preview_urls": true,
   "previews": {},
   "analytics_engine_datasets": [
     { "binding": "OUTBOUND_EVENTS", "dataset": "buywithwhy_outbound" }

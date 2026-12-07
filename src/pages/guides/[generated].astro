@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { generatedGuides, guideCategories } from '../../lib/guides.js';
+
+export function getStaticPaths() {
+  return generatedGuides.map(guide => ({ params: { generated: guide.slug }, props: { guide } }));
+}
+
+const { guide } = Astro.props;
+const category = guideCategories.find(category => category.id === guide.category);
+const published = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone: 'Asia/Taipei' }).format(new Date(guide.published_at));
+---
+
+<Base title={guide.title} description={guide.description}>
+  <a href={`/topics/${category.id}/`}>{category.name}選購</a>
+  <h1>{guide.title}</h1>
+  <p>{guide.intro}</p>
+  {guide.sections.map(({ heading, paragraphs }) => (
+    <>
+      <h2>{heading}</h2>
+      {paragraphs.map(paragraph => <p>{paragraph}</p>)}
+    </>
+  ))}
+  <p><a href={`/guides/#${category.id}`}>看更多{category.name}選購指南</a></p>
+  <p>發布日 <time datetime={guide.published_at}>{published}</time></p>
+  <ul>{guide.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
+</Base>

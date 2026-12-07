@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import CatalogSection from '../../components/CatalogSection.astro';
 import GuideList from '../../components/GuideList.astro';
 import catalog from '../../data/catalog.json';
-import { categories, productCategory } from '../../data/categories.js';
+import { productCategory } from '../../data/categories.js';
+import { guideCategories as categories } from '../../lib/guides.js';
 
 export function getStaticPaths() {
   return categories.map(category => ({

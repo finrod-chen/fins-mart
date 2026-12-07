@@ -1,5 +1,5 @@
 import { canIndex } from '../lib/indexing.js';
-import { categories } from '../data/categories.js';
+import { guideCategories as categories } from '../lib/guides.js';
 
 const paths = [
   '/',
