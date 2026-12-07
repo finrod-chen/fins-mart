@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import GuideList from '../components/GuideList.astro';
 import { guideCategories as categories } from '../lib/guides.js';
 ---
-<Base title="買之前，先搞懂" description="食品、3C、家居的分類選購指南。從規格、成分、尺寸與使用情境出發，弄清楚買前要比較什麼。" wide>
+<Base title="買之前，先搞懂" description="食品、3C、家居、玩具的分類選購指南。從規格、成分、尺寸與使用情境出發，弄清楚買前要比較什麼。" wide>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="hero-topic">食品 · 3C · 家居</p>
+      <p class="hero-topic">食品 · 3C · 家居 · 玩具</p>
       <h1 id="hero-title">買之前，<br /><span>先搞懂。</span></h1>
       <p class="hero-description">成分怎麼看、配件能不能用、尺寸放不放得下。從你的需求出發，把買前要確認的事弄清楚。</p>
       <a href="#categories" class="button-link">探索選購分類 <span aria-hidden="true">↓</span></a>
@@ -52,7 +52,7 @@ import { guideCategories as categories } from '../lib/guides.js';
       <h2 id="guide-title">近期選購指南</h2>
       <a href="/guides/" class="text-link">查看全部指南</a>
     </div>
-    <GuideList guides={categories.map(category => category.guides[0])} />
+    <GuideList guides={categories.flatMap(category => category.guides.slice(0, 1))} />
   </section>
 </Base>
 
@@ -65,19 +65,23 @@ import { guideCategories as categories } from '../lib/guides.js';
   .hero-description { max-width: 21rem; margin-block: 1.25rem 1.6rem; color: var(--soft-ink); }
   .hero-photo { width: 100%; height: 100%; min-height: 29rem; object-fit: cover; object-position: 49% 53%; }
   .guide-section { margin-top: clamp(2.7rem, 6vw, 5.5rem); }
-  .entry-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .entry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .entry { display: grid; grid-template-rows: auto auto 1fr auto; gap: .65rem; min-height: 15rem; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 1.15rem; color: var(--ink); text-decoration: none; }
   .entry:hover { color: inherit; }
   .entry:hover .entry-action { text-decoration: underline; }
   .entry--sage { background: #e4ebdc; }
   .entry--sand { background: #efe4d5; }
   .entry--blue { background: #dfe9ec; }
+  .entry--rose { background: #f1e4e0; }
   .entry-type { font-size: .76rem; font-weight: 700; letter-spacing: .09em; }
   .entry h3 { font: 700 clamp(1.25rem, 2.4vw, 1.85rem)/1.40 var(--serif); }
   .entry p { font-size: .89rem; }
   .entry-action { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 750; margin-top: .6rem; }
   .campaign-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.7rem, 6vw, 4rem); padding: clamp(1.35rem, 4vw, 2.25rem); border-radius: 1.15rem; background: #efe3d1; }
   .campaign-strip p { color: var(--soft-ink); margin-top: .35rem; }
+  @media (max-width: 65rem) {
+    .entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 47rem) {
     .hero { grid-template-columns: 1fr; border-radius: 1.35rem; }
     .hero-photo { min-height: 0; aspect-ratio: 3 / 2; }

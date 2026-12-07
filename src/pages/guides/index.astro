@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import GuideList from '../../components/GuideList.astro';
-import { guideCategories as categories } from '../../lib/guides.js';
+import { guideCategories } from '../../lib/guides.js';
+
+const categories = guideCategories.filter(category => category.guides.length > 0);
 ---
 
 <Base title="選購指南" description="按食品、3C、家居找選購指南，快速比較成分、規格和使用情境。" wide>
