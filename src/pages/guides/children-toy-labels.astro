@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../data/categories.js';
+
+const { title, description } = categories.find(category => category.id === 'toys').guides.find(guide => guide.href === Astro.url.pathname);
+---
+
+<Base {title} {description}>
+  <a href="/topics/toys/">玩具選購</a>
+  <h1>{title}</h1>
+  <p>買兒童玩具前，先找所選款式的<strong>適用年齡、中文警語和商品檢驗標識</strong>。網頁有好幾種款式時，從結帳選項回頭核對包裝照片，避免用別款的標示做判斷。</p>
+
+  <h2>商品頁先找這三個欄位</h2>
+  <table>
+    <thead><tr><th scope="col">要找什麼</th><th scope="col">怎麼核對</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">適用年齡</th><td>先確認實際會玩的孩子幾歲，再看所選款式的包裝標示。多個孩子會一起玩時，也要考慮年紀最小、可能拿到玩具的孩子。</td></tr>
+      <tr><th scope="row">中文標示與警語</th><td>看使用方式、注意事項和小零件提醒。賣場只貼正面照時，可以請賣家提供所選款式的背面或側面照片。</td></tr>
+      <tr><th scope="row">商品檢驗標識</th><td>找可辨識的標識與號碼或代碼，再到標準檢驗局的查詢系統核對。照片模糊時，先請賣家補圖。</td></tr>
+    </tbody>
+  </table>
+  <p><a href="https://civil.bsmi.gov.tw/bsmi_pqn/">標準檢驗局商品檢驗標識查詢</a></p>
+
+  <h2>商品名稱寫「幼幼」，還是要看適用年齡</h2>
+  <p>以風車圖書的 FOOD 超人《動物大拼圖》為例，名稱寫「幼幼第一套拼圖遊戲」，原廠頁仍列明適讀年齡為 3 歲以上。遇到同系列多款合售時，先查你勾選的是哪一盒，再以該款包裝的年齡與警語決定是否買給孩子。<a href="https://shopping.windmill.com.tw/product.php?product_num=4714426501565">風車圖書《動物大拼圖》資料</a></p>
+
+  <h2>拆封後再看一次零件</h2>
+  <p>先比對說明書與盒內配件，看看零件是否鬆脫，外緣有無尖端或破損。家中有年紀較小的孩子時，把有小零件的玩具獨立收好。標準檢驗局也提醒，拆開的塑膠袋和薄膜應立即移離孩童可拿取的地方。<a href="https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&amp;mp=5&amp;xItem=113952">標準檢驗局兒童玩具選購安全指南</a></p>
+
+  <p><a class="button-link" href="/topics/toys/#products">看玩具商品卡</a></p>
+  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。</p>
+</Base>
