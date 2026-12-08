@@ -408,6 +408,16 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/mfatzNp6qHFSZDoUma1KEsy_kAQRd17-NfN4u2o1ATszdVd35KroSZyhSFa5KAabE6sPVJLsmr4b9uiNbxc65pe1YcrLqnZ3w3LNeBCSZq9KOdv8k7uthDZKmMTqtTfBNPM-qKYDDfIv9iErwQ2fxaGkYqfEJoeLqcHwj8dRlw95PZLZnbb7GIjEiVjgRxpf6kbjCKl09-09Z4Nf5qic0SDd9ork7Nc7bIt6qBlIUHWuF_2KaOdvLjJymjGoRx4KE9BmktyUN6EamLwZf7hz3-qfslX5niG2UqatjmmK4rYpmJipuTUirLuDDWe2BhguSSHNQ6LmkKZdZSq833xnFYwXrs3IG1k8wsX2Kqg=",
       "suitable_for": "適合想透過趣味遊戲練習注音拼讀的兒童，及尋找輕鬆互動方式的親子。",
       "avoid_if": "先核對所選款式的適用年齡、商品檢驗標識、中文警語和零件清單。"
+    },
+    {
+      "product_id": "coupang-715074809233436",
+      "name": "CYKE Gan 65W USB-C + USB-A 氮化鎵雙孔PD快充充電器 K59",
+      "category": "tech",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-08T12:00:12.590Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/PnGRfgVqDCvzfWwZPtc2MglpxoY0hYX3FS-GSTPpY9UTsWV93TuHr59R0cPhYuxH_7wALURdlbSmnO7Xgxwe_LhO2Q81SP1kET9Oa_cghZYwprpiaC85UOLaI38RW2xPq9GRn0OOorDQvIrlrMaCNSWuDUuxjpSwbXOuCxz8tosd120s4ZVtt7qtvmSSKByXMJzNluuRdKaAAmPG8ZuoO3bciYCYWifufTFcelonYQ2T-d40-kCtDhiZk-hqBcC0-E0dh47d6HKoo1veqNMwpOMq4cmiZEH0k4hUnklwWfhYZ-M-MwgqfZ1r6-98TrDXSrVW34GZ7UvK2fZEdUkHWK-fvKo=",
+      "suitable_for": "適合尋求高功率雙孔充電解決方案、並希望簡化隨身充電設備的科技愛好者。",
+      "avoid_if": "使用前應確認裝置支援的協議與功率上限，並檢查實體孔位是否與既有充電頭相容。"
     }
   ],
   "offers": [
@@ -818,6 +828,16 @@
       "product_id": "coupang-564325634785283",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-0cff64324a612743&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D564325634785283%26itemId%3D564325634785284%26vendorItemId%3D564325634768898&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D564325634785283%26itemId%3D564325634785284%26vendorItemId%3D564325634768898%26traceid%3DV0-153-0cff64324a612743%26requestId%3D20261208090010711138237470%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
       "checked_at": "2026-12-08T01:00:12.610Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "715074809233436",
+      "variant_id": "unverified",
+      "product_id": "coupang-715074809233436",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-e9f6e283f892fbe8&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D715074809233436%26itemId%3D715074809233437%26vendorItemId%3D715074809118739&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D715074809233436%26itemId%3D715074809233437%26vendorItemId%3D715074809118739%26traceid%3DV0-153-e9f6e283f892fbe8%26requestId%3D20261208200003197117633478%26token%3D31850C%257CGM%26pt%3D0%26slot%3D4&vtm_channel=open_search",
+      "checked_at": "2026-12-08T12:00:12.590Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
