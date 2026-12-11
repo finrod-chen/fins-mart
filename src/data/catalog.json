@@ -499,6 +499,16 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/kK4yxW5FzX8JVFAKkJT5ZRl2B_fduYrXmVVhNwKQoEwywU1DxC1UKJPxRQKgT25Lh8b4_Rf684pJJcuc-52TTboYcssg6jElMXNr9ufx1inWUHpEUzZlXBgjkx2r4TYUSQcuQFz7XUmx3y-FRTUQXc0mbNdvGAbK5cBQsfatnwERFCkCApWQUHn7JIIX91i5NijI5ZE3sKtFCiF2vHqIFyvC5SZfPIjfYYC0b7pl1nxpVlMjUppvEX4aDtFMxi7iuC34OQXr0unQKCPB6vZf0bRKCwOgghwH5luzdHfFIVmim9j4AGYheyTldQDD8WVox1gXVJwNU4LyNt729TneUfRYFQCdYK8uoc8z",
       "suitable_for": "適合想依孩子的興趣，比較遊戲玩法和一起玩的人數的人。",
       "avoid_if": "先核對所選款式的適用年齡、商品檢驗標識、中文警語和零件清單。"
+    },
+    {
+      "product_id": "coupang-542949582553089",
+      "name": "古部 汪汪隊二合一系列拼圖 2739",
+      "category": "toys",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-11T06:00:12.568Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/maZWxdpHNVVH6kVtmejsYo4t9D3RT5fcZ7VGeeYfZht0WT6qa8JvwgT4Ct4uTjZtDexPpq9PoP5bDqW2QA-Bz_hNfuy2YuuLKwebMd4dfqCj0TWciARniNnz5rkxoVnHKtUQldg5m0Wi4CcUwHhtyTBO0bryy8O8zJiQWDeEP1XWqArnePkrIlekJ3og9kYE5zpkmvl4LkOQU0MRAdwijsvVqwhmNtnxTn-SqW83GhtCHm8TahVncSu01U-xFZ_RbrRhtnLGUksHMqOyNu4er0IVjyqAalM1VrdLHWEqbjYW7Lf8F6pSLl1lkzLnfezulPPRP0qsUIvax3jww8J_VHRboA==",
+      "suitable_for": "適合尋求組合玩法與拼圖體驗的孩童與家長。",
+      "avoid_if": "先核對所選款式的適用年齡、商品檢驗標識、中文警語和零件清單。"
     }
   ],
   "offers": [
@@ -999,6 +1009,16 @@
       "product_id": "coupang-550619462991873",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-162a773fbc8433f2&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D550619462991873%26itemId%3D504902832799750%26vendorItemId%3D504902832783361&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D550619462991873%26itemId%3D504902832799750%26vendorItemId%3D504902832783361%26traceid%3DV0-153-162a773fbc8433f2%26requestId%3D20261210200009350097850068%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
       "checked_at": "2026-12-10T12:00:13.072Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "542949582553089",
+      "variant_id": "unverified",
+      "product_id": "coupang-542949582553089",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-d8d707a11bbc3631&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D542949582553089%26itemId%3D542949582471168%26vendorItemId%3D513501432807427&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D542949582553089%26itemId%3D542949582471168%26vendorItemId%3D513501432807427%26traceid%3DV0-153-d8d707a11bbc3631%26requestId%3D20261211140009181021120308%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
+      "checked_at": "2026-12-11T06:00:12.568Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
