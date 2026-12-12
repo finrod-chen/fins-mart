@@ -1,9 +1,20 @@
 ---
 import { canIndex } from '../lib/indexing.js';
 import { categories } from '../data/categories.js';
+import { breadcrumbs, jsonLdScript } from '../lib/seo.js';
 import '../styles/site.css';
 
-const { title, description, draft = false, wide = false } = Astro.props;
+const {
+  title,
+  description,
+  draft = false,
+  wide = false,
+  type = 'website',
+  published,
+  modified,
+  crumbs = [],
+  jsonLd = [],
+} = Astro.props;
 const indexable = canIndex(Astro.site, draft);
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const siteName = '敗有理 Buy With Why';
@@ -11,6 +22,8 @@ const pageTitle = `${title} | ${siteName}`;
 const socialImage = Astro.site ? new URL('/brand/og-image.jpg', Astro.site) : undefined;
 const socialImageAlt = '敗有理 Buy With Why 品牌標誌與選購情境';
 const path = Astro.url.pathname;
+const graph = [...jsonLd, ...(crumbs.length ? [breadcrumbs([['首頁', '/'], ...crumbs])] : [])];
+const structuredData = graph.length ? jsonLdScript({ '@context': 'https://schema.org', '@graph': graph }) : undefined;
 ---
 
 <!doctype html>
@@ -25,7 +38,7 @@ const path = Astro.url.pathname;
     <meta name="description" content={description} />
     <meta name="robots" content={indexable ? 'index,follow' : 'noindex,follow'} />
     {canonical && <link rel="canonical" href={canonical} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:locale" content="zh_TW" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={pageTitle} />
@@ -42,6 +55,9 @@ const path = Astro.url.pathname;
         <meta name="twitter:image:alt" content={socialImageAlt} />
       </>
     )}
+    {type === 'article' && published && <meta property="article:published_time" content={published} />}
+    {type === 'article' && (modified ?? published) && <meta property="article:modified_time" content={modified ?? published} />}
+    {structuredData && <script is:inline type="application/ld+json" set:html={structuredData} />}
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要內容</a>

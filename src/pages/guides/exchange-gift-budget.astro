@@ -1,0 +1,76 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import OutboundLink from '../../components/OutboundLink.astro';
+import catalog from '../../data/catalog.json';
+import { budgetBands, exchangeGiftFaq, exchangeGiftPageSlug } from '../../data/exchange-gifts.js';
+import { faq, itemList } from '../../lib/seo.js';
+
+const title = '交換禮物 300、500、1000 元怎麼挑？先看對方用不用得到';
+const description = '依交換禮物的金額上限，挑每天用得到、拆開就能用的咖啡、充電器和桌遊，並在下單前確認價格與到貨日。';
+const bands = budgetBands.map(band => ({
+  ...band,
+  cards: band.picks.flatMap(({ id, note, checked }) => {
+    const product = catalog.products.find(product => product.product_id === id);
+    const offer = catalog.offers.find(offer => offer.product_id === id && offer.platform === 'coupang' && offer.availability !== 'unavailable');
+    return product && offer ? [{ product, offer, note, checked }] : [];
+  }),
+}));
+const jsonLd = [
+  faq(exchangeGiftFaq),
+  itemList('交換禮物依預算挑選', bands.flatMap(band => band.cards.map(({ product }) => ({ name: product.name })))),
+];
+---
+
+<Guide {title} {description} published="2026-12-12" productLink={false} {jsonLd}>
+  <h1>{title}</h1>
+  <p>先照聚會的金額上限挑，再選對方每天用得到、拆開就能用的東西。不知道對方喜好時，咖啡這類消耗品、充電器這類大家都用得到的 3C 小物，或拆完就能一起玩的桌遊，都比擺飾安全。</p>
+  <p class="price-note">下面的商品依 2026 年 12 月查價時的價格分組，本站不列出價格。酷澎價格常變動，下單前請在賣場確認結帳總額仍在預算內。</p>
+
+  <nav class="band-jumps" aria-label="預算分區">
+    {bands.map(band => <a href={`#${band.id}`}>{band.title}</a>)}
+  </nav>
+
+  {bands.map(band => (
+    <section id={band.id} class="band" aria-labelledby={`${band.id}-title`}>
+      <h2 id={`${band.id}-title`}>{band.title}</h2>
+      <p>{band.tip}</p>
+      <div class="band-grid">
+        {band.cards.map(({ product, offer, note, checked }) => (
+          <article class="gift-card">
+            {product.image_url && <img src={product.image_url} alt={product.name} width="400" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+            <h3>{product.name}</h3>
+            <p>{note}</p>
+            <p class="checked">查價日 <time datetime={checked}>{checked}</time></p>
+            <OutboundLink href={offer.affiliate_url} pageSlug={exchangeGiftPageSlug} productId={product.product_id} platform="coupang" placement={band.placement}>去看看</OutboundLink>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <h2>常見問題</h2>
+  {exchangeGiftFaq.map(([question, answer]) => (
+    <>
+      <h3>{question}</h3>
+      <p>{answer}</p>
+    </>
+  ))}
+
+  <p>想找孩子的禮物，可以看<a href="/specials/coupang/#kids-gifts">兒童聖誕禮物</a>或<a href="/guides/children-toy-labels/">玩具選購前要核對的標示</a>；送充電器前，可以先讀<a href="/guides/usb-c-65w-dual-port/">65W 充電器能不能同時充筆電和手機</a>。</p>
+  <aside class="disclosure" aria-label="聯盟連結揭露">本頁含酷澎聯盟連結。透過這些連結購買，本站可能取得佣金。 <a href="/disclosure/">聯盟揭露</a></aside>
+</Guide>
+
+<style>
+  .price-note { color: var(--soft-ink); font-size: .92rem; }
+  .band-jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .band-jumps a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem 1rem; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; }
+  .band { scroll-margin-top: 1rem; }
+  .band-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  .gift-card { display: flex; flex-direction: column; align-items: start; gap: .6rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+  .gift-card img { aspect-ratio: 5 / 3; object-fit: contain; border-radius: .6rem; background: white; }
+  .gift-card h3 { font: 700 1.02rem/1.45 var(--serif); }
+  .gift-card p { font-size: .9rem; }
+  .gift-card .checked { color: var(--soft-ink); font-size: .8rem; }
+  .gift-card :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: auto; padding: .45rem 1rem; border-radius: 99px; background: var(--pine); color: var(--surface); font-weight: 700; text-decoration: none; }
+  .disclosure { color: var(--soft-ink); padding-top: .9rem; border-top: 1px solid var(--line); font-size: .9rem; }
+</style>

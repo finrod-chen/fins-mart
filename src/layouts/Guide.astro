@@ -1,0 +1,40 @@
+---
+import Base from './Base.astro';
+import { guideCategories } from '../lib/guides.js';
+import { article } from '../lib/seo.js';
+
+// Wraps every buying guide with article metadata, breadcrumbs and a link to the matching product cards.
+const { title, description, parent, published: publishedProp, categoryId: categoryProp, productLink = true } = Astro.props;
+const path = Astro.url.pathname;
+const found = guideCategories.flatMap(category => category.guides.map(guide => ({ guide, category })))
+  .find(({ guide }) => guide.href === path);
+const category = found?.category ?? guideCategories.find(category => category.id === categoryProp);
+const published = publishedProp ?? found?.guide.published_at ?? found?.guide.checked;
+const crumbs = [
+  ...(category ? [[category.name, `/topics/${category.id}/`]] : [['選購指南', '/guides/']]),
+  ...(parent ? [parent] : []),
+  [title, path],
+];
+---
+
+<Base
+  {title}
+  {description}
+  type="article"
+  {published}
+  crumbs={crumbs}
+  jsonLd={[article({ title, description, path, published }), ...(Astro.props.jsonLd ?? [])]}
+>
+  <nav class="breadcrumb" aria-label="頁面位置">
+    <a href="/">首頁</a>
+    {crumbs.slice(0, -1).map(([name, href]) => <><span aria-hidden="true">/</span><a href={href}>{name}</a></>)}
+  </nav>
+  <slot />
+  {productLink && category && (
+    <p><a class="button-link" href={`/topics/${category.id}/#products`}>看{category.name}商品卡</a></p>
+  )}
+</Base>
+
+<style>
+  .breadcrumb { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .85rem; color: var(--soft-ink); }
+</style>

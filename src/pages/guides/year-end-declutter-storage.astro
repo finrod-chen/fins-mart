@@ -1,0 +1,39 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'home').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['大掃除要先買收納箱嗎？', '先不要。先把東西分成要丟、要捐、要留三堆，留下來的量確定之後，再依數量和放置空間決定買幾個、買多大的箱子，才不會買了用不到。'],
+  ['舊衣服和用不到的東西可以怎麼處理？', '狀況好的衣物和用品可以捐給收舊衣或二手物資的單位，損壞的依各縣市垃圾分類和資源回收規定處理。大型家具多數縣市要另外預約清運。'],
+  ['收納箱要買同一款嗎？', '同一櫃子或同一面牆的箱子，盡量買同一系列，尺寸一致比較好疊、也比較整齊。不同區域可以依用途選不同款式。'],
+];
+---
+
+<Guide {title} {description} jsonLd={[faq(questions)]}>
+  <h1>{title}</h1>
+  <p>年前整理家裡，順序是先清、再量、最後才買：把東西分成要丟、要捐、要留，留下的量確定後，量好櫃子和床底的空間，再決定收納箱的數量和尺寸。先買箱子再整理，常會買太多或尺寸不合。</p>
+
+  <h2>按這個順序整理</h2>
+  <table>
+    <thead><tr><th scope="col">步驟</th><th scope="col">要做的事</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. 分三堆</th><td>一區一區清，每樣東西決定丟、捐或留，猶豫的先放一個「待定箱」，過完年再決定。</td></tr>
+      <tr><th scope="row">2. 留下的再分類</th><td>依使用頻率分：每天用的放順手處，季節性的裝箱收高處或床底，很少用的集中收一區。</td></tr>
+      <tr><th scope="row">3. 量空間</th><td>量櫃子、床底和層架的寬、深、高，扣掉門框與層板厚度，記在手機裡。</td></tr>
+      <tr><th scope="row">4. 再買收納箱</th><td>依量好的尺寸和要收的量挑款式，同一區盡量買同一系列。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>不同位置怎麼挑箱子</h2>
+  <p>衣櫃上層適合有蓋、能疊放的箱子，前面貼標籤方便找；床底要先量最低處的淨高，選扁平、有輪子或好拉出的款式；玄關和客廳常拿的小東西，用抽屜式或開放式籃子比較順手。款式差異可以看<a href="/guides/storage-box-buying-guide/">收納箱怎麼挑</a>。</p>
+
+  <h2>趕在過年前完成</h2>
+  <p>網購收納箱遇到年前物流高峰，到貨時間可能拉長。建議先完成分類和量尺寸，提早一到兩週下單，並在賣場確認預計到貨日。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>查核日 <time datetime="2026-12-12">2026 年 12 月 12 日</time>。廢棄物與資源回收方式依你所在縣市的規定為準。</p>
+</Guide>

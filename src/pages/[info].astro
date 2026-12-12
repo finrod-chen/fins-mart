@@ -1,12 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
-export function getStaticPaths(){return [
-['about','關於','敗有理 Buy With Why 整理食品、3C、家居用品和玩具的選購條件。從成分、相容性、尺寸和使用情境出發，找出下單前值得比較的資訊。'],
-['method','選品方法','先確認型號、變體、規格來源與推廣資格，再依買家需求評估。未實測不宣稱實測。'],
-['disclosure','聯盟揭露','本站部分頁面包含酷澎聯盟連結。若你透過這些連結購買，本站可能取得佣金。'],
-['privacy','隱私','為了解商品連結的使用情形，本站以 Cloudflare Analytics Engine 記錄出站事件的頁面、商品、平台與連結位置。本站的這項分析不使用分析 Cookie，也不在事件資料集中儲存 IP 位址。點擊後，外部賣場依其隱私政策處理資料。'],
-['contact','聯絡','正式聯絡方式待確認。']
-].map(([info,title,body])=>({params:{info},props:{title,body}}));}
-const {title,body}=Astro.props;
+import { contactEmail, organization } from '../lib/seo.js';
+
+export function getStaticPaths() {
+  const pages = [
+    {
+      info: 'about',
+      title: '關於',
+      description: '敗有理 Buy With Why 是台灣的個人選購筆記站，由小編整理食品、3C、家居用品和玩具在下單前該確認的成分、相容性、尺寸和使用情境。',
+      blocks: [
+        ['p', '敗有理 Buy With Why 是一個台灣的個人選購筆記站，由小編一人經營。我們不寫「十大必買」，只整理買之前該確認的事：成分怎麼看、配件能不能用、尺寸放不放得下。'],
+        ['h2', '我們寫什麼'],
+        ['ul', ['食品：看懂份量、成分、過敏原和保存方式。', '3C：確認接頭、快充協定、瓦數和相容性。', '家居：量好空間，選對安裝方式和材質。', '玩具：核對適用年齡、警語和商品檢驗標識。']],
+        ['h2', '我們怎麼賺錢'],
+        ['p', '本站部分頁面含酷澎聯盟連結，你透過連結購買時，本站可能取得佣金，你付的價格不變。佣金不影響我們寫哪些該注意的地方，詳見聯盟揭露。'],
+        ['links', [['選品方法', '/method/'], ['聯盟揭露', '/disclosure/'], ['聯絡我們', '/contact/']]],
+      ],
+    },
+    {
+      info: 'method',
+      title: '選品方法',
+      description: '敗有理怎麼選題、怎麼挑商品、文字怎麼產生，以及我們不做哪些事。未實測不宣稱實測。',
+      blocks: [
+        ['p', '先確認型號、變體、規格來源與推廣資格，再依買家需求評估。未實測不宣稱實測。下面是我們實際的做法。'],
+        ['h2', '一、選題'],
+        ['p', '參考 Google 搜尋趨勢和季節，挑大家真的在查、而且買前容易買錯的品類，例如快充充電器、收納箱、親子桌遊。'],
+        ['h2', '二、商品從哪裡來'],
+        ['p', '目前只收錄酷澎台灣的商品，透過酷澎聯盟的商品搜尋取得。'],
+        ['h2', '三、怎麼篩選'],
+        ['p', '先用 AI 初篩商品是否符合主題，再由小編審核後才上架。每日推薦區塊來自酷澎當期特價，只保留食品、3C、家居、玩具相關的品項，不列保健食品。'],
+        ['h2', '四、文字怎麼產生'],
+        ['p', '商品卡上的「適合情境」和「下單前確認」由 AI 依商品標題起草，經小編檢查後發布，不代表實測。選購指南引用的規格以原廠或主管機關公開資料為準，並在文末附上來源與查核日。'],
+        ['h2', '五、我們不做的事'],
+        ['ul', ['不宣稱實測過沒有實測的商品。', '不公開價格和庫存，因為酷澎價格與庫存隨時會變。', '不寫醫療、保健功效。']],
+        ['p', '發現資訊有誤或已經過時，歡迎來信告訴我們，我們會修正並更新查核日。'],
+        ['links', [['聯絡我們', '/contact/'], ['聯盟揭露', '/disclosure/']]],
+      ],
+    },
+    {
+      info: 'disclosure',
+      title: '聯盟揭露',
+      description: '本站部分頁面包含酷澎聯盟連結。若你透過這些連結購買，本站可能取得佣金。',
+      blocks: [['p', '本站部分頁面包含酷澎聯盟連結。若你透過這些連結購買，本站可能取得佣金，你付的價格不變。']],
+    },
+    {
+      info: 'privacy',
+      title: '隱私',
+      description: '為了解商品連結的使用情形，本站以 Cloudflare Analytics Engine 記錄出站事件的頁面、商品、平台與連結位置。本站的這項分析不使用分析 Cookie，也不在事件資料集中儲存 IP 位址。點擊後，外部賣場依其隱私政策處理資料。',
+      blocks: [['p', '為了解商品連結的使用情形，本站以 Cloudflare Analytics Engine 記錄出站事件的頁面、商品、平台與連結位置。本站的這項分析不使用分析 Cookie，也不在事件資料集中儲存 IP 位址。點擊後，外部賣場依其隱私政策處理資料。']],
+    },
+    {
+      info: 'contact',
+      title: '聯絡',
+      description: `對敗有理的內容有疑問、發現資訊有誤，或有合作提案，請寫信到 ${contactEmail}。`,
+      blocks: [
+        ['p', '對內容有疑問、發現資訊有誤或已經過時，或有合作提案，都歡迎來信。'],
+        ['email', contactEmail],
+        ['p', '回報錯誤時，附上頁面網址和有問題的段落，我們會比較快處理。本站不提供個別商品的售後服務，訂單與退換貨請直接聯絡酷澎。'],
+      ],
+    },
+  ];
+  return pages.map(page => ({ params: { info: page.info }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const jsonLd = page.info === 'about' || page.info === 'contact' ? [organization()] : [];
 ---
-<Base title={title} description={body}><h1>{title}</h1><p>{body}</p></Base>
+
+<Base title={page.title} description={page.description} crumbs={[[page.title, `/${page.info}/`]]} {jsonLd}>
+  <h1>{page.title}</h1>
+  {page.blocks.map(([kind, value]) => (
+    kind === 'h2' ? <h2>{value}</h2>
+    : kind === 'ul' ? <ul>{value.map(item => <li>{item}</li>)}</ul>
+    : kind === 'email' ? <p><a href={`mailto:${value}`}>{value}</a></p>
+    : kind === 'links' ? <p>{value.map(([label, href], index) => <>{index > 0 && '・'}<a href={href}>{label}</a></>)}</p>
+    : <p>{value}</p>
+  ))}
+</Base>

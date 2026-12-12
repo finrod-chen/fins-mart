@@ -1,12 +1,11 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Guide from '../../layouts/Guide.astro';
 import { categories } from '../../data/categories.js';
 
 const { title, description } = categories.find(category => category.id === 'toys').guides.find(guide => guide.href === Astro.url.pathname);
 ---
 
-<Base {title} {description}>
-  <a href="/topics/toys/">玩具選購</a>
+<Guide {title} {description}>
   <h1>{title}</h1>
   <p>買兒童玩具前，先找所選款式的<strong>適用年齡、中文警語和商品檢驗標識</strong>。網頁有好幾種款式時，從結帳選項回頭核對包裝照片，避免用別款的標示做判斷。</p>
 
@@ -27,6 +26,5 @@ const { title, description } = categories.find(category => category.id === 'toys
   <h2>拆封後再看一次零件</h2>
   <p>先比對說明書與盒內配件，看看零件是否鬆脫，外緣有無尖端或破損。家中有年紀較小的孩子時，把有小零件的玩具獨立收好。標準檢驗局也提醒，拆開的塑膠袋和薄膜應立即移離孩童可拿取的地方。<a href="https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&amp;mp=5&amp;xItem=113952">標準檢驗局兒童玩具選購安全指南</a></p>
 
-  <p><a class="button-link" href="/topics/toys/#products">看玩具商品卡</a></p>
   <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。</p>
-</Base>
+</Guide>

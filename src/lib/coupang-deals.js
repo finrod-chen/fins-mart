@@ -2,6 +2,11 @@ export const dealsPath = '/specials/coupang/';
 export const dealsPageSlug = 'specials/coupang';
 const feedUrl = 'https://raw.githubusercontent.com/finrod-chen/fins-profolio/main/src/data/recommends.json';
 const day = 86_400_000;
+const feedCacheKey = 'https://buywithwhy.com/__cache/goldbox-feed';
+const feedCacheSeconds = 600;
+
+// Goldbox mixes in health supplements, which sit outside the site's four categories.
+const offTopic = /益生菌|乳酸菌|乳清|高蛋白|蛋白粉|肌酸|膠囊|維他命|維生素|魚油|葉黃素|膠原蛋白|酵素|保健|營養補充|葡萄糖胺|B群|薑黃|褪黑|甘胺酸鎂|鈣片|鋅錠/;
 const hour = 3_600_000;
 
 // A Goldbox day begins at 07:00 Taiwan time (23:00 UTC).
@@ -15,10 +20,12 @@ export function normalizeDeals(feed, now = Date.now()) {
 
   const seen = new Set();
   const products = [];
+  let filtered = 0;
   for (const product of source) {
     const id = String(product?.id ?? '');
     const title = typeof product?.title === 'string' ? product.title.trim() : '';
     if (!/^\d{1,24}$/.test(id) || !title || title.length > 250 || seen.has(id)) continue;
+    if (offTopic.test(title)) { filtered += 1; continue; }
     const link = parseUrl(product.url);
     if (link?.origin !== 'https://link.tw.coupang.com' || link.searchParams.get('lptag') !== 'AF5690718' ||
         (link.searchParams.get('pageKey') && link.searchParams.get('pageKey') !== id)) continue;
@@ -31,7 +38,7 @@ export function normalizeDeals(feed, now = Date.now()) {
     products.push({ id: `coupang-${id}`, title, href: product.url, image: hasImage ? product.image : null });
     if (products.length === 6) break;
   }
-  return { updatedAt: new Date(updatedAt).toISOString(), products };
+  return { updatedAt: new Date(updatedAt).toISOString(), products, filtered };
 }
 
 function parseUrl(value) {
@@ -44,7 +51,12 @@ function parseUrl(value) {
   }
 }
 
-export async function fetchDeals() {
+async function loadFeed() {
+  const cache = globalThis.caches?.default;
+  const key = new Request(feedCacheKey);
+  const cached = cache ? await cache.match(key).catch(() => undefined) : undefined;
+  if (cached) return cached.json();
+
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 3500);
   try {
@@ -53,11 +65,25 @@ export async function fetchDeals() {
       redirect: 'manual',
       signal: controller.signal,
     });
-    return response.ok ? normalizeDeals(await response.json()) : null;
-  } catch {
-    return null;
+    if (!response.ok) return null;
+    const body = await response.text();
+    if (cache) {
+      await cache.put(key, new Response(body, {
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': `max-age=${feedCacheSeconds}` },
+      })).catch(() => {});
+    }
+    return JSON.parse(body);
   } finally {
     clearTimeout(timeout);
+  }
+}
+
+export async function fetchDeals() {
+  try {
+    const feed = await loadFeed();
+    return feed ? normalizeDeals(feed) : null;
+  } catch {
+    return null;
   }
 }
 
@@ -76,11 +102,16 @@ export function renderDealsPage(page, deals) {
   headers.delete('ETag');
   headers.delete('Last-Modified');
   const response = new Response(page.body, { status: page.status, headers });
+  if (deals && !deals.products.length && deals.filtered > 0) {
+    return new HTMLRewriter()
+      .on('#deal-status', { element: element => element.setInnerContent('今天的酷澎特價沒有符合本站食品、3C、家居、玩具分類的商品，明天再來看看。') })
+      .transform(response);
+  }
   if (!deals?.products.length) return response;
 
   const cards = deals.products.map(product => (
     `<article class="deal-card">
-      ${product.image ? `<img src="${html(product.image)}" alt="" width="400" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
+      ${product.image ? `<img src="${html(product.image)}" alt="${html(product.title)}" width="400" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
       <h3>${html(product.title)}</h3>
       <a class="button-link" href="${html(product.href)}" target="_blank" rel="sponsored noopener noreferrer" data-fins-outbound data-page-slug="${dealsPageSlug}" data-product-id="${product.id}" data-platform="coupang" data-placement="deal_card" data-test="false">去看看</a>
     </article>`

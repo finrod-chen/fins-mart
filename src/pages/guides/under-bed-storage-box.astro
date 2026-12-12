@@ -1,12 +1,11 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Guide from '../../layouts/Guide.astro';
 import { categories } from '../../data/categories.js';
 
 const { title, description } = categories.find(category => category.id === 'home').guides.find(guide => guide.href === Astro.url.pathname);
 ---
 
-<Base {title} {description}>
-  <a href="/topics/home/">家居選購</a>
+<Guide {title} {description}>
   <h1>{title}</h1>
   <p>選床底收納箱，先量<strong>推入路線的最低高度</strong>，再量床邊能抽出幾公分。床側看起來很高，裡面的橫樑或中央支腳仍可能擋住。床邊靠牆、靠衣櫃或走道窄時，開蓋方式也會影響你能不能拿到最裡面的東西。</p>
 
@@ -32,4 +31,4 @@ const { title, description } = categories.find(category => category.id === 'home
 
   <p><a href="/guides/#home">看更多家居選購指南</a></p>
   <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://www.ikea.com.tw/zh/products/clothes-and-shoe-organisers-and-accessories/clothes-and-shoes-organisers/skubb-art-50591057">IKEA SKUBB 尺寸與把手</a>、<a href="https://www.ikea.com.tw/zh/products/boxes-and-organisers/boxes-and-baskets/sockerbit-art-10411534">IKEA SOCKERBIT 尺寸與盒蓋說明</a>。</p>
-</Base>
+</Guide>

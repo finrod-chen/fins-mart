@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { categories } from '../data/categories.js';
+---
+
+<Base title="找不到這一頁" description="這個網址沒有內容。可以從品類或選購指南重新找起。" draft={true}>
+  <h1>找不到這一頁</h1>
+  <p>網址可能打錯了，或頁面已經移動。可以從下面的品類或選購指南重新找起。</p>
+  <ul>
+    {categories.map(category => <li><a href={`/topics/${category.id}/`}>{category.name}選購</a></li>)}
+    <li><a href="/guides/">全部選購指南</a></li>
+    <li><a href="/specials/coupang/">酷澎專題</a></li>
+  </ul>
+  <p><a class="button-link" href="/">回首頁</a></p>
+</Base>

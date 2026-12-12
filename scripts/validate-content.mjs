@@ -2,6 +2,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { categories } from '../src/data/categories.js';
 import { giftGroups } from '../src/data/coupang-theme.js';
+import { budgetBands } from '../src/data/exchange-gifts.js';
 const {products,offers,content}=JSON.parse(readFileSync(new URL('../src/data/catalog.json',import.meta.url)));
 const categoryIds = new Set(categories.map(category => category.id));
 function unique(rows,key){const seen=new Set();for(const row of rows){const id=key(row);assert(id && !seen.has(id),'Missing or duplicate key: '+id);seen.add(id);}return seen;}
@@ -67,6 +68,15 @@ for (const pick of giftPicks) {
 }
 assert(giftGroups.find(group => group.id === 'kids-gifts').picks.every(pick =>
   products.some(product => product.product_id === pick.id && product.category === 'toys')), 'Children’s gifts must come from the toys category');
+
+unique(budgetBands, band => band.placement);
+for (const band of budgetBands) {
+  for (const pick of band.picks) {
+    required(pick, ['id', 'note', 'checked']);
+    assert(/^\d{4}-\d{2}-\d{2}$/.test(pick.checked), `Invalid budget pick date: ${pick.id}`);
+    assert(ids.has(pick.id) && offers.some(offer => offer.product_id === pick.id && offer.platform === 'coupang'), `Unknown Coupang budget pick: ${pick.id}`);
+  }
+}
 
 const briefs = JSON.parse(readFileSync(new URL('../src/data/guide-briefs.json', import.meta.url)));
 const briefSlugs = unique(briefs, brief => brief.slug);

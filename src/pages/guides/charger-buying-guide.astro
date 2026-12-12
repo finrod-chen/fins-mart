@@ -1,0 +1,39 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['充電器瓦數越高越好嗎？', '不一定。裝置會跟充電器協商需要的功率，用比較高瓦數的合格充電器通常不會傷手機，但只為手機充電時多花的錢也用不到。先看自己最耗電的那台裝置需要多少瓦。'],
+  ['氮化鎵（GaN）充電器有什麼不同？', '氮化鎵是充電器裡功率元件的材料，常讓同瓦數的充電器做得比較小。它不是快充協定，能不能快充仍要看是否支援裝置用的 PD、PPS 或 QC。'],
+  ['怎麼確認充電器有通過檢驗？', '在充電器本體找「商品檢驗標識」，並看廠商、型號和輸出規格是否標示清楚。快充型充電器屬於標準檢驗局的強制檢驗商品。'],
+];
+---
+
+<Guide {title} {description} jsonLd={[faq(questions)]}>
+  <h1>{title}</h1>
+  <p>先看要充的裝置裡最耗電的那台需要多少瓦，再看同時要插幾台，最後確認充電器支援裝置用的快充協定。手機和筆電想一顆搞定，通常要挑有 USB-C 孔、支援 USB PD，而且同時插兩台時筆電那一孔仍有足夠瓦數的款式。</p>
+
+  <h2>三個步驟挑充電器</h2>
+  <table>
+    <thead><tr><th scope="col">步驟</th><th scope="col">怎麼做</th><th scope="col">去哪裡看</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1. 找出需要的瓦數</th><td>看筆電原廠變壓器或手機規格頁寫的充電功率，以最高的那台為準。</td><td>原廠變壓器標籤、手機官網規格。</td></tr>
+      <tr><th scope="row">2. 確認快充協定</th><td>多數 USB-C 筆電和近年手機用 USB PD；部分 Android 手機另需 PPS 才能用到最高速。</td><td>裝置規格頁、充電器輸出標示。</td></tr>
+      <tr><th scope="row">3. 看多孔分配</th><td>多孔充電器同時插多台時，各孔分到的瓦數會變少，要看原廠的分配表。</td><td>商品頁或包裝上的多孔輸出表。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>手機、筆電一顆搞定的條件</h2>
+  <p>如果筆電需要 65W、手機需要 20W，挑「65W」充電器時要注意：同時插兩台時，原廠表上筆電那一孔常會降到 45W 左右，筆電仍能充，但會比較慢。常同時充兩台的人，可以挑總瓦數高一級的款式，或確認分配表裡筆電孔在雙插時的數字。各品牌分配方式不同，請以原廠表為準。</p>
+
+  <h2>別忘了線材</h2>
+  <p>USB-C 線也有瓦數上限。依 USB-IF 規範，通過認證的 USB-C 對 USB-C 線要標示 60W 或 240W。給筆電用 65W 以上充電時，要用能承載對應電流的線，否則充電器再大也只會跑到線材的上限。細節可以看<a href="/guides/usb-c-cable-watts-speed/">USB-C 線怎麼挑</a>。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>想比較 PD 和 PPS 的差別，可以接著讀<a href="/guides/usb-pd-pps-phone-charging/">PD 和 PPS 差在哪</a>；想知道 65W 雙孔實際怎麼分，可以讀<a href="/guides/usb-c-65w-dual-port/">65W 充電器能同時充筆電和手機嗎</a>。</p>
+  <p>查核日 <time datetime="2026-12-12">2026 年 12 月 12 日</time>。<a href="https://www.bsmi.gov.tw/wSite/ct?ctNode=10001&mp=4&xItem=116253">標準檢驗局：選購及使用快充型充電器實用小技巧</a>、<a href="https://www.usb.org/usb-charger-pd">USB-IF：USB Power Delivery</a>、<a href="https://www.usb.org/cable_connector">USB-IF：線材標示規範</a>。</p>
+</Guide>

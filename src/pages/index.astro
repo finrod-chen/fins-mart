@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import GuideList from '../components/GuideList.astro';
 import { guideCategories as categories } from '../lib/guides.js';
+import { organization, website } from '../lib/seo.js';
 ---
-<Base title="買之前，先搞懂" description="食品、3C、家居、玩具的分類選購指南。從規格、成分、尺寸與使用情境出發，弄清楚買前要比較什麼。" wide>
+<Base title="買之前，先搞懂" description="食品、3C、家居、玩具的分類選購指南。從規格、成分、尺寸與使用情境出發，弄清楚買前要比較什麼。" wide jsonLd={[organization(), website()]}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="hero-topic">食品 · 3C · 家居 · 玩具</p>
@@ -26,7 +27,7 @@ import { guideCategories as categories } from '../lib/guides.js';
   <section class="campaign-strip" aria-labelledby="special-title">
     <div>
       <h2 id="special-title">酷澎聖誕專題</h2>
-      <p>挑兒童禮物、交換禮物，也可以查看當期每日推薦。</p>
+      <p>挑兒童禮物、<a href="/guides/exchange-gift-budget/">依 300、500、1000 元預算挑交換禮物</a>，也可以查看當期每日推薦。</p>
     </div>
     <a href="/specials/coupang/" class="button-link">逛酷澎專題 <span aria-hidden="true">↗</span></a>
   </section>

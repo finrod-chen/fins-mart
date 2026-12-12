@@ -5,7 +5,7 @@ import catalog from '../../../data/catalog.json';
 
 const products = catalog.products.filter(product => !product.category || product.topic === 'desk-organization');
 ---
-<Base title="租屋與小空間桌面收納" description="免打孔桌下收納的尺寸與安裝選購指南。" wide>
+<Base title="租屋與小空間桌面收納" description="免打孔桌下收納的尺寸與安裝選購指南。" wide crumbs={[['家居', '/topics/home/'], ['桌面收納', '/topics/desk-organization/']]}>
   <nav class="breadcrumb" aria-label="頁面位置"><a href="/">首頁</a><span aria-hidden="true">/</span><a href="/topics/home/">家居</a><span aria-hidden="true">/</span><span aria-current="page">桌面收納</span></nav>
   <section class="topic-hero" aria-labelledby="topic-title">
     <div>
