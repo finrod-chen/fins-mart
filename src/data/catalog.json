@@ -529,6 +529,16 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/ozkCXP-Wksj5NAvnoxDlEYIEV3bxu5MwvAELE216rIVVEH_ScLnB8cq7xOdhejEtvJv78gnNJggYusx736hN72L3IzfAMCT14weNadgQLffqZAi88x9LZ_lRVjAPFwIQxd8gruBr6Dpvyxb1GEF9KahBPLZVBTE5lYH_DKSYKAra1NL6BHWGWwk95uOSgR6vqgeE5b2SHl4vIxLf6WqcGCFHaElum2iBaa2eULPxrzn_kUJ4rffOHFiOi9zJE8l2rrWft0jX1dzTDjtiDvvwygErCG_MESihGbBuG53twobNeKaNMJVWc0ciTfpXpx1Ej5YUkZBpSJXoydsZRSDyr3Owkw==",
       "suitable_for": "適合喜歡便捷沖泡方式且偏好柑橘調性咖啡的消費者，方便在日常工作中快速享用一杯風味穩定的飲品。",
       "avoid_if": "購買前請務必詳閱包裝上的成分標示與過敏原資訊，確認無不耐受物質並評估單包份量是否符合實際飲用需求。"
+    },
+    {
+      "product_id": "coupang-707105723826199",
+      "name": "asmodee 我的情緒小怪獸 旅行版 桌遊",
+      "category": "toys",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-12T12:00:12.600Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/Edqd-dnc902Ld_oSEblO0epUcgL3ISuInLF1KyCPkRe0jjamnhU9tO1f3cJTSoyNNGaI-TZKVyCAuoD_bMtu5b_74-2xhWQvGrnB9VgN2PEjuqe_Ccsfz-EXUB5BrllOtUtzZtz_bEbNnJKYEgYAlpgA4ri6MmzYLNuq3yWycSz2ciRyni873rj9YzV0GxnoK4f5S73QWgznDSZ9FliI7GfVpKIhQ5P7GxbOf7ooIJNysuZUn_epAo5QuolpoPHXngA-UX9xE3yQY-OTSmLh-zCB_rSDwxa1XTkpOjsDXi8tAkLbDFioUn2yjtfve9ErlmHcaEV1HIO4IKQ4Lts9bmPnINHz",
+      "suitable_for": "適合想要快速體驗情緒教育主題桌遊，並偏好輕量攜帶版本的玩家。",
+      "avoid_if": "先核對所選款式的適用年齡、商品檢驗標識、中文警語和零件清單。"
     }
   ],
   "offers": [
@@ -1059,6 +1069,16 @@
       "product_id": "coupang-171123140427779",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-66413252477eddff&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D171123140427779%26itemId%3D272593735090179%26vendorItemId%3D272591734390787&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D171123140427779%26itemId%3D272593735090179%26vendorItemId%3D272591734390787%26traceid%3DV0-153-66413252477eddff%26requestId%3D20261212140004659021122179%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
       "checked_at": "2026-12-12T06:00:12.588Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "707105723826199",
+      "variant_id": "unverified",
+      "product_id": "coupang-707105723826199",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-e42f175bf81d85c8&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D707105723826199%26itemId%3D707105723908120%26vendorItemId%3D707105723924492&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D707105723826199%26itemId%3D707105723908120%26vendorItemId%3D707105723924492%26traceid%3DV0-153-e42f175bf81d85c8%26requestId%3D20261212200010679021126995%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
+      "checked_at": "2026-12-12T12:00:12.600Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
