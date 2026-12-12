@@ -131,6 +131,24 @@ export const categories = [
     color: 'rose',
     guides: [
       {
+        href: '/guides/lunar-new-year-board-games/',
+        checked: '2026-12-12',
+        title: '過年家族聚會桌遊怎麼挑？依人數、年齡差和一局時間來選',
+        description: '人多、年齡差大的過年聚會，挑規則簡單、一局 10 到 20 分鐘的桌遊，並核對盒子上的人數和適用年齡。',
+      },
+      {
+        href: '/guides/kids-jigsaw-puzzle-buying-guide/',
+        checked: '2026-12-12',
+        title: '兒童拼圖怎麼挑？依孩子拼得完的片數，從第一套到分階拼圖',
+        description: '先確認適用年齡，再依孩子目前拼得完幾片選片數。第一次玩選大片少片，拼得順手再換分階拼圖。',
+      },
+      {
+        href: '/guides/large-building-blocks-buying-guide/',
+        checked: '2026-12-12',
+        title: '大顆粒積木怎麼挑？看收納方式、顆數和能不能互接',
+        description: '比較附收納桶或袋子的組合、顆數多寡，並在下單前確認能不能和家裡現有的積木接在一起。',
+      },
+      {
         href: '/guides/lego-brick-storage/',
         checked: '2026-12-12',
         title: '樂高和積木怎麼收納？依顆粒大小和孩子的玩法來分',

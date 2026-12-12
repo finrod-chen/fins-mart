@@ -3,6 +3,7 @@ import { canIndex } from '../lib/indexing.js';
 import { guideCategories as categories } from '../lib/guides.js';
 import { productCategory } from '../data/categories.js';
 import { exchangeGiftPath } from '../data/exchange-gifts.js';
+import { pickPages } from '../data/pick-pages.js';
 
 const day = value => value?.slice(0, 10);
 const latest = values => values.filter(Boolean).sort().at(-1);
@@ -19,6 +20,7 @@ const entries = [
   ['/guides/', allGuidesDate],
   ...categories.flatMap(({ guides }) => guides.map(guide => [guide.href, guideDate(guide)])),
   [exchangeGiftPath, '2026-12-12'],
+  ...pickPages.filter(page => page.seasonal).map(page => [page.path, page.published]),
   ['/topics/desk-organization/', latest(catalog.products.filter(product => !product.category || product.topic === 'desk-organization').map(product => day(product.reviewed_at)))],
   ['/specials/coupang/'],
   ['/about/'],
