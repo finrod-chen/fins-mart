@@ -1,0 +1,44 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import PickGroups from '../../components/PickGroups.astro';
+import catalog from '../../data/catalog.json';
+import { categories } from '../../data/categories.js';
+import { pickPage } from '../../data/pick-pages.js';
+import { faq, itemList } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'toys').guides.find(guide => guide.href === Astro.url.pathname);
+const page = pickPage('/guides/lunar-new-year-board-games/');
+const names = page.groups.flatMap(group => group.picks)
+  .flatMap(pick => catalog.products.filter(product => product.product_id === pick.id).map(product => ({ name: product.name })));
+const jsonLd = [faq(page.faq), itemList('過年家族聚會桌遊', names)];
+---
+
+<Guide {title} {description} {jsonLd}>
+  <h1>{title}</h1>
+  <p>過年聚會人多、年齡差大，挑桌遊先看三件事：盒子上的遊戲人數夠不夠、年紀最小的孩子看不看得懂規則、一局要玩多久。規則一分鐘講得完、一局 10 到 20 分鐘的遊戲，最容易讓大人小孩輪流上桌。</p>
+
+  <h2>依聚會情況挑</h2>
+  <table>
+    <thead><tr><th scope="col">聚會情況</th><th scope="col">怎麼挑</th><th scope="col">要確認的項目</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">十幾個人、輪流玩</th><td>一局短、可以隨時換人的遊戲，一局結束換下一批上桌。</td><td>盒子上的遊戲人數上限，超過就分兩桌或組隊。</td></tr>
+      <tr><th scope="row">小孩和長輩一起</th><td>以年紀最小的孩子看得懂的規則為準，字多的遊戲讓大人小孩組隊。</td><td>包裝上的適用年齡和警語。</td></tr>
+      <tr><th scope="row">回老家、行李有限</th><td>卡牌類或旅行版，盒子小、零件少，掉了一張也不影響。</td><td>盒子尺寸和零件清單。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>我們整理的幾款桌遊</h2>
+  <p>年齡、人數和時間以原廠或代理商公開的資料為準，每張卡片都寫了資料來自哪裡。我們沒有實際玩過，買之前請再核對你選的版本包裝。</p>
+  <PickGroups {page} headingLevel={3} />
+
+  <h2>常見問題</h2>
+  {page.faq.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>想看怎麼讀桌遊盒子上的標示，可以看<a href="/guides/family-board-game-buying/">親子桌遊怎麼挑</a>；要送禮的話，可以看<a href="/guides/lunar-new-year-gifts/">過年送禮怎麼挑</a>。</p>
+  <p>查核日 <time datetime="2026-12-12">2026 年 12 月 12 日</time>。資料來源：<a href="https://www.swanpanasia.com/products/catch-the-head">新天鵝堡《找腦袋》</a>、<a href="https://2plus.com.tw/product/z642-mandarin-phonetic-monster/">灣加遊戲《注音獸》</a>、<a href="https://www.tomor.com/SalePage/Index/11607009">明日工作室《水豚逛夜市》</a>。</p>
+  <aside class="disclosure" aria-label="聯盟連結揭露">本頁含酷澎聯盟連結。透過這些連結購買，本站可能取得佣金。 <a href="/disclosure/">聯盟揭露</a></aside>
+</Guide>
+
+<style>
+  .disclosure { color: var(--soft-ink); padding-top: .9rem; border-top: 1px solid var(--line); font-size: .9rem; }
+</style>

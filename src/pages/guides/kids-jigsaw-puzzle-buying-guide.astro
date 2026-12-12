@@ -1,0 +1,44 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import PickGroups from '../../components/PickGroups.astro';
+import catalog from '../../data/catalog.json';
+import { categories } from '../../data/categories.js';
+import { pickPage } from '../../data/pick-pages.js';
+import { faq, itemList } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'toys').guides.find(guide => guide.href === Astro.url.pathname);
+const page = pickPage('/guides/kids-jigsaw-puzzle-buying-guide/');
+const names = page.groups.flatMap(group => group.picks)
+  .flatMap(pick => catalog.products.filter(product => product.product_id === pick.id).map(product => ({ name: product.name })));
+const jsonLd = [faq(page.faq), itemList('兒童拼圖依程度挑選', names)];
+---
+
+<Guide {title} {description} {jsonLd}>
+  <h1>{title}</h1>
+  <p>挑兒童拼圖，先確認孩子的年齡符合包裝上的適用年齡，再依孩子目前拼得完幾片來選片數：第一次玩選片數少、每片大的；拼得順手後，選比現在多一點的片數，或一盒有好幾種難度的分階拼圖。圖案選孩子喜歡的動物或角色，比較願意拼到最後。</p>
+
+  <h2>依孩子的程度挑</h2>
+  <table>
+    <thead><tr><th scope="col">孩子的情況</th><th scope="col">建議挑法</th><th scope="col">要確認的項目</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">第一次玩拼圖</th><td>片數少、每片大，圖案是認得的動物或東西。</td><td>包裝上的片數、適用年齡和警語。</td></tr>
+      <tr><th scope="row">拼得完，想要挑戰</th><td>片數比現在多一點，或選一盒有幾種片數的分階拼圖。</td><td>每一階的片數，和孩子拼過的片數比一比。</td></tr>
+      <tr><th scope="row">有特別喜歡的角色</th><td>用角色拼圖提高興趣，片數不要一下加太多。</td><td>確認不是給大人拼的高片數款。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>收納也要一起想</h2>
+  <p>拼圖最怕少一片。選有收納袋或一幅一袋的款式，玩完數一數再收；一盒有好幾幅的，可以在每片背面做小記號，混在一起時比較好分。家裡有更小的孩子時，片很小的拼圖要收在他們拿不到的地方。</p>
+
+  <PickGroups {page} />
+
+  <h2>常見問題</h2>
+  {page.faq.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>選購玩具要核對的標示，可以看<a href="/guides/children-toy-labels/">兒童玩具怎麼挑</a>。查核日 <time datetime="2026-12-12">2026 年 12 月 12 日</time>。<a href="https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&mp=5&xItem=113952">標準檢驗局玩具選購注意事項</a>。</p>
+  <aside class="disclosure" aria-label="聯盟連結揭露">本頁含酷澎聯盟連結。透過這些連結購買，本站可能取得佣金。 <a href="/disclosure/">聯盟揭露</a></aside>
+</Guide>
+
+<style>
+  .disclosure { color: var(--soft-ink); padding-top: .9rem; border-top: 1px solid var(--line); font-size: .9rem; }
+</style>
