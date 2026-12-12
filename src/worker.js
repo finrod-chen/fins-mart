@@ -4,6 +4,7 @@ import { giftGroups } from './data/coupang-theme.js';
 import { budgetBands, exchangeGiftPageSlug } from './data/exchange-gifts.js';
 import { pickPages } from './data/pick-pages.js';
 import { dealsPageSlug, dealsPath, fetchDeals, renderDealsPage } from './lib/coupang-deals.js';
+import { cycleIndex, dailyItems, dailyPickPlacement } from './lib/daily-picks.js';
 import { siteOrigin } from './lib/site.js';
 
 const allowedTopics = new Set(categories.map(category => `topics/${category.id}`));
@@ -18,7 +19,11 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === dealsPath && request.method === 'GET') {
       const page = await env.ASSETS.fetch(new Request(url));
-      return page.ok ? renderDealsPage(page, await fetchDeals()) : page;
+      if (!page.ok) return page;
+      const deals = await fetchDeals();
+      const now = Date.now();
+      const cycleStart = cycleIndex(now) * 86_400_000 - 3_600_000;
+      return renderDealsPage(page, dailyItems(deals, catalog, now), deals?.products.length ? deals.updatedAt : cycleStart);
     }
     if (url.pathname !== '/api/outbound') {
       return env.ASSETS.fetch(request);
@@ -43,12 +48,14 @@ export default {
       (await fetchDeals())?.products.some(product => product.id === id);
     const isGiftClick = page === dealsPageSlug && platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
       giftGroups.some(group => group.placement === placement && group.picks.some(pick => pick.id === id));
+    const isDailyPick = page === dealsPageSlug && placement === dailyPickPlacement && platform === 'coupang' &&
+      visibleOffers.has(`${id}:${platform}`);
     const isBudgetClick = page === exchangeGiftPageSlug && platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
       budgetBands.some(band => band.placement === placement && band.picks.some(pick => pick.id === id));
     const isPickClick = platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
       pickPages.some(pickPage => pickPage.pageSlug === page &&
         pickPage.groups.some(group => group.placement === placement && group.picks.some(pick => pick.id === id)));
-    if (!isCatalogClick && !isDealClick && !isGiftClick && !isBudgetClick && !isPickClick) {
+    if (!isCatalogClick && !isDealClick && !isGiftClick && !isBudgetClick && !isDailyPick && !isPickClick) {
       return new Response(null, { status: 400 });
     }
     const eventType = request.headers.get('X-BWW-Test') === '1' ? 'qa' : 'outbound';

@@ -96,28 +96,26 @@ function html(value) {
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
-export function renderDealsPage(page, deals) {
+export function renderDealsPage(page, items, updatedAt) {
   const headers = new Headers(page.headers);
   headers.set('Cache-Control', 'no-store');
   headers.delete('ETag');
   headers.delete('Last-Modified');
   const response = new Response(page.body, { status: page.status, headers });
-  if (deals && !deals.products.length && deals.filtered > 0) {
-    return new HTMLRewriter()
-      .on('#deal-status', { element: element => element.setInnerContent('今天的酷澎特價沒有符合本站食品、3C、家居、玩具分類的商品，明天再來看看。') })
-      .transform(response);
-  }
-  if (!deals?.products.length) return response;
+  if (!items?.length) return response;
 
-  const cards = deals.products.map(product => (
+  const cards = items.map(item => (
     `<article class="deal-card">
-      ${product.image ? `<img src="${html(product.image)}" alt="${html(product.title)}" width="400" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
-      <h3>${html(product.title)}</h3>
-      <a class="button-link" href="${html(product.href)}" target="_blank" rel="sponsored noopener noreferrer" data-fins-outbound data-page-slug="${dealsPageSlug}" data-product-id="${product.id}" data-platform="coupang" data-placement="deal_card" data-test="false">去看看</a>
+      <p class="deal-kind">${item.kind === 'deal' ? '酷澎今日特價' : '本站精選'}</p>
+      ${item.image ? `<img src="${html(item.image)}" alt="${html(item.title)}" width="400" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
+      <h3>${html(item.title)}</h3>
+      ${item.note ? `<p>${html(item.note)}</p>` : ''}
+      ${item.check ? `<p class="deal-check"><strong>下單前確認</strong> ${html(item.check)}</p>` : ''}
+      <a class="button-link" href="${html(item.href)}" target="_blank" rel="sponsored noopener noreferrer" data-fins-outbound data-page-slug="${dealsPageSlug}" data-product-id="${html(item.id)}" data-platform="coupang" data-placement="${item.kind === 'deal' ? 'deal_card' : 'daily_pick'}" data-test="false">去看看</a>
     </article>`
   )).join('');
   return new HTMLRewriter()
-    .on('#deal-status', { element: element => element.setInnerContent(`更新時間：${timestamp.format(new Date(deals.updatedAt))}（台灣時間）`) })
+    .on('#deal-status', { element: element => element.setInnerContent(`更新時間：${timestamp.format(new Date(updatedAt))}（台灣時間）`) })
     .on('#deal-list', { element: element => element.setInnerContent(cards, { html: true }) })
     .transform(response);
 }

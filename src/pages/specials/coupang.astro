@@ -51,7 +51,7 @@ const groups = giftGroups.map(group => ({
     ))}
   </section>
   <section id="daily-recommendations" class="campaign-products" aria-labelledby="deals-title">
-    <div class="section-header"><div><h2 id="deals-title">每日推薦</h2><p>酷澎 Goldbox 當期商品，只列出食品、3C、家居、玩具相關的品項。下單前請在賣場確認活動價、會員資格和可選規格。</p></div></div>
+    <div class="section-header"><div><h2 id="deals-title">每日推薦</h2><p>酷澎當期特價中符合本站食品、3C、家居、玩具分類的商品；特價不足時，補上本站已審核的精選商品，每天換一批。下單前請在賣場確認價格與規格。</p></div></div>
     <p id="deal-status">目前沒有可確認的當期商品，請稍後再查看。</p>
     <div id="deal-list" class="cards"></div>
   </section>
@@ -80,8 +80,11 @@ const groups = giftGroups.map(group => ({
   .gift-card :global(a:hover) { background: #1c382a; }
   .more-toys { display: inline-block; margin-top: 1rem; }
   #deal-status { margin-bottom: 1.1rem; color: var(--soft-ink); }
-  #deal-list :global(.deal-card) { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: 1rem; padding: 1.25rem; border-radius: 1.15rem; border: 1px solid var(--line); background: var(--surface); }
+  #deal-list :global(.deal-card) { display: grid; grid-template-rows: auto; justify-items: start; gap: 1rem; padding: 1.25rem; border-radius: 1.15rem; border: 1px solid var(--line); background: var(--surface); }
   #deal-list :global(.deal-card img) { aspect-ratio: 5 / 3; object-fit: contain; border-radius: .65rem; background: white; }
   #deal-list :global(.deal-card h3) { font-family: var(--serif); font-size: 1.1rem; }
+  #deal-list :global(.deal-card p) { font-size: .9rem; color: var(--soft-ink); }
+  #deal-list :global(.deal-card .deal-kind) { font-size: .78rem; font-weight: 700; color: var(--pine); }
+  #deal-list :global(.deal-card .deal-check strong) { color: var(--pine); margin-right: .3rem; }
   .deal-disclosure { margin-top: 1.5rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--soft-ink); font-size: .9rem; }
 </style>
