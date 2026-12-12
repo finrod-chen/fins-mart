@@ -509,6 +509,26 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/maZWxdpHNVVH6kVtmejsYo4t9D3RT5fcZ7VGeeYfZht0WT6qa8JvwgT4Ct4uTjZtDexPpq9PoP5bDqW2QA-Bz_hNfuy2YuuLKwebMd4dfqCj0TWciARniNnz5rkxoVnHKtUQldg5m0Wi4CcUwHhtyTBO0bryy8O8zJiQWDeEP1XWqArnePkrIlekJ3og9kYE5zpkmvl4LkOQU0MRAdwijsvVqwhmNtnxTn-SqW83GhtCHm8TahVncSu01U-xFZ_RbrRhtnLGUksHMqOyNu4er0IVjyqAalM1VrdLHWEqbjYW7Lf8F6pSLl1lkzLnfezulPPRP0qsUIvax3jww8J_VHRboA==",
       "suitable_for": "適合尋求組合玩法與拼圖體驗的孩童與家長。",
       "avoid_if": "先核對所選款式的適用年齡、商品檢驗標識、中文警語和零件清單。"
+    },
+    {
+      "product_id": "coupang-171124381925376",
+      "name": "ucc 職人的珈琲 濃萃重焙濾掛式咖啡",
+      "category": "food",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-12T06:00:12.588Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/DOJihg8o5YuohqShDIOl4W5LfncAHUQuqHhBhV40gcVaaJtnopnM0Dd0RkdANK7wVF35KsYegGCK3fB0c0usow4kwVCDVa8MPD1d1jzSb__QnuIbfrt68SNft6uUk4WsXzAuC9hmxluDZQgADhEYFZjZ9eIWo7JEbLUPlQK1p3gxDSfxv5ffK5Jt-qrP1fgv-uSb-g3qMHrqmyFHLVJhsgG1mynB6PZBx83-BRJ9GU_stDBFzvCIw5at2mmXpkFptcRlgAsUP6vh3Te3A7udtYMxynUJZ4pmRcQskO0CX84HoM4c9I-U2LoqIHbd0hkAW9mO5Tvze-2SwisNr4NRcEbUXA==",
+      "suitable_for": "適合想比較不同包裝份量與準備方式的買家。",
+      "avoid_if": "下單前核對所選款的完整成分、過敏原標示與保存方式。"
+    },
+    {
+      "product_id": "coupang-171123140427779",
+      "name": "ucc 冠軍監修甘醇橙香濾掛式咖啡",
+      "category": "food",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-12T06:00:12.588Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/ozkCXP-Wksj5NAvnoxDlEYIEV3bxu5MwvAELE216rIVVEH_ScLnB8cq7xOdhejEtvJv78gnNJggYusx736hN72L3IzfAMCT14weNadgQLffqZAi88x9LZ_lRVjAPFwIQxd8gruBr6Dpvyxb1GEF9KahBPLZVBTE5lYH_DKSYKAra1NL6BHWGWwk95uOSgR6vqgeE5b2SHl4vIxLf6WqcGCFHaElum2iBaa2eULPxrzn_kUJ4rffOHFiOi9zJE8l2rrWft0jX1dzTDjtiDvvwygErCG_MESihGbBuG53twobNeKaNMJVWc0ciTfpXpx1Ej5YUkZBpSJXoydsZRSDyr3Owkw==",
+      "suitable_for": "適合喜歡便捷沖泡方式且偏好柑橘調性咖啡的消費者，方便在日常工作中快速享用一杯風味穩定的飲品。",
+      "avoid_if": "購買前請務必詳閱包裝上的成分標示與過敏原資訊，確認無不耐受物質並評估單包份量是否符合實際飲用需求。"
     }
   ],
   "offers": [
@@ -1019,6 +1039,26 @@
       "product_id": "coupang-542949582553089",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-d8d707a11bbc3631&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D542949582553089%26itemId%3D542949582471168%26vendorItemId%3D513501432807427&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D542949582553089%26itemId%3D542949582471168%26vendorItemId%3D513501432807427%26traceid%3DV0-153-d8d707a11bbc3631%26requestId%3D20261211140009181021120308%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
       "checked_at": "2026-12-11T06:00:12.568Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "171124381925376",
+      "variant_id": "unverified",
+      "product_id": "coupang-171124381925376",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-aee2f4d73b312080&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D171124381925376%26itemId%3D272593768644619%26vendorItemId%3D272592820748298&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D171124381925376%26itemId%3D272593768644619%26vendorItemId%3D272592820748298%26traceid%3DV0-153-aee2f4d73b312080%26requestId%3D20261212140004659021122179%26token%3D31850C%257CGM%26pt%3D0%26slot%3D2&vtm_channel=open_search",
+      "checked_at": "2026-12-12T06:00:12.588Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "171123140427779",
+      "variant_id": "unverified",
+      "product_id": "coupang-171123140427779",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-66413252477eddff&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D171123140427779%26itemId%3D272593735090179%26vendorItemId%3D272591734390787&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D171123140427779%26itemId%3D272593735090179%26vendorItemId%3D272591734390787%26traceid%3DV0-153-66413252477eddff%26requestId%3D20261212140004659021122179%26token%3D31850C%257CGM%26pt%3D0%26slot%3D5&vtm_channel=open_search",
+      "checked_at": "2026-12-12T06:00:12.588Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
