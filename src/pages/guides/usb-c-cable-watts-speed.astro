@@ -1,12 +1,11 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Guide from '../../layouts/Guide.astro';
 import { categories } from '../../data/categories.js';
 
 const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
 ---
 
-<Base {title} {description}>
-  <a href="/topics/tech/">3C 選購</a>
+<Guide {title} {description}>
   <h1>{title}</h1>
   <p>替筆電換線，先用原廠建議的充電瓦數篩選。要接外接硬碟或螢幕，再另外查<strong>資料傳輸和影像相容性</strong>。例如 Apple 的 2 公尺 240W USB-C 充電線，原廠標示資料傳輸仍是 USB 2 速率。</p>
 
@@ -28,4 +27,4 @@ const { title, description } = categories.find(category => category.id === 'tech
 
   <p><a href="/guides/usb-c-65w-dual-port/">看 65W 充電器雙埠同時使用時怎麼分配功率</a></p>
   <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Cables+and+Connectors">USB-IF 線材標誌要求</a>、<a href="https://www.apple.com/tw/shop/product/myqt3fe/a/240w-usb-c-%E5%85%85%E9%9B%BB%E9%80%A3%E6%8E%A5%E7%B7%9A-2-%E5%85%AC%E5%B0%BA">Apple 240W 充電線規格</a>、<a href="https://support.apple.com/zh-tw/118204">Apple Thunderbolt Pro 影像規格</a>。</p>
-</Base>
+</Guide>

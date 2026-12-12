@@ -6,7 +6,7 @@ const visibleOffers = offers.filter(offer => offer.availability !== 'unavailable
 <article class="product-card">
   {product.demo && <small>測試資料・非實際商品</small>}
   {product.image_url && (
-    <img class="product-image" src={product.image_url} alt="" width="480" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    <img class="product-image" src={product.image_url} alt={product.name} width="480" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
   )}
   <h3>{product.name}</h3>
   {product.demo ? (

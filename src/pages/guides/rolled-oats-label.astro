@@ -1,11 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Guide from '../../layouts/Guide.astro';
 import { categories } from '../../data/categories.js';
 const { title, description } = categories.find(category => category.id === 'food').guides.find(guide => guide.href === Astro.url.pathname);
 ---
 
-<Base {title} {description}>
-  <a href="/topics/food/">食品選購</a>
+<Guide {title} {description}>
   <h1>{title}</h1>
   <p>想買一包每天自己搭配的燕麥，先看<strong>完整成分、同重量的糖量和淨重</strong>。袋子正面的「原味」、「大燕麥片」或「高纖」各在說不同的事，看到其中一個詞，仍要翻到背面核對你在意的條件。</p>
 
@@ -29,4 +28,4 @@ const { title, description } = categories.find(category => category.id === 'food
   <p><a href="/guides/instant-vs-rolled-oats/">只有熱水可以泡嗎？比較即食、快煮和大燕麥片</a></p>
   <p><a href="/guides/drip-bag-vs-instant-coffee/">濾掛咖啡和即溶咖啡怎麼選？</a></p>
   <p>查核日 <time datetime="2026-12-05">2026 年 12 月 5 日</time>。<a href="https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f637152869676518024#page=7">食藥署包裝食品營養標示問答</a>。</p>
-</Base>
+</Guide>

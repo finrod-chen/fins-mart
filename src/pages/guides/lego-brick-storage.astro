@@ -1,0 +1,38 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'toys').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['樂高要依顏色分還是依形狀分？', '年紀較小、只是自由拼的孩子，一個大箱子就夠；會照說明書拼的孩子，依形狀或種類分（例如方塊、薄板、輪子、人偶）比依顏色分更好找零件。'],
+  ['家裡有小小孩，積木要怎麼收？', '小顆粒積木和小零件要收在小小孩拿不到的高處或有蓋的盒子裡。標準檢驗局提醒，家中有多個年齡的孩子時要特別留意小零件，避免誤吞。'],
+  ['拼好的作品要怎麼放？', '想保留的作品可以放在專用層架或透明展示盒，留一區給「正在拼」的作品，用托盤或大淺盤裝著，收拾時整盤移走就好。'],
+];
+---
+
+<Guide {title} {description} jsonLd={[faq(questions)]}>
+  <h1>{title}</h1>
+  <p>積木收納要配合孩子的年齡和玩法：大顆粒積木用一個好倒、好收的大箱子就夠；小顆粒的樂高依形狀或種類分格，找零件比較快；拼到一半的作品放在托盤上整盤收。家裡有更小的孩子時，小零件要收高、收緊。</p>
+
+  <h2>依積木種類選收納</h2>
+  <table>
+    <thead><tr><th scope="col">情況</th><th scope="col">建議收法</th><th scope="col">要確認的項目</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">大顆粒積木（適合年紀較小的孩子）</th><td>一個有蓋、開口大的收納箱或附輪子的箱子。</td><td>孩子自己打不打得開蓋子、箱子拿起來會不會太重。</td></tr>
+      <tr><th scope="row">小顆粒樂高、自由拼</th><td>幾個中型盒子，依大類分（方塊、薄板、特殊零件）。</td><td>盒子能否疊放、蓋子會不會一掀就全倒。</td></tr>
+      <tr><th scope="row">照說明書拼的套組</th><td>分格盒或夾鏈袋，一套一袋，說明書一起放。</td><td>分格大小是否放得下最大的零件。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>讓孩子自己收得回去</h2>
+  <p>收納方式越簡單，孩子越願意自己收。箱子外貼上零件照片或圖示，比貼文字更容易看懂；常玩的放在孩子搆得到的高度，少玩的再收到高處。玩的時候在地上鋪一塊遊戲墊或大布，收拾時把四角拉起來就能倒回箱子。</p>
+
+  <h2>注意小零件安全</h2>
+  <p>選購和收納時，都以包裝上的適用年齡和警語為準。家中同時有學齡前和更大的孩子時，小顆粒積木和人偶配件最好收在有蓋的盒子並放在高處。選購玩具要核對的標示，可以看<a href="/guides/children-toy-labels/">兒童玩具怎麼挑</a>。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>查核日 <time datetime="2026-12-12">2026 年 12 月 12 日</time>。<a href="https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&mp=5&xItem=113952">標準檢驗局玩具選購注意事項</a>。</p>
+</Guide>

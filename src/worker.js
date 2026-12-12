@@ -1,6 +1,7 @@
 import catalog from './data/catalog.json';
 import { categories, productCategory } from './data/categories.js';
 import { giftGroups } from './data/coupang-theme.js';
+import { budgetBands, exchangeGiftPageSlug } from './data/exchange-gifts.js';
 import { dealsPageSlug, dealsPath, fetchDeals, renderDealsPage } from './lib/coupang-deals.js';
 import { siteOrigin } from './lib/site.js';
 
@@ -41,7 +42,9 @@ export default {
       (await fetchDeals())?.products.some(product => product.id === id);
     const isGiftClick = page === dealsPageSlug && platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
       giftGroups.some(group => group.placement === placement && group.picks.some(pick => pick.id === id));
-    if (!isCatalogClick && !isDealClick && !isGiftClick) {
+    const isBudgetClick = page === exchangeGiftPageSlug && platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
+      budgetBands.some(band => band.placement === placement && band.picks.some(pick => pick.id === id));
+    if (!isCatalogClick && !isDealClick && !isGiftClick && !isBudgetClick) {
       return new Response(null, { status: 400 });
     }
     const eventType = request.headers.get('X-BWW-Test') === '1' ? 'qa' : 'outbound';

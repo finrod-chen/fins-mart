@@ -1,0 +1,38 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'home').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['收納箱的尺寸要看內徑還是外徑？', '要放進櫃子或床底，看外徑；要確認東西放不放得進去，看內徑。商品頁只寫一組數字時，先問清楚是哪一種。'],
+  ['折疊收納箱耐用嗎？', '折疊款的好處是不用時能收扁，缺點是側邊結構較弱，疊放時能承受的重量通常比一體成型的箱子少。要疊高放重物，先看商品標示的承重或建議疊放層數。'],
+  ['透明收納箱適合放什麼？', '適合需要一眼看到內容的東西，例如季節衣物、玩具和雜物分類。放在會曬到太陽的地方時，衣物和塑膠本身都可能褪色或變脆，這類位置可以改用不透光的款式。'],
+];
+---
+
+<Guide {title} {description} jsonLd={[faq(questions)]}>
+  <h1>{title}</h1>
+  <p>先決定要收什麼、放在哪裡、多久拿一次，再挑款式：不常拿又要省空間，選能疊放的掀蓋箱；常拿的小東西，選不用搬開上層就能拉出的抽屜式；只在換季用，選不用時能收扁的折疊款。買之前一定要量放置位置的寬、深、高。</p>
+
+  <h2>三種收納箱怎麼選</h2>
+  <table>
+    <thead><tr><th scope="col">款式</th><th scope="col">適合</th><th scope="col">要確認的項目</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">掀蓋式（可疊放）</th><td>換季衣物、備品、不常拿的東西。</td><td>外徑能否放進櫃子、蓋子能否卡緊、疊放層數建議。</td></tr>
+      <tr><th scope="row">抽屜式</th><td>每天會拿的衣物、文具、小雜物。</td><td>抽屜拉出所需的前方空間、滑軌或輪子是否順。</td></tr>
+      <tr><th scope="row">折疊式</th><td>季節性、偶爾才用的收納，或搬家暫放。</td><td>展開後的穩固度、承重說明、收扁後的厚度。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>量尺寸的三個重點</h2>
+  <p>第一，量放置空間時要扣掉門框、踢腳板和層板的厚度。第二，掀蓋箱要多留打開蓋子的高度，抽屜式要多留往前拉的深度。第三，商品頁的尺寸可能是外徑也可能是內徑，箱壁越厚差距越大，放衣物時影響不大，放書或固定尺寸的盒子時就要算清楚。</p>
+
+  <h2>材質和清潔</h2>
+  <p>塑膠收納箱多數可以用濕布擦拭，布面折疊箱較輕但比較怕潮濕。放在陽台或潮濕的儲藏室時，先選塑膠材質並在箱內放乾燥劑。要收床底的話，可以接著看<a href="/guides/under-bed-storage-box/">床底收納箱怎麼量淨高和抽拉空間</a>。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>本文依常見款式的公開規格整理，未實測。查核日 <time datetime="2026-12-12">2026 年 12 月 12 日</time>。</p>
+</Guide>

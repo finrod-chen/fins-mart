@@ -2,22 +2,26 @@ export const categories = [
   {
     id: 'food',
     name: '食品',
+    heading: '食品選購：看懂份量、成分與保存',
     title: '看懂份量、成分與保存',
     description: '從包裝標示和使用情境比較食品。拆封後吃不吃得完，和買哪一款一樣重要。',
     color: 'sand',
     guides: [
       {
         href: '/guides/instant-vs-rolled-oats/',
+        checked: '2026-12-07',
         title: '即食燕麥片和大燕麥片差在哪？熱水沖泡、快煮與口感怎麼選',
         description: '只有熱水、方便微波或想保留片感時，分別該看哪些沖泡說明和包裝標示。',
       },
       {
         href: '/guides/drip-bag-vs-instant-coffee/',
+        checked: '2026-12-07',
         title: '濾掛咖啡和即溶咖啡怎麼選？',
         description: '比較沖泡方式、成分和每杯成本，挑一款適合辦公室或旅行的咖啡。',
       },
       {
         href: '/guides/rolled-oats-label/',
+        checked: '2026-12-05',
         title: '大燕麥片怎麼挑？看懂成分、糖量和每 100 公克價格',
         description: '用完整成分表、相同重量的糖量與單價比較大燕麥片，並核對包裝容量和保存條件。',
       },
@@ -31,22 +35,32 @@ export const categories = [
   {
     id: 'tech',
     name: '3C',
+    heading: '3C 配件選購：先確認規格與相容性',
     title: '先確認規格與相容性',
     description: '從手上的設備、接頭和使用需求出發，判斷配件買回來能不能直接用。',
     color: 'blue',
     guides: [
       {
+        href: '/guides/charger-buying-guide/',
+        checked: '2026-12-12',
+        title: '充電器怎麼挑？手機、筆電一顆搞定要看瓦數、孔數和快充協定',
+        description: '從要充的裝置、需要的瓦數和同時插幾台出發，挑一顆真的能用的 USB-C 充電器，並認明商品檢驗標識。',
+      },
+      {
         href: '/guides/usb-pd-pps-phone-charging/',
+        checked: '2026-12-07',
         title: 'PD 和 PPS 差在哪？手機快充怎麼看孔位、瓦數與線材',
         description: '用手機型號和充電器輸出表，確認哪一個 USB-C 孔支援你要的快充。',
       },
       {
         href: '/guides/usb-c-cable-watts-speed/',
+        checked: '2026-12-07',
         title: 'USB-C 線怎麼挑？60W、240W 和傳輸速度怎麼看',
         description: '分開核對充電瓦數、傳輸速度和螢幕相容性，避免只看 USB-C 接頭。',
       },
       {
         href: '/guides/usb-c-65w-dual-port/',
+        checked: '2026-12-05',
         title: '65W 充電器能同時充筆電和手機嗎？',
         description: '用原廠輸出表核對 USB-C 充電器的雙埠功率、實際插法與線材額定功率。',
       },
@@ -60,27 +74,44 @@ export const categories = [
   {
     id: 'home',
     name: '家居',
+    heading: '家居收納選購：量好空間，選對安裝方式',
     title: '量好空間，選對安裝方式',
     description: '從可用尺寸、安裝方式和清潔維護出發，挑適合空間與生活習慣的用品。',
     color: 'sage',
     guides: [
       {
+        href: '/guides/storage-box-buying-guide/',
+        checked: '2026-12-12',
+        title: '收納箱怎麼挑？折疊、透明、抽屜式差在哪，先量空間再決定',
+        description: '依要收的東西、放的位置和多常拿取，比較折疊、透明掀蓋和抽屜式收納箱，買前先量好內徑與外徑。',
+      },
+      {
+        href: '/guides/year-end-declutter-storage/',
+        checked: '2026-12-12',
+        title: '年前大掃除收納怎麼準備？先分類再買收納箱',
+        description: '過年前整理家裡時，先清出要丟、要捐和要留的東西，量好空間後再決定買幾個、買多大的收納箱。',
+      },
+      {
         href: '/guides/under-bed-storage-box/',
+        checked: '2026-12-07',
         title: '床底收納箱怎麼選？淨高、抽拉空間和開蓋方式怎麼量',
         description: '從床底最低點和床邊走道下手，挑能放進去、也拿得出來的衣物收納箱。',
       },
       {
         href: '/guides/glass-vs-plastic-food-containers/',
+        checked: '2026-12-07',
         title: '玻璃與塑膠保鮮盒怎麼選？帶便當、微波和冷凍的挑法',
         description: '依使用情境比較空盒重量、盒身與盒蓋耐熱說明，以及密封圈能否拆洗。',
       },
       {
         href: '/guides/desk-clamp-30mm/',
+        checked: '2026-12-04',
         title: '3 公分桌板如何選夾式理線槽？',
         description: '從夾距、橫樑位置和排插尺寸，判斷理線槽能否裝在 3 公分桌板上。',
       },
       {
         href: '/compare/clamp-vs-adhesive/',
+        checked: '2026-12-04',
         title: '夾式與黏貼式理線槽怎麼選？',
         description: '依桌板、排插重量及拆卸要求比較兩種免打孔安裝方式。',
       },
@@ -94,12 +125,20 @@ export const categories = [
   {
     id: 'toys',
     name: '玩具',
+    heading: '玩具選購：挑孩子願意一玩再玩的玩具',
     title: '挑孩子願意一玩再玩的玩具',
     description: '從適用年齡、玩法和收納方式出發，挑適合自己玩或和家人一起玩的玩具。',
     color: 'rose',
     guides: [
       {
+        href: '/guides/lego-brick-storage/',
+        checked: '2026-12-12',
+        title: '樂高和積木怎麼收納？依顆粒大小和孩子的玩法來分',
+        description: '大顆粒、小顆粒和拼到一半的作品收法不同。依孩子的年齡和玩法選收納箱、分格盒與展示方式。',
+      },
+      {
         href: '/guides/children-toy-labels/',
+        checked: '2026-12-07',
         title: '兒童玩具怎麼挑？買前核對適用年齡、警語和商品檢驗標識',
         description: '用賣場照片和實際包裝核對所選玩具，尤其留意年齡、警語、小零件與可查詢的商品檢驗標識。',
       },
