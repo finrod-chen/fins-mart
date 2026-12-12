@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { categories } from '../src/data/categories.js';
 import { giftGroups } from '../src/data/coupang-theme.js';
 import { budgetBands } from '../src/data/exchange-gifts.js';
+import { pickPages } from '../src/data/pick-pages.js';
 const {products,offers,content}=JSON.parse(readFileSync(new URL('../src/data/catalog.json',import.meta.url)));
 const categoryIds = new Set(categories.map(category => category.id));
 function unique(rows,key){const seen=new Set();for(const row of rows){const id=key(row);assert(id && !seen.has(id),'Missing or duplicate key: '+id);seen.add(id);}return seen;}
@@ -75,6 +76,24 @@ for (const band of budgetBands) {
     required(pick, ['id', 'note', 'checked']);
     assert(/^\d{4}-\d{2}-\d{2}$/.test(pick.checked), `Invalid budget pick date: ${pick.id}`);
     assert(ids.has(pick.id) && offers.some(offer => offer.product_id === pick.id && offer.platform === 'coupang'), `Unknown Coupang budget pick: ${pick.id}`);
+  }
+}
+
+unique(pickPages, page => page.path);
+unique(pickPages, page => page.pageSlug);
+const pickGroups = pickPages.flatMap(page => page.groups);
+unique(pickGroups, group => group.placement);
+for (const page of pickPages) {
+  assert(page.path === `/${page.pageSlug}/` && existsSync(new URL(`../src/pages/${page.pageSlug}.astro`, import.meta.url)), `Missing pick page: ${page.path}`);
+  assert(Array.isArray(page.faq) && page.faq.length > 0, `Missing FAQ: ${page.path}`);
+  unique(page.groups, group => group.id);
+  for (const group of page.groups) {
+    required(group, ['id', 'title', 'placement', 'tip']);
+    for (const pick of group.picks) {
+      required(pick, ['id', 'note', 'checked']);
+      assert(/^\d{4}-\d{2}-\d{2}$/.test(pick.checked), `Invalid pick date: ${pick.id}`);
+      assert(ids.has(pick.id) && offers.some(offer => offer.product_id === pick.id && offer.platform === 'coupang'), `Unknown Coupang pick: ${pick.id}`);
+    }
   }
 }
 

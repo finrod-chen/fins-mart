@@ -1,0 +1,39 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import PickGroups from '../../components/PickGroups.astro';
+import catalog from '../../data/catalog.json';
+import { pickPage } from '../../data/pick-pages.js';
+import { faq, itemList } from '../../lib/seo.js';
+
+const page = pickPage('/guides/lunar-new-year-gifts/');
+const { title, description, published } = page;
+const names = page.groups.flatMap(group => group.picks)
+  .flatMap(pick => catalog.products.filter(product => product.product_id === pick.id).map(product => ({ name: product.name })));
+const jsonLd = [faq(page.faq), itemList('過年送禮依對象挑選', names)];
+---
+
+<Guide {title} {description} {published} productLink={false} {jsonLd}>
+  <h1>{title}</h1>
+  <p>先想清楚送給誰：長輩挑每天會用掉、放得到過完年的食品；親戚小孩依年齡挑拆開就能玩的拼圖、積木或桌遊；返鄉路上，一顆能同時充好幾台的充電器最實用。2027 年春節連假是 2 月 4 日到 2 月 10 日，網購的禮物最好在連假前一兩週下單。</p>
+  <p class="note">本頁不列出價格。酷澎價格和庫存常變動，下單前請在賣場確認價格、保存期限和預計到貨日。</p>
+
+  <PickGroups {page} />
+
+  <h2>下單前再確認三件事</h2>
+  <ol>
+    <li><strong>到貨日：</strong>年前物流量大，看賣場標示的預計到貨日，多留幾天緩衝。</li>
+    <li><strong>保存期限：</strong>食品類確認放得到過完年，送出去之後還有時間慢慢吃。</li>
+    <li><strong>適用年齡：</strong>玩具依包裝上的適用年齡和警語挑。家裡有更小的弟弟妹妹時，避開小零件多的款式。</li>
+  </ol>
+
+  <h2>常見問題</h2>
+  {page.faq.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>想多帶幾盒桌遊回老家，可以看<a href="/guides/lunar-new-year-board-games/">過年家族聚會桌遊怎麼挑</a>；送咖啡前，可以先讀<a href="/guides/drip-bag-vs-instant-coffee/">濾掛咖啡和即溶咖啡怎麼選</a>；送充電器前，可以先讀<a href="/guides/charger-buying-guide/">充電器怎麼挑</a>。</p>
+  <aside class="disclosure" aria-label="聯盟連結揭露">本頁含酷澎聯盟連結。透過這些連結購買，本站可能取得佣金。 <a href="/disclosure/">聯盟揭露</a></aside>
+</Guide>
+
+<style>
+  .note { color: var(--soft-ink); font-size: .92rem; }
+  .disclosure { color: var(--soft-ink); padding-top: .9rem; border-top: 1px solid var(--line); font-size: .9rem; }
+</style>

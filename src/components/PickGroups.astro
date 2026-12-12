@@ -1,0 +1,59 @@
+---
+import OutboundLink from './OutboundLink.astro';
+import catalog from '../data/catalog.json';
+
+// Renders the product picks of one entry in src/data/pick-pages.js as card groups.
+interface Props {
+  page: { pageSlug: string; groups: { id: string; title: string; placement: string; tip: string; picks: { id: string; note: string; checked: string }[] }[] };
+  headingLevel?: 2 | 3;
+}
+
+const { page, headingLevel = 2 } = Astro.props;
+const Heading = `h${headingLevel}`;
+const CardHeading = `h${headingLevel + 1}`;
+const groups = page.groups.map(group => ({
+  ...group,
+  cards: group.picks.flatMap(({ id, note, checked }) => {
+    const product = catalog.products.find(product => product.product_id === id);
+    const offer = catalog.offers.find(offer => offer.product_id === id && offer.platform === 'coupang' && offer.availability !== 'unavailable');
+    return product && offer ? [{ product, offer, note, checked }] : [];
+  }),
+})).filter(group => group.cards.length > 0);
+---
+
+{groups.length > 1 && (
+  <nav class="pick-jumps" aria-label="商品分區">
+    {groups.map(group => <a href={`#${group.id}`}>{group.title}</a>)}
+  </nav>
+)}
+
+{groups.map(group => (
+  <section id={group.id} class="pick-group" aria-labelledby={`${group.id}-title`}>
+    <Heading id={`${group.id}-title`}>{group.title}</Heading>
+    <p>{group.tip}</p>
+    <div class="pick-grid">
+      {group.cards.map(({ product, offer, note, checked }) => (
+        <article class="pick-card">
+          {product.image_url && <img src={product.image_url} alt={product.name} width="400" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+          <CardHeading class="pick-name">{product.name}</CardHeading>
+          <p>{note}</p>
+          <p class="checked">查核日 <time datetime={checked}>{checked}</time></p>
+          <OutboundLink href={offer.affiliate_url} pageSlug={page.pageSlug} productId={product.product_id} platform="coupang" placement={group.placement}>去看看</OutboundLink>
+        </article>
+      ))}
+    </div>
+  </section>
+))}
+
+<style>
+  .pick-jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .pick-jumps a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .35rem 1rem; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; }
+  .pick-group { scroll-margin-top: 1rem; }
+  .pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  .pick-card { display: flex; flex-direction: column; align-items: start; gap: .6rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+  .pick-card img { aspect-ratio: 5 / 3; object-fit: contain; border-radius: .6rem; background: white; }
+  .pick-name { font: 700 1.02rem/1.45 var(--serif); }
+  .pick-card p { font-size: .9rem; }
+  .pick-card .checked { color: var(--soft-ink); font-size: .8rem; }
+  .pick-card :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: auto; padding: .45rem 1rem; border-radius: 99px; background: var(--pine); color: var(--surface); font-weight: 700; text-decoration: none; }
+</style>

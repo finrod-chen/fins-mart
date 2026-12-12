@@ -2,6 +2,7 @@ import catalog from './data/catalog.json';
 import { categories, productCategory } from './data/categories.js';
 import { giftGroups } from './data/coupang-theme.js';
 import { budgetBands, exchangeGiftPageSlug } from './data/exchange-gifts.js';
+import { pickPages } from './data/pick-pages.js';
 import { dealsPageSlug, dealsPath, fetchDeals, renderDealsPage } from './lib/coupang-deals.js';
 import { cycleIndex, dailyItems, dailyPickPlacement } from './lib/daily-picks.js';
 import { siteOrigin } from './lib/site.js';
@@ -51,7 +52,10 @@ export default {
       visibleOffers.has(`${id}:${platform}`);
     const isBudgetClick = page === exchangeGiftPageSlug && platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
       budgetBands.some(band => band.placement === placement && band.picks.some(pick => pick.id === id));
-    if (!isCatalogClick && !isDealClick && !isGiftClick && !isBudgetClick && !isDailyPick) {
+    const isPickClick = platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
+      pickPages.some(pickPage => pickPage.pageSlug === page &&
+        pickPage.groups.some(group => group.placement === placement && group.picks.some(pick => pick.id === id)));
+    if (!isCatalogClick && !isDealClick && !isGiftClick && !isBudgetClick && !isDailyPick && !isPickClick) {
       return new Response(null, { status: 400 });
     }
     const eventType = request.headers.get('X-BWW-Test') === '1' ? 'qa' : 'outbound';
