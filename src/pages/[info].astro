@@ -1,20 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
-import { contactEmail, organization } from '../lib/seo.js';
+import { contactEmail, faq, organization, siteSummary } from '../lib/seo.js';
 
 export function getStaticPaths() {
   const pages = [
     {
       info: 'about',
       title: '關於',
-      description: '敗有理 Buy With Why 是台灣的個人選購筆記站，由小編整理食品、3C、家居用品和玩具在下單前該確認的成分、相容性、尺寸和使用情境。',
+      description: siteSummary,
       blocks: [
-        ['p', '敗有理 Buy With Why 是一個台灣的個人選購筆記站，由小編一人經營。我們不寫「十大必買」，只整理買之前該確認的事：成分怎麼看、配件能不能用、尺寸放不放得下。'],
+        ['p', siteSummary],
+        ['p', '我們不寫「十大必買」，只整理買之前該確認的事：成分怎麼看、配件能不能用、尺寸放不放得下。'],
         ['h2', '我們寫什麼'],
         ['ul', ['食品：看懂份量、成分、過敏原和保存方式。', '3C：確認接頭、快充協定、瓦數和相容性。', '家居：量好空間，選對安裝方式和材質。', '玩具：核對適用年齡、警語和商品檢驗標識。']],
         ['h2', '我們怎麼賺錢'],
         ['p', '本站部分頁面含酷澎聯盟連結，你透過連結購買時，本站可能取得佣金，你付的價格不變。佣金不影響我們寫哪些該注意的地方，詳見聯盟揭露。'],
         ['links', [['選品方法', '/method/'], ['聯盟揭露', '/disclosure/'], ['聯絡我們', '/contact/']]],
+      ],
+      faq: [
+        ['敗有理是誰經營的？', '敗有理 Buy With Why 由小編一人經營，是個人的選購筆記站，本身不是賣場，也不賣商品。'],
+        ['敗有理的內容可信嗎？', '規格以原廠或主管機關公開資料為準，每篇選購指南文末都附來源和查核日。沒有實測過的商品，我們不寫成實測。'],
+        ['敗有理怎麼賺錢？', '部分頁面含酷澎聯盟連結，透過這些連結購買時，本站可能取得佣金，你付的價格不變。'],
+        ['商品卡上的說明是誰寫的？', '商品卡上的「適合情境」和「下單前確認」由 AI 依商品標題起草，小編檢查後才發布，不代表實測。'],
+        ['發現資訊有錯怎麼辦？', `請寫信到 ${contactEmail}，附上頁面網址和有問題的段落。我們修正後會更新查核日。`],
       ],
     },
     {
@@ -64,7 +72,10 @@ export function getStaticPaths() {
 }
 
 const { page } = Astro.props;
-const jsonLd = page.info === 'about' || page.info === 'contact' ? [organization()] : [];
+const jsonLd = [
+  ...(page.info === 'about' || page.info === 'contact' ? [organization()] : []),
+  ...(page.faq ? [faq(page.faq)] : []),
+];
 ---
 
 <Base title={page.title} description={page.description} crumbs={[[page.title, `/${page.info}/`]]} {jsonLd}>
@@ -76,4 +87,10 @@ const jsonLd = page.info === 'about' || page.info === 'contact' ? [organization(
     : kind === 'links' ? <p>{value.map(([label, href], index) => <>{index > 0 && '・'}<a href={href}>{label}</a></>)}</p>
     : <p>{value}</p>
   ))}
+  {page.faq && (
+    <>
+      <h2>常見問題</h2>
+      {page.faq.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+    </>
+  )}
 </Base>

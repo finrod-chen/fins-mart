@@ -42,6 +42,7 @@ h2 { font-size: clamp(1.6rem, 3.5vw, 2.55rem); }
 .header-inner nav a:hover, .header-inner nav a[aria-current="page"], .footer-inner nav a:hover { text-decoration: underline; }
 .site-footer { background: #e7ebdd; border-top: 1px solid var(--line); }
 .footer-inner { min-height: 8rem; }
+.footer-summary { flex: 1 1 18rem; max-width: 32rem; margin: 0; font-size: .82rem; color: var(--soft-ink); }
 .skip-link { position: absolute; left: 1rem; top: .5rem; z-index: 1; padding: .5rem 1rem; background: var(--surface); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 

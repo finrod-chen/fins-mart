@@ -1,0 +1,18 @@
+---
+// A short "pick A if… / pick B if…" box placed right under a comparison page's heading,
+// so the page answers the question in its first lines. Each option is { name, when }.
+interface Props {
+  options: { name: string; when: string }[];
+}
+
+const { options } = Astro.props;
+---
+
+<aside class="choose-if" aria-label="怎麼選">
+  {options.map(({ name, when }) => <p><strong>選{name}</strong>，如果{when}</p>)}
+</aside>
+
+<style>
+  .choose-if { margin-block: 1rem 1.4rem; padding: .9rem 1.1rem; border-left: 4px solid var(--pine); background: var(--surface); }
+  .choose-if p { margin: .35rem 0; }
+</style>

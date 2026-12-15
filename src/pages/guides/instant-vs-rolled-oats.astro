@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import ChooseIf from '../../components/ChooseIf.astro';
 import { categories } from '../../data/categories.js';
 
 const { title, description } = categories.find(category => category.id === 'food').guides.find(guide => guide.href === Astro.url.pathname);
@@ -8,6 +9,7 @@ const { title, description } = categories.find(category => category.id === 'food
 <Guide {title} {description}>
   <h1>{title}</h1>
   <p>辦公室只有飲水機，就找包裝上明確寫著<strong>可以直接用熱水沖泡</strong>的款式。想保留燕麥的片感，又有時間用鍋子煮，可以先比較原片或傳統壓片。台灣也有商品同時標「即沖即食」和「大燕麥片」，下單時要以那一款的沖泡說明為準。</p>
+  <ChooseIf options={[{ name: '即食燕麥片', when: '你只有熱水壺或飲水機，想直接沖泡就吃，或喜歡比較軟的口感。' }, { name: '大燕麥片', when: '你有鍋子或微波爐可以煮一下，想保留燕麥的片感。' }]} />
 
   <h2>先決定你平常用什麼泡</h2>
   <table>

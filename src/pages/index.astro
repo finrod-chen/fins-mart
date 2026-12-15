@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import GuideList from '../components/GuideList.astro';
 import { guideCategories as categories } from '../lib/guides.js';
-import { organization, website } from '../lib/seo.js';
+import { organization, siteSummary, website } from '../lib/seo.js';
 ---
-<Base title="買之前，先搞懂" description="食品、3C、家居、玩具的分類選購指南。從規格、成分、尺寸與使用情境出發，弄清楚買前要比較什麼。" wide jsonLd={[organization(), website()]}>
+<Base title="買之前，先搞懂" description={siteSummary} wide jsonLd={[organization(), website()]}>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="hero-topic">食品 · 3C · 家居 · 玩具</p>

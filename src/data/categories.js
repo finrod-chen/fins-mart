@@ -64,6 +64,12 @@ export const categories = [
         title: '65W 充電器能同時充筆電和手機嗎？',
         description: '用原廠輸出表核對 USB-C 充電器的雙埠功率、實際插法與線材額定功率。',
       },
+      {
+        href: '/compare/usb-c-hdmi-adapter-vs-hub/',
+        checked: '2026-12-16',
+        title: '接 4K 螢幕用轉接頭還是多合一 Hub？先看 60Hz 和 USB 孔速度',
+        description: '依電腦 USB-C 孔支援的影像規格，比較 USB-C 轉 HDMI 轉接頭和多合一 Hub，避免接上 4K 螢幕只有 30Hz。',
+      },
     ],
     checks: [
       ['接頭一樣，功能也一樣嗎？', 'USB-C 只是接頭外形。充電、資料傳輸和影像輸出，要分別核對設備與配件標示。'],
@@ -84,6 +90,12 @@ export const categories = [
         checked: '2026-12-12',
         title: '收納箱怎麼挑？折疊、透明、抽屜式差在哪，先量空間再決定',
         description: '依要收的東西、放的位置和多常拿取，比較折疊、透明掀蓋和抽屜式收納箱，買前先量好內徑與外徑。',
+      },
+      {
+        href: '/compare/storage-box-types/',
+        checked: '2026-12-16',
+        title: '折疊、抽屜式、掀蓋收納箱怎麼選？依多久拿一次和放在哪裡',
+        description: '用拿取頻率、放置位置和要不要疊放，比較掀蓋整理箱、抽屜式收納箱和折疊收納箱。',
       },
       {
         href: '/guides/year-end-declutter-storage/',
@@ -147,6 +159,12 @@ export const categories = [
         checked: '2026-12-12',
         title: '大顆粒積木怎麼挑？看收納方式、顆數和能不能互接',
         description: '比較附收納桶或袋子的組合、顆數多寡，並在下單前確認能不能和家裡現有的積木接在一起。',
+      },
+      {
+        href: '/compare/duplo-vs-compatible-blocks/',
+        checked: '2026-12-16',
+        title: '樂高得寶和相容大顆粒積木怎麼選？看能不能互接、人偶和零件',
+        description: '依能不能接家裡的樂高、要不要原廠人偶和預算，比較樂高得寶與標示可互接的大顆粒積木。',
       },
       {
         href: '/guides/lego-brick-storage/',

@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import ChooseIf from '../../components/ChooseIf.astro';
 import { categories } from '../../data/categories.js';
 
 const { title, description } = categories.find(category => category.id === 'home').guides.find(guide => guide.href === Astro.url.pathname);
@@ -8,6 +9,7 @@ const { title, description } = categories.find(category => category.id === 'home
 <Guide {title} {description}>
   <h1>{title}</h1>
   <p>天天把便當放進背包，先比空盒重量和防漏說明。大多在家分裝、加熱，則可比較玻璃盒的耐熱範圍與清洗方式。買之前最值得確認的是<strong>盒身、盒蓋各自能不能微波，以及該怎麼排氣</strong>。</p>
+  <ChooseIf options={[{ name: '玻璃保鮮盒', when: '你常在家連盒加熱，或盒身要進烤箱，比較不在意重量。' }, { name: '塑膠保鮮盒', when: '你天天帶便當通勤，想要盒子輕；微波前先看原廠標示的耐熱溫度和排氣方式。' }]} />
 
   <h2>按用途挑，先排除用不到的款式</h2>
   <table>
