@@ -9,15 +9,15 @@ export const categories = [
     guides: [
       {
         href: '/guides/instant-vs-rolled-oats/',
-        checked: '2026-12-07',
-        title: '即食燕麥片和大燕麥片差在哪？熱水沖泡、快煮與口感怎麼選',
-        description: '只有熱水、方便微波或想保留片感時，分別該看哪些沖泡說明和包裝標示。',
+        checked: '2026-12-16',
+        title: '即食燕麥和大燕麥片差在哪？一定要泡熱水嗎？以桂格為例看沖泡方式',
+        description: '燕麥不一定要用熱水泡。依只有熱水、方便微波或想保留片感，比較即食燕麥片和大燕麥片該看的沖泡說明，並以桂格的標示為例。',
       },
       {
         href: '/guides/drip-bag-vs-instant-coffee/',
         checked: '2026-12-07',
-        title: '濾掛咖啡和即溶咖啡怎麼選？',
-        description: '比較沖泡方式、成分和每杯成本，挑一款適合辦公室或旅行的咖啡。',
+        title: '即溶咖啡和濾掛咖啡差在哪？沖法、成分和每杯成本怎麼比',
+        description: '即溶咖啡加水就溶開，濾掛咖啡要掛在杯緣注水。比較兩者的沖法、成分和每杯成本，挑適合辦公室或旅行的那一種。',
       },
       {
         href: '/guides/rolled-oats-label/',
