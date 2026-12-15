@@ -2,6 +2,8 @@ import { siteOrigin } from './site.js';
 
 export const siteName = '敗有理 Buy With Why';
 export const contactEmail = 'contact@buywithwhy.com';
+// One canonical sentence about the site, reused in meta descriptions, llms.txt, the footer and structured data.
+export const siteSummary = '敗有理 Buy With Why 是台灣的個人選購筆記站，由小編一人整理食品、3C、家居和玩具下單前該確認的規格、成分與尺寸，以原廠或主管機關公開資料為準，未實測不宣稱實測；部分連結為酷澎聯盟連結。';
 
 const abs = path => new URL(path, siteOrigin).href;
 
@@ -15,6 +17,8 @@ export function organization() {
     '@type': 'Organization',
     '@id': abs('/#organization'),
     name: siteName,
+    alternateName: ['敗有理', 'Buy With Why'],
+    description: siteSummary,
     url: abs('/'),
     logo: abs('/brand/buy-with-why-mark.svg'),
     email: contactEmail,

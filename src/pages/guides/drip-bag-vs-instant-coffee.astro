@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import ChooseIf from '../../components/ChooseIf.astro';
 import { categories } from '../../data/categories.js';
 
 const { title, description } = categories.find(category => category.id === 'food').guides.find(guide => guide.href === Astro.url.pathname);
@@ -8,6 +9,7 @@ const { title, description } = categories.find(category => category.id === 'food
 <Guide {title} {description}>
   <h1>{title}</h1>
   <p>辦公桌有熱水、也有地方放用過的濾袋，可以挑濾掛咖啡。想在旅途中用一個杯子快速沖好，可以先看即溶咖啡。兩種都有獨立小包裝，選購時先看<strong>沖泡方式、成分和每包能做幾杯</strong>。</p>
+  <ChooseIf options={[{ name: '濾掛咖啡', when: '你的辦公桌有熱水，也有地方丟用過的濾袋。' }, { name: '即溶咖啡', when: '你常在旅途中只用一個杯子沖，或想自己量每杯的濃度。' }]} />
 
   <h2>從你平常在哪裡泡開始選</h2>
   <table>

@@ -1,5 +1,6 @@
 ---
 import Guide from '../../layouts/Guide.astro';
+import ChooseIf from '../../components/ChooseIf.astro';
 import { categories } from '../../data/categories.js';
 
 const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
@@ -8,6 +9,7 @@ const { title, description } = categories.find(category => category.id === 'tech
 <Guide {title} {description}>
   <h1>{title}</h1>
   <p>想讓手機跑到原廠標示的快充模式，先查手機型號要求的<strong>充電協議、輸出條件和線材</strong>。USB PD 是裝置與充電器協商供電的標準，PPS 是 USB PD 裡可讓裝置在支援範圍內調整輸出電壓的功能。手機若需要 PPS，就要看充電器的對應輸出表。</p>
+  <ChooseIf options={[{ name: '標示 USB PD 的充電器', when: '你的手機或筆電原廠快充條件只要求 USB PD。' }, { name: '支援 PPS 的充電器', when: '你的手機原廠快充模式要求 PPS，例如三星的超快速充電；再確認是哪一個孔支援。' }]} />
 
   <h2>看規格表的三個欄位</h2>
   <table>

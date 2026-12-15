@@ -1,0 +1,39 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import ChooseIf from '../../components/ChooseIf.astro';
+import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['Type-C 轉 HDMI 為什麼只有 30Hz？', '常見原因有四個：電腦的 USB-C 孔只支援較低的影像規格、轉接器只支援 HDMI 1.4、HDMI 線不支援 4K 60Hz，或用的是同時提供高速 USB 孔的 Hub。逐一核對這四項，通常就找得到卡在哪裡。'],
+  ['手機可以用 Type-C 轉 HDMI 接電視嗎？', '要看手機的 USB-C 孔是否支援影像輸出。先查手機原廠規格，不支援的手機接上轉接器也不會有畫面。'],
+  ['怎麼知道電腦的 USB-C 孔能不能接螢幕？', '看孔旁有沒有 DP 或閃電圖示，或在電腦原廠規格表找 DisplayPort Alt Mode、Thunderbolt 或 USB4 等字樣。'],
+];
+---
+
+<Guide {title} {description} jsonLd={[faq(questions)]}>
+  <h1>{title}</h1>
+  <p>只要接一台 4K 螢幕又想跑 60Hz，單純的 USB-C 轉 HDMI 轉接頭要核對的條件最少。接螢幕時還要用 USB 孔、讀卡機或網路孔，才選多合一 Hub，但要看商品頁是否寫明 4K 60Hz，以及接著螢幕時 USB 孔還有多快。兩種都要先確認電腦的 USB-C 孔能輸出影像。</p>
+  <ChooseIf options={[{ name: 'USB-C 轉 HDMI 轉接頭', when: '你只要接一台螢幕，想用最少的條件跑到 4K 60Hz。' }, { name: '多合一 Hub', when: '你接螢幕時還要用 USB 孔、讀卡機或網路孔，並願意先查電腦和 Hub 的影像規格。' }]} />
+
+  <table>
+    <thead><tr><th scope="col">要確認的事</th><th scope="col">USB-C 轉 HDMI 轉接頭</th><th scope="col">多合一 Hub</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">電腦的 USB-C 孔</th><td colspan="2">兩種都要接在支援影像輸出的孔（DisplayPort Alt Mode、Thunderbolt 或 USB4）。只標充電或資料傳輸的孔，接了也沒有畫面。</td></tr>
+      <tr><th scope="row">4K 60Hz</th><td>商品頁或原廠頁明列 3840×2160 60Hz，HDMI 端為 HDMI 2.0 以上。</td><td>同左，再看規格下方有沒有附註條件，例如只在特定電腦或特定接法才到 60Hz。</td></tr>
+      <tr><th scope="row">USB 孔速度</th><td>沒有額外的 USB 孔。</td><td>電腦只支援 DisplayPort 1.2 時，影像和高速 USB 要二選一（見下一段）。</td></tr>
+      <tr><th scope="row">邊充電邊用</th><td colspan="2">看有沒有 USB-C PD 充電輸入孔，以及原廠寫的轉供瓦數。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>為什麼 Hub 接 4K 螢幕常只到 30Hz</h2>
+  <p>USB-C 線裡的高速通道，要分給影像和 USB 資料一起用。依 Plugable 的說明，電腦只支援 DisplayPort 1.2 時，USB-C 接一台螢幕只能是「4K 60Hz 搭配 USB 2.0」或「4K 30Hz 搭配 10Gbps USB」其中一種；電腦支援 DisplayPort 1.4 時，才能同時有 4K 60Hz 和 10Gbps USB。所以同一個 Hub，插在不同電腦上，結果可能不一樣。</p>
+  <p>電腦有閃電標誌的 Thunderbolt 孔或 USB4 孔時，頻寬比較大，Plugable 說明 Thunderbolt 3 起就能接兩台 4K 60Hz 螢幕；但一般 USB-C Hub 插在這種孔上，仍是用 DisplayPort Alt Mode，限制和上一段相同。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>只用轉接頭時要核對的四個環節，可以看<a href="/guides/usb-c-hdmi-adapter-4k-60hz/">USB-C 轉 HDMI 怎麼挑</a>；線材的瓦數和速度看<a href="/guides/usb-c-cable-watts-speed/">USB-C 線怎麼挑</a>。</p>
+  <p>查核日 <time datetime="2026-12-16">2026 年 12 月 16 日</time>。資料來源：<a href="https://kb.plugable.com/general-support-articles/how-to-determine-your-usb-c-port-video-capabilities">Plugable：如何判斷 USB-C 孔的影像輸出能力</a>。本頁未實測。</p>
+</Guide>

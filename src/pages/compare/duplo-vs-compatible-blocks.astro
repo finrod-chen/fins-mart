@@ -1,0 +1,38 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import ChooseIf from '../../components/ChooseIf.astro';
+import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'toys').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['大顆粒積木可以跟樂高得寶接在一起嗎？', '要看品牌。有些品牌在商品頁或包裝上寫明可以和得寶互接，下單前先找這段說明；沒有寫的，不要假設能接。'],
+  ['得寶可以和一般樂高一起玩嗎？', '可以部分搭配。樂高官方說明，只有行列都是偶數顆粒的樂高零件（例如 2×2、2×4）能和得寶搭配，1×2、2×3 不行。'],
+  ['得寶的小人偶可以放在一般樂高上嗎？', '不行。樂高官方說明，得寶小人偶和樂高積木不相容，樂高小人偶也不能拼在得寶積木上。'],
+];
+---
+
+<Guide {title} {description} jsonLd={[faq(questions)]}>
+  <h1>{title}</h1>
+  <p>想之後接上家裡的樂高、要原廠的人偶和配件，可以先看樂高得寶。預算有限、想先給孩子多一點基本磚，可以看相容大顆粒積木，但要先確認那個品牌自己寫了能和得寶互接。兩種都先看包裝上的適用年齡和警語。</p>
+  <ChooseIf options={[{ name: '樂高得寶', when: '你想之後接上家裡的樂高、要原廠的人偶和配件，或打算長期加購同系列。' }, { name: '相容大顆粒積木', when: '你預算有限、想先多一點基本磚，而且那個品牌寫明能和得寶互接。' }]} />
+
+  <table>
+    <thead><tr><th scope="col">要確認的事</th><th scope="col">樂高得寶</th><th scope="col">相容大顆粒積木</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">能不能接一般樂高</th><td>樂高官方說明：只有偶數顆粒的樂高零件（例如 2×2、2×4）能和得寶搭配；得寶頂部有空心凸粒時，樂高積木可以拼在上面。</td><td>先看品牌是否寫明可與得寶互接。沒寫就不要假設，收到後先拿一塊試接。</td></tr>
+      <tr><th scope="row">小人偶</th><td>得寶小人偶不能拼在一般樂高上，樂高小人偶也不能拼在得寶上。</td><td>依品牌而定，看商品頁的零件清單有沒有人偶。</td></tr>
+      <tr><th scope="row">零件內容</th><td>看盒上的零件清單和顆數，套組常附人偶、動物或車輛等配件。</td><td>看零件清單和顆數，確認是基本磚、底板還是有其他配件。</td></tr>
+      <tr><th scope="row">買前看哪裡</th><td>適用年齡、警語、商品檢驗標識。</td><td>同左，再加上品牌寫的相容說明。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>家裡已經有一般樂高時</h2>
+  <p>先找一塊 2×4 的樂高試著接在得寶上，就知道哪些零件能一起用。一般樂高的零件比得寶小，家裡有年紀更小的孩子時，兩種混在一起玩要特別留意，玩完分開收。收納方式可以看<a href="/guides/lego-brick-storage/">樂高和積木怎麼收納</a>。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>挑顆數、收納桶和年齡，可以接著看<a href="/guides/large-building-blocks-buying-guide/">大顆粒積木怎麼挑</a>；看包裝標示的方法在<a href="/guides/children-toy-labels/">兒童玩具怎麼挑</a>。</p>
+  <p>查核日 <time datetime="2026-12-16">2026 年 12 月 16 日</time>。資料來源：<a href="https://www.lego.com/zh-tw/service/help-topics/article/building-with-lego-and-duplo-bricks">樂高官方說明：使用樂高和得寶積木拼搭</a>。本頁未實測。</p>
+</Guide>

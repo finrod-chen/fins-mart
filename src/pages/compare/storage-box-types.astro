@@ -1,0 +1,38 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import ChooseIf from '../../components/ChooseIf.astro';
+import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
+
+const { title, description } = categories.find(category => category.id === 'home').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['抽屜收納箱拿底層衣服，會不會整疊倒？', '抽屜式拉出就拿得到，不用搬開上層，這是它和掀蓋箱最大的差別。疊高時，看原廠建議的堆疊方式，並確認放的位置平穩。'],
+  ['收納箱的尺寸是內徑還是外徑？', '商品頁可能寫外徑也可能寫內徑，箱壁越厚差距越大。放衣物影響不大，要放書或固定尺寸的盒子時，以內徑為準。'],
+  ['床底要用哪一種收納箱？', '先量床底最低點的淨高，以及床邊能把箱子拉出來的距離，再決定款式。量法可以看床底收納箱怎麼選。'],
+];
+---
+
+<Guide {title} {description} jsonLd={[faq(questions)]}>
+  <h1>{title}</h1>
+  <p>不常拿、想疊高省空間，選掀蓋整理箱。常拿的衣物或小東西，選拉出就拿得到、不用搬開上層的抽屜式。只在換季或搬家時用，選不用時能收扁的折疊款。三種都要先量放置位置的寬、深、高。</p>
+  <ChooseIf options={[{ name: '掀蓋整理箱', when: '東西不常拿，想疊高放在櫃頂或角落。' }, { name: '抽屜式收納箱', when: '每天都要拿裡面的衣物或小東西，不想每次搬開上層。' }, { name: '折疊收納箱', when: '只在換季或搬家時用，不用的時候想收扁。' }]} />
+
+  <table>
+    <thead><tr><th scope="col">要確認的事</th><th scope="col">掀蓋整理箱</th><th scope="col">抽屜式收納箱</th><th scope="col">折疊收納箱</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">怎麼拿東西</th><td>要拿下層，得先搬開上層。</td><td>直接拉出抽屜，不用動上層。</td><td>依款式，有的可以從前面打開。</td></tr>
+      <tr><th scope="row">放置時要多留</th><td>上方打開蓋子的高度。</td><td>前方拉出抽屜的深度。</td><td>前開款要留開門的空間。</td></tr>
+      <tr><th scope="row">不用的時候</th><td>維持原本大小。</td><td>維持原本大小。</td><td>可以收扁。</td></tr>
+      <tr><th scope="row">下單前核對</th><td>內徑、蓋子扣法、原廠是否標示可堆疊。</td><td>抽屜內徑、整組總高度、抽屜能否單獨取下。</td><td>展開與收扁後的尺寸、原廠標示的承重與堆疊說明。</td></tr>
+    </tbody>
+  </table>
+
+  <h2>量空間時常漏掉的地方</h2>
+  <p>量櫃子或角落時，扣掉門框、踢腳板和層板的厚度。掀蓋箱放在層架裡，要留足打開蓋子的高度；抽屜式放在走道旁，要留得下整個抽屜拉出的深度。詳細的量法在<a href="/guides/storage-box-buying-guide/">收納箱怎麼挑</a>。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>床底空間可以看<a href="/guides/under-bed-storage-box/">床底收納箱怎麼選</a>；年前整理可以看<a href="/guides/year-end-declutter-storage/">年前大掃除收納怎麼準備</a>。</p>
+  <p>查核日 <time datetime="2026-12-16">2026 年 12 月 16 日</time>。本頁依款式的開合方式整理，未實測；各款的尺寸、承重與堆疊說明以原廠標示為準。</p>
+</Guide>
