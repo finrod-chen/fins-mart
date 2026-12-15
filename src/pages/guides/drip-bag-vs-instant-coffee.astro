@@ -2,12 +2,19 @@
 import Guide from '../../layouts/Guide.astro';
 import ChooseIf from '../../components/ChooseIf.astro';
 import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
 
 const { title, description } = categories.find(category => category.id === 'food').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['即溶咖啡和濾掛咖啡差在哪？', '即溶咖啡是萃取好再乾燥成粉或顆粒的咖啡，加水攪開就能喝；濾掛咖啡是研磨好的咖啡粉裝在濾袋裡，掛在杯緣注水沖出來，喝前要取出濾袋。'],
+  ['三合一咖啡算即溶咖啡嗎？', '三合一通常是在即溶咖啡裡另外加了糖、奶精或奶粉。想自己控制甜度，先看完整成分表，確認買的是純即溶還是三合一。'],
+  ['哪一種每杯比較便宜？', '要用包裝上的價格和每杯用量自己算。本頁的計算範例裡，瓶裝即溶每杯比單包濾掛便宜，但實際以你買的那一款為準。'],
+];
 ---
 
-<Guide {title} {description}>
+<Guide {title} {description} jsonLd={[faq(questions)]}>
   <h1>{title}</h1>
+  <p>即溶咖啡和濾掛咖啡最大的差別在沖法：即溶咖啡是萃取後乾燥成的粉或顆粒，加水攪開就能喝；濾掛咖啡是研磨好的咖啡粉裝在濾袋裡，要掛在杯緣慢慢注水。</p>
   <p>辦公桌有熱水、也有地方放用過的濾袋，可以挑濾掛咖啡。想在旅途中用一個杯子快速沖好，可以先看即溶咖啡。兩種都有獨立小包裝，選購時先看<strong>沖泡方式、成分和每包能做幾杯</strong>。</p>
   <ChooseIf options={[{ name: '濾掛咖啡', when: '你的辦公桌有熱水，也有地方丟用過的濾袋。' }, { name: '即溶咖啡', when: '你常在旅途中只用一個杯子沖，或想自己量每杯的濃度。' }]} />
 
@@ -26,6 +33,9 @@ const { title, description } = categories.find(category => category.id === 'food
 
   <h2>用每杯成本比較盒裝和瓶裝</h2>
   <p>假設 10 包濾掛賣 180 元，每包沖 1 杯，每杯 18 元。若 80 公克即溶咖啡賣 200 元，每杯用 2 公克，約能沖 40 杯，每杯 5 元。這是計算範例，實際比較時把價格和每杯分量換成包裝上的數字，再算入運費或折扣。</p>
+
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
 
   <p><a href="/guides/rolled-oats-label/">看大燕麥片的成分與單價比較</a></p>
   <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://www.starbucks.com.tw/coffee/our-coffees/product.jspx?id=165">星巴克掛耳咖啡規格</a>、<a href="https://www.nescafe.com/tw/faq">雀巢即溶咖啡常見問題</a>、<a href="https://www.nestle.com.tw/zh-TW/brands/coffee/nescafe">雀巢台灣咖啡品項</a>。</p>

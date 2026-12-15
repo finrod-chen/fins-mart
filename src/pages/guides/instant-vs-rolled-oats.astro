@@ -2,12 +2,19 @@
 import Guide from '../../layouts/Guide.astro';
 import ChooseIf from '../../components/ChooseIf.astro';
 import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
 
 const { title, description } = categories.find(category => category.id === 'food').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['燕麥一定要泡熱水嗎？', '不一定。即食燕麥片多半用熱水沖就能吃，大燕麥片則要看包裝是煮、微波還是可以直接沖。台灣桂格官網的吃法裡也有「冰冰吃」的做法。想用冷牛奶或做隔夜燕麥，先看你買的那一包有沒有寫這種吃法。'],
+  ['桂格大燕麥片要煮嗎？', '看是哪一款。台灣桂格的大燕麥片系列裡，有標示「即沖即食」的款式，也有原味、薄片等不同款。下單和沖泡前，以那一包包裝上的沖泡說明為準。'],
+  ['即食燕麥和大燕麥片的營養一樣嗎？', '本頁只比較沖泡方式和口感，不比較營養。想比較成分和糖量，可以看大燕麥片怎麼挑那一篇的成分表看法。'],
+];
 ---
 
-<Guide {title} {description}>
+<Guide {title} {description} jsonLd={[faq(questions)]}>
   <h1>{title}</h1>
+  <p>燕麥不一定要泡熱水：即食燕麥片多半熱水一沖就能吃，大燕麥片要看包裝寫的是煮、微波還是可以直接沖。台灣桂格的大燕麥片也分「即沖即食」和其他款，沖泡前以你買的那一包為準。</p>
   <p>辦公室只有飲水機，就找包裝上明確寫著<strong>可以直接用熱水沖泡</strong>的款式。想保留燕麥的片感，又有時間用鍋子煮，可以先比較原片或傳統壓片。台灣也有商品同時標「即沖即食」和「大燕麥片」，下單時要以那一款的沖泡說明為準。</p>
   <ChooseIf options={[{ name: '即食燕麥片', when: '你只有熱水壺或飲水機，想直接沖泡就吃，或喜歡比較軟的口感。' }, { name: '大燕麥片', when: '你有鍋子或微波爐可以煮一下，想保留燕麥的片感。' }]} />
 
@@ -27,5 +34,8 @@ const { title, description } = categories.find(category => category.id === 'food
   <h2>先看一週會泡幾次，再挑包裝</h2>
   <p>如果一週泡 5 次，每次量 40 公克，600 公克一袋約可沖 15 碗，也就是 3 週。若你平日想放兩包在公司、週末才在家煮，可以先買小袋或獨立包。想做鹹粥或自己調甜味的人，再核對完整成分是否有糖、奶粉或香料。份量和價格可以用<a href="/guides/rolled-oats-label/">每 100 公克的算法</a>一起比較。</p>
 
-  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://www.quakeroats.com/cooking-and-recipes/how-to-prepare-oats">Quaker 各款燕麥烹調說明</a>、<a href="https://www.sfworldwide.com/quakercereal/product-oats">台灣桂格燕麥片產品資料</a>。</p>
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>查核日 <time datetime="2026-12-16">2026 年 12 月 16 日</time>。<a href="https://www.quakeroats.com/cooking-and-recipes/how-to-prepare-oats">Quaker 各款燕麥烹調說明</a>、<a href="https://www.sfworldwide.com/quakercereal/product-oats">台灣桂格燕麥片產品資料</a>。</p>
 </Guide>
