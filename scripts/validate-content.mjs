@@ -100,6 +100,7 @@ for (const page of pickPages) {
 const briefs = JSON.parse(readFileSync(new URL('../src/data/guide-briefs.json', import.meta.url)));
 const briefSlugs = unique(briefs, brief => brief.slug);
 const manualGuidePaths = new Set(categories.flatMap(category => category.guides.map(guide => guide.href)));
+const linkableGuidePaths = new Set([...manualGuidePaths, ...briefs.map(brief => `/guides/${brief.slug}/`)]);
 for (const brief of briefs) {
   required(brief, ['slug', 'title', 'description']);
   assert(/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(brief.slug) && brief.slug.length <= 70, 'Invalid guide slug');
@@ -112,6 +113,13 @@ for (const brief of briefs) {
     const url = new URL(source.url);
     assert(url.protocol === 'https:' && !url.username && !url.password && !url.port, 'Invalid guide source URL');
   }
+  if (brief.related !== undefined) {
+    assert(Array.isArray(brief.related) && brief.related.length <= 4, `Invalid related guides: ${brief.slug}`);
+    unique(brief.related, href => href);
+    for (const href of brief.related) {
+      assert(linkableGuidePaths.has(href) && href !== `/guides/${brief.slug}/`, `Unknown related guide: ${href}`);
+    }
+  }
 }
 
 const generated = new URL('../src/data/generated-guides/', import.meta.url);
@@ -120,7 +128,16 @@ const isPlainText = (value, min, max) => typeof value === 'string' && value === 
 for (const file of existsSync(generated) ? readdirSync(generated) : []) {
   assert(file.endsWith('.json') && briefSlugs.has(file.slice(0, -5)), `Unknown generated guide: ${file}`);
   const article = JSON.parse(readFileSync(new URL(file, generated)));
-  assert.deepEqual(Object.keys(article).sort(), ['intro', 'published_at', 'sections']);
+  const keys = Object.keys(article).sort();
+  assert(['intro,published_at,sections', 'faq,intro,published_at,sections'].includes(keys.join(',')), `Unexpected generated guide fields: ${file}`);
+  if (article.faq !== undefined) {
+    assert(Array.isArray(article.faq) && article.faq.length >= 2 && article.faq.length <= 4, `Invalid FAQ: ${file}`);
+    for (const item of article.faq) {
+      assert.deepEqual(Object.keys(item).sort(), ['answer', 'question']);
+      assert(isPlainText(item.question, 6, 60) && /[？?]$/.test(item.question), `Invalid FAQ question: ${file}`);
+      assert(isPlainText(item.answer, 20, 300), `Invalid FAQ answer: ${file}`);
+    }
+  }
   const { intro, published_at: date, sections } = article;
   assert(/^\d{4}-\d{2}-\d{2}$/.test(date) && new Date(date).toISOString().startsWith(date), `Invalid publication date: ${file}`);
   assert(isPlainText(intro, 35, 250), `Invalid introduction: ${file}`);
