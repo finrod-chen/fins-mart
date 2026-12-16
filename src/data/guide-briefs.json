@@ -5,13 +5,22 @@
     "title": "親子桌遊怎麼挑？先看年齡、人數與一局時間",
     "description": "用家中會一起玩的人數、孩子的年齡和可用時間篩桌遊，並核對所選版本。",
     "sources": [
-      { "title": "新天鵝堡《鯊魚警報》原廠規格", "url": "https://www.swanpanasia.com/products/shark-alarm" },
-      { "title": "標準檢驗局兒童玩具選購安全指南", "url": "https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&mp=5&xItem=113952" }
+      {
+        "title": "新天鵝堡《鯊魚警報》原廠規格",
+        "url": "https://www.swanpanasia.com/products/shark-alarm"
+      },
+      {
+        "title": "標準檢驗局兒童玩具選購安全指南",
+        "url": "https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&mp=5&xItem=113952"
+      }
     ],
     "facts": [
       "選親子桌遊時，先列實際會玩的孩子年齡與全家人數，再用原廠列出的適用年齡和遊玩人數篩選。大人陪玩時，仍依包裝的適用年齡及警語。",
       "新天鵝堡的《鯊魚警報》頁面標示 8 歲以上、2 至 5 人、約 10 至 15 分鐘。這些是這款遊戲的原廠資料，只用此款作為欄位閱讀範例。",
       "下單前可看原廠規則或包裝說明，確認一局的標示時間是否適合全家能玩的時間。若賣場列多款版本，先核對所選版本的包裝、說明書語言及零件清單。"
+    ],
+    "related": [
+      "/guides/lunar-new-year-board-games/"
     ]
   },
   {
@@ -20,12 +29,18 @@
     "title": "USB-C 轉 HDMI 怎麼挑？接 4K 螢幕前先確認 60Hz",
     "description": "從電腦的影像輸出、轉接器型號和螢幕輸入規格，判斷整組能否達到 4K 60Hz。",
     "sources": [
-      { "title": "Apple USB-C 數位 AV 多埠轉接器規格", "url": "https://support.apple.com/zh-tw/119850" }
+      {
+        "title": "Apple USB-C 數位 AV 多埠轉接器規格",
+        "url": "https://support.apple.com/zh-tw/119850"
+      }
     ],
     "facts": [
       "把電腦輸出的 USB-C 孔、轉接器規格、HDMI 線和螢幕輸入都核對一遍。",
       "4K 和更新率要一起看。Apple 兩種轉接器的官方支援頁分列解析度與更新率，A2119 在符合原廠列出的裝置與系統條件時支援 3840 × 2160、60Hz。",
       "用型號向原廠核對。如果包裝只寫 4K，先找有沒有明列 60Hz，再決定。不要枚舉未查核的相容裝置、線材版本或其他數字。"
+    ],
+    "related": [
+      "/compare/usb-c-hdmi-adapter-vs-hub/"
     ]
   },
   {
@@ -34,12 +49,18 @@
     "title": "濾掛咖啡一盒幾杯？看懂包數、單包克數和每杯成本",
     "description": "用實際包數、每包份量和結帳總額比較兩盒濾掛，找適合自己飲用頻率的包裝。",
     "sources": [
-      { "title": "星巴克台灣派克市場烘焙掛耳咖啡", "url": "https://www.starbucks.com.tw/coffee/our-coffees/product.jspx?id=165" }
+      {
+        "title": "星巴克台灣派克市場烘焙掛耳咖啡",
+        "url": "https://www.starbucks.com.tw/coffee/our-coffees/product.jspx?id=165"
+      }
     ],
     "facts": [
       "原廠派克市場掛耳咖啡頁列每包 9 公克、一盒 6 入。如果每包沖一杯，這盒可以沖 6 杯。",
       "比較一盒和多盒組合時，先算總包數，再用商品加運費扣折扣得到的實付金額除以預計沖的杯數。可以解釋算式，避免出現實際售價或價格範例。",
       "單包克數和建議沖泡水量分開看。先依自己每週飲用量估算多久喝完，再比較小盒、多盒組和保存空間。"
+    ],
+    "related": [
+      "/guides/drip-bag-vs-instant-coffee/"
     ]
   },
   {
@@ -48,43 +69,70 @@
     "title": "可堆疊收納盒怎麼選？同高的盒子容量也可能差一倍",
     "description": "從外尺寸、擺放方向和盒蓋相容性挑收納盒，避免格子塞得下卻拿不出來。",
     "sources": [
-      { "title": "IKEA 台灣 SAMLA 系列規格", "url": "https://www.ikea.com.tw/zh/galleries/samla" },
-      { "title": "IKEA 台灣 SAMLA 五公升盒蓋", "url": "https://www.ikea.com.tw/zh/products/boxes-and-organisers/boxes-and-baskets/samla-art-60455083" }
+      {
+        "title": "IKEA 台灣 SAMLA 系列規格",
+        "url": "https://www.ikea.com.tw/zh/galleries/samla"
+      },
+      {
+        "title": "IKEA 台灣 SAMLA 五公升盒蓋",
+        "url": "https://www.ikea.com.tw/zh/products/boxes-and-organisers/boxes-and-baskets/samla-art-60455083"
+      }
     ],
     "facts": [
       "原廠 SAMLA 系列列有含蓋外尺寸 28 × 20 × 14 公分的 5 公升款，以及 39 × 28 × 14 公分的 11 公升款。相同高度可以有不同底面和容量。",
       "先量層板可用寬度、深度、淨高，再核對含蓋外尺寸，以及取出和開蓋要留的位置。",
       "原廠有 5 公升專用盒蓋，買盒蓋前要用型號或適用尺寸核對。成組堆疊時要查該款的堆疊條件，別自行推算承重。"
+    ],
+    "related": [
+      "/compare/storage-box-types/"
     ]
   },
   {
-    "slug": "children-puzzle-piece-count",
-    "category": "toys",
-    "title": "兒童拼圖怎麼挑？片數、圖案和適用年齡怎麼看",
-    "description": "從孩子玩過的片數、喜歡的圖案和單盒收納方式出發，再核對實際包裝的適用年齡。",
+    "slug": "mac-laptop-lower-watt-charger",
+    "category": "tech",
+    "title": "MacBook 可以用比原廠瓦數低的充電器嗎？會不會充不進去",
+    "description": "用 Apple 官方說明判斷：USB-C 充電的 Mac 用低瓦數充電器能不能充、會慢多少，以及怎麼看實際瓦數。",
     "sources": [
-      { "title": "風車圖書《動物大拼圖》品項資料", "url": "https://shopping.windmill.com.tw/product.php?product_num=4714426501565" },
-      { "title": "標準檢驗局兒童玩具選購安全指南", "url": "https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&mp=5&xItem=113952" }
+      {
+        "title": "Apple 支援：搭配 Mac 使用電源轉接器",
+        "url": "https://support.apple.com/zh-tw/109509"
+      },
+      {
+        "title": "Apple 支援：為你的 Mac 筆電充電",
+        "url": "https://support.apple.com/zh-tw/102397"
+      }
     ],
     "facts": [
-      "可以拿孩子已經拼過的片數當參考，再挑一個平常熟悉或喜歡的圖案。若一盒有多張拼圖，分清楚每張的片數和整盒總片數。",
-      "以風車圖書《動物大拼圖》為例，原廠頁列出不同拼圖分別為 4 至 6 片，適讀年齡為 3 歲以上。直接用選定款式的包裝來核對片數與年齡。",
-      "拼好後若會收回原盒，先看盒內圖案組別是否方便分開；多名孩子共用時，也要核對中文警語與商品檢驗標識。不得聲稱任何拼圖可提升能力或保證安全。"
+      "Apple 支援文章說明，只要 Mac 使用 USB-C 充電，就能用任何 USB-C 電源轉接器或顯示器充電，即使瓦數高於或低於該 Mac 建議的轉接器功率也可以。",
+      "Apple 建議電源轉接器提供的瓦數，至少達到該 Mac 建議轉接器的最低瓦數，才能有最佳充電體驗。瓦數大幅低於機型所需時，macOS Tahoe 26.4 以上會在電池選單和「電池」設定顯示「慢速充電器」。",
+      "要知道接上的充電器提供幾瓦，可以看充電器認證標籤上的瓦數，或按住 Option 鍵開「系統資訊」，在「電源」的「交流電充電器資訊」查看。",
+      "Mac 一次只透過一個連接埠充電，並使用能提供最高功率的電源。同時插 MagSafe 和 USB-C，不會讓充電變快。第三方充電器應支援 USB PD，並符合法規與安全標準。"
+    ],
+    "related": [
+      "/guides/charger-buying-guide/",
+      "/guides/usb-c-65w-dual-port/"
     ]
   },
   {
-    "slug": "building-blocks-size-storage",
+    "slug": "kids-toy-label-checklist",
     "category": "toys",
-    "title": "大顆粒積木怎麼選？看零件、相容性和收納方式",
-    "description": "確認盒內積木和配件、能否與家中既有組合搭配，以及玩完要用什麼收。",
+    "title": "買兒童玩具要看哪些標示？檢驗標識、適用年齡和警語怎麼核對",
+    "description": "依標準檢驗局的選購指南，下單前先核對商品檢驗標識、中文標示、適用年齡與小零件。",
     "sources": [
-      { "title": "Mattel 美高大顆粒積木袋原廠資料", "url": "https://shop.mattel.com/products/mega-bloks-first-builders-big-building-bag-toy-blocks-pink-jgk04" },
-      { "title": "標準檢驗局兒童玩具選購安全指南", "url": "https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&mp=5&xItem=113952" }
+      {
+        "title": "標準檢驗局兒童玩具選購安全指南",
+        "url": "https://www.bsmi.gov.tw/wSite/ct?ctNode=8745&mp=5&xItem=113952"
+      }
     ],
     "facts": [
-      "有舊積木的人可先找舊組型號，再問原廠或賣家新款能否一起拼。不要憑相似外觀推斷跨系列相容。",
-      "Mattel 官網的美高 JGK04 規格列出 80 個大顆粒積木與一個收納袋。以此示範如何拆開看積木數量和附帶配件，其他版本及台灣賣場選項仍應各自核對。",
-      "選積木應核對適用年齡、中文警語與商品檢驗標識，也要留意組內是否有小配件。玩完會放回原處的人可看袋子或盒子的開口是否方便孩子放回積木。"
+      "標準檢驗局說明，供 14 歲以下兒童玩耍的各類玩具屬應施檢驗商品，無論進口或國內製造，都要完成檢驗並貼附商品檢驗標識，才能在國內陳列銷售。",
+      "標準檢驗局提醒家長，購買有貼附商品檢驗標識的玩具，並注意有無詳細中文標示，讀清楚適用年齡、警語和使用方法。標識可在標準檢驗局的商品檢驗標識查詢系統查詢。",
+      "選購時檢查零件是否牢固、小物件是否容易鬆脫，本體有沒有銳邊，提繩或電線是否過長。拆下的塑膠袋或薄膜要收好，避免孩子拿來玩。",
+      "標準檢驗局建議不要購買奈米膠帶氣球、巴克磁球等風險較高的玩具。戲水用充氣玩具不是救生設備，孩子使用時要有大人陪同。"
+    ],
+    "related": [
+      "/guides/lunar-new-year-board-games/",
+      "/compare/duplo-vs-compatible-blocks/"
     ]
   }
 ]

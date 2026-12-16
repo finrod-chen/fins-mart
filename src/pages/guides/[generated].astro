@@ -1,6 +1,7 @@
 ---
 import Guide from '../../layouts/Guide.astro';
 import { generatedGuides, guideCategories } from '../../lib/guides.js';
+import { faq } from '../../lib/seo.js';
 
 export function getStaticPaths() {
   return generatedGuides.map(guide => ({ params: { generated: guide.slug }, props: { guide } }));
@@ -8,10 +9,13 @@ export function getStaticPaths() {
 
 const { guide } = Astro.props;
 const category = guideCategories.find(category => category.id === guide.category);
+const allGuides = guideCategories.flatMap(category => category.guides);
+const related = guide.related.map(href => allGuides.find(other => other.href === href)).filter(Boolean);
+const questions = guide.faq.map(({ question, answer }) => [question, answer]);
 const published = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone: 'Asia/Taipei' }).format(new Date(guide.published_at));
 ---
 
-<Guide title={guide.title} description={guide.description}>
+<Guide title={guide.title} description={guide.description} jsonLd={questions.length ? [faq(questions)] : []}>
   <h1>{guide.title}</h1>
   <p>{guide.intro}</p>
   {guide.sections.map(({ heading, paragraphs }) => (
@@ -20,6 +24,18 @@ const published = new Intl.DateTimeFormat('zh-TW', { dateStyle: 'long', timeZone
       {paragraphs.map(paragraph => <p>{paragraph}</p>)}
     </>
   ))}
+  {questions.length > 0 && (
+    <>
+      <h2>常見問題</h2>
+      {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+    </>
+  )}
+  {related.length > 0 && (
+    <>
+      <h2>延伸閱讀</h2>
+      <ul>{related.map(other => <li><a href={other.href}>{other.title}</a></li>)}</ul>
+    </>
+  )}
   <p><a href={`/guides/#${category.id}`}>看更多{category.name}選購指南</a></p>
   <p>發布日 <time datetime={guide.published_at}>{published}</time></p>
   <ul>{guide.sources.map(source => <li><a href={source.url}>{source.title}</a></li>)}</ul>
