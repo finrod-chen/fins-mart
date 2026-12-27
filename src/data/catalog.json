@@ -2922,6 +2922,16 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/5-DXyUzBWUt8Sn7_55W1rWM69w_DvXk21M7IAhZ4fQRiZdqQJimTq6fokd8TWb8rYNTwIKdcG1KXiCwvNN8XHNNhao4IA0xAzjBYkvoeya1FjEJNpROPse5MojE6hkidJbFFztOMfQgchsh_E8j8m5rpQVXwXFtwed1gRSeY_BXgH1lOtzfk_Hjb7owuPCe0meW22QUUXrlVYJUg_lJ9mrsP0PdHXGjRM5VqZ5GW-1UHk7WE3yE4_srX7_uVaqRulCHAUeHV8VfAlMpap-Z6IF9zhC_tKvMXS5T0XXvrpK5MdrKBeIrNCMTLu8B2QQwIMjzLwc4bQlEtCcBFKPTJDSBsh2uDbxawwGmIz0kujv-4DjlaPA==",
       "suitable_for": "適合需要將單一 Type-C 接口同時輸出多螢幕與網路的使用者。",
       "avoid_if": "下單前核對筆電端口的 PD 功率上限，確認與標示相符。"
+    },
+    {
+      "product_id": "coupang-501278559862790",
+      "name": "KEYWAY 聯府 抽屜整理箱",
+      "category": "home",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-27T12:00:09.653Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/1UaQbgpHmrnSCk-41Uy8oHQNlijJCLLtKWefzxENFvpGlJpWhY4PF1usQNnNBQE_aOkggreEDIYOSfSGIFs-RdVeHsKn5adOz21lSg3Y5iyEMCW2WyBnp-cULB-MkiCBB0QLSc6p24S2e0q3QxS6ChqMp-utY3eG-hqAev0YGzW_AQED_UM7n6pJrMimR9t_ilg8HbyNfFnzvG-pdt9r-1fPDkbs2Y_xXP8vDUtnL3FCibOkUzTFjDmHIpXB55Bmmik7Zf5RC2Rnx_rW1mhTZGo0OmSVxzyyUNpN_0XP7GvGDkVUWwFOPV2HMrHDDlwLLeKhs2hCdDFYfFbOZO8rNFW6Wpj3",
+      "suitable_for": "想讓抽屜內物品分層置放、避免雜亂堆疊的使用者，適合追求整潔收納體驗的家庭。",
+      "avoid_if": "下單前核對抽屜內部空間與整理箱的外側尺寸，確保能完全放入並順暢滑動。"
     }
   ],
   "offers": [
@@ -5842,6 +5852,16 @@
       "product_id": "coupang-760036573626475",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-be253a9035a9a93b&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D760036573626475%26itemId%3D760036577918984%26vendorItemId%3D763281819975696&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D760036573626475%26itemId%3D760036577918984%26vendorItemId%3D763281819975696%26traceid%3DV0-153-be253a9035a9a93b%26requestId%3D20261227140009179119482147%26token%3D31850C%257CGM%26pt%3D0%26slot%3D10&vtm_channel=open_search",
       "checked_at": "2026-12-27T06:00:09.553Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "501278559862790",
+      "variant_id": "unverified",
+      "product_id": "coupang-501278559862790",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-e62cdf4335eb816a&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D501278559862790%26itemId%3D519750656360459%26vendorItemId%3D519750656442376&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D501278559862790%26itemId%3D519750656360459%26vendorItemId%3D519750656442376%26traceid%3DV0-153-e62cdf4335eb816a%26requestId%3D20261227200009197143772314%26token%3D31850C%257CGM%26pt%3D0%26slot%3D10&vtm_channel=open_search",
+      "checked_at": "2026-12-27T12:00:09.653Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
