@@ -2932,6 +2932,16 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/1UaQbgpHmrnSCk-41Uy8oHQNlijJCLLtKWefzxENFvpGlJpWhY4PF1usQNnNBQE_aOkggreEDIYOSfSGIFs-RdVeHsKn5adOz21lSg3Y5iyEMCW2WyBnp-cULB-MkiCBB0QLSc6p24S2e0q3QxS6ChqMp-utY3eG-hqAev0YGzW_AQED_UM7n6pJrMimR9t_ilg8HbyNfFnzvG-pdt9r-1fPDkbs2Y_xXP8vDUtnL3FCibOkUzTFjDmHIpXB55Bmmik7Zf5RC2Rnx_rW1mhTZGo0OmSVxzyyUNpN_0XP7GvGDkVUWwFOPV2HMrHDDlwLLeKhs2hCdDFYfFbOZO8rNFW6Wpj3",
       "suitable_for": "想讓抽屜內物品分層置放、避免雜亂堆疊的使用者，適合追求整潔收納體驗的家庭。",
       "avoid_if": "下單前核對抽屜內部空間與整理箱的外側尺寸，確保能完全放入並順暢滑動。"
+    },
+    {
+      "product_id": "coupang-569358380154880",
+      "name": "GIGASTONE 立達 GaN 氮化鎵 USB-C 100W 四孔快充充電器組 GS-PD-7100B + CC-7800-R",
+      "category": "tech",
+      "source": "coupang_search",
+      "reviewed_at": "2026-12-28T01:00:09.543Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/o3d_1OBAErzmnbOdowzk6y9_JS9El4dxr6F0TbOK8T6UazLCdNCE3bFgxuXiazpKINb4gKqt-cDsyNq732M8k8YRRQWnEW4wfgjksU5DJ9hJ6NG62oXx20x-jvNxf_uaXwV3CGRlraNdkqVX505U6ke8SL1DCyGpRCiMnVFkcqBVQ-ThYDpTWLzKffgq_CkRuQpty86siOca6hWJQj73uu1TZqGSjUzhsilWq6ZS_-zOK0pUOw8vmN-6JkK9TMXvDwEanNV7iPBVXEdH8afxWpD4N3ILxyg0IJkRkyF1X-mxNsuDaFE9ySnqSei71CVESCSHgpXP_NNCvNN2LkmOVKWS",
+      "suitable_for": "適合希望為多部設備供電且重視便攜性的使用者。",
+      "avoid_if": "先核對設備快充協定，確保與氮化鎵充電器相容。"
     }
   ],
   "offers": [
@@ -5862,6 +5872,16 @@
       "product_id": "coupang-501278559862790",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-e62cdf4335eb816a&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D501278559862790%26itemId%3D519750656360459%26vendorItemId%3D519750656442376&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D501278559862790%26itemId%3D519750656360459%26vendorItemId%3D519750656442376%26traceid%3DV0-153-e62cdf4335eb816a%26requestId%3D20261227200009197143772314%26token%3D31850C%257CGM%26pt%3D0%26slot%3D10&vtm_channel=open_search",
       "checked_at": "2026-12-27T12:00:09.653Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "569358380154880",
+      "variant_id": "unverified",
+      "product_id": "coupang-569358380154880",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-2b70e31d41a47a35&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D569358380154880%26itemId%3D569358380154881%26vendorItemId%3D569358380089344&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D569358380154880%26itemId%3D569358380154881%26vendorItemId%3D569358380089344%26traceid%3DV0-153-2b70e31d41a47a35%26requestId%3D20261228090004678143773583%26token%3D31850C%257CGM%26pt%3D0%26slot%3D6&vtm_channel=open_search",
+      "checked_at": "2026-12-28T01:00:09.543Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
