@@ -10,7 +10,7 @@ export const categories = [
       {
         href: '/guides/instant-vs-rolled-oats/',
         checked: '2026-12-28',
-        title: '即食燕麥和大燕麥片差在哪？一定要泡熱水嗎？以桂格為例看沖泡方式',
+        title: '桂格大燕麥片要煮嗎？和即食燕麥差在哪、熱水冷泡怎麼泡',
         description: '燕麥不一定要用熱水泡。依只有熱水、方便微波或想保留片感，比較即食燕麥片和大燕麥片該看的沖泡說明，並以桂格的標示為例。',
       },
       {
