@@ -9,14 +9,14 @@ export const categories = [
     guides: [
       {
         href: '/guides/instant-vs-rolled-oats/',
-        checked: '2026-12-16',
+        checked: '2026-12-28',
         title: '即食燕麥和大燕麥片差在哪？一定要泡熱水嗎？以桂格為例看沖泡方式',
         description: '燕麥不一定要用熱水泡。依只有熱水、方便微波或想保留片感，比較即食燕麥片和大燕麥片該看的沖泡說明，並以桂格的標示為例。',
       },
       {
         href: '/guides/drip-bag-vs-instant-coffee/',
-        checked: '2026-12-07',
-        title: '即溶咖啡和濾掛咖啡差在哪？沖法、成分和每杯成本怎麼比',
+        checked: '2026-12-28',
+        title: '即溶咖啡和濾掛咖啡差別：沖法、要準備的東西和每杯成本怎麼比',
         description: '即溶咖啡加水就溶開，濾掛咖啡要掛在杯緣注水。比較兩者的沖法、成分和每杯成本，挑適合辦公室或旅行的那一種。',
       },
       {
@@ -48,15 +48,15 @@ export const categories = [
       },
       {
         href: '/guides/usb-pd-pps-phone-charging/',
-        checked: '2026-12-07',
-        title: 'PD 和 PPS 差在哪？手機快充怎麼看孔位、瓦數與線材',
-        description: '用手機型號和充電器輸出表，確認哪一個 USB-C 孔支援你要的快充。',
+        checked: '2026-12-28',
+        title: 'PD 和 PPS 差在哪？PPS 充電器要不要買，手機快充怎麼看',
+        description: '手機原廠快充條件寫 PPS 才需要 PPS 充電器。用手機型號和充電器輸出表，確認哪一個 USB-C 孔支援你要的快充。',
       },
       {
         href: '/guides/usb-c-cable-watts-speed/',
-        checked: '2026-12-07',
-        title: 'USB-C 線怎麼挑？60W、240W 和傳輸速度怎麼看',
-        description: '分開核對充電瓦數、傳輸速度和螢幕相容性，避免只看 USB-C 接頭。',
+        checked: '2026-12-28',
+        title: '充電線規格怎麼看？USB-C 線 60W、240W 和傳輸速度一次看懂',
+        description: '充電線規格看三項：充電瓦數、傳輸速度、能不能接螢幕。分開核對，別只看 USB-C 接頭。',
       },
       {
         href: '/guides/usb-c-65w-dual-port/',
@@ -168,8 +168,8 @@ export const categories = [
       },
       {
         href: '/guides/lego-brick-storage/',
-        checked: '2026-12-12',
-        title: '樂高和積木怎麼收納？依顆粒大小和孩子的玩法來分',
+        checked: '2026-12-28',
+        title: '樂高收納、積木收納怎麼做？依顆粒大小和孩子的玩法來分',
         description: '大顆粒、小顆粒和拼到一半的作品收法不同。依孩子的年齡和玩法選收納箱、分格盒與展示方式。',
       },
       {
