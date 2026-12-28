@@ -214,5 +214,108 @@
       "/guides/instant-vs-rolled-oats/",
       "/guides/rolled-oats-label/"
     ]
+  },
+  {
+    "slug": "iphone-fast-charging-watts",
+    "category": "tech",
+    "title": "iPhone 快充要幾瓦？20W 夠不夠，新機型要看 40W 和 60W 線",
+    "description": "依 Apple 支援文章，iPhone 快充要用支援 USB PD 的 USB-C 轉接器。舊機型 18W、20W 起就能快充，iPhone 17 系列要 40W 以上，iPhone 18 Pro 還要 60W 的 USB-C 線。",
+    "sources": [
+      {
+        "title": "Apple 支援：為 iPhone 快速充電",
+        "url": "https://support.apple.com/zh-tw/102574"
+      }
+    ],
+    "facts": [
+      "Apple 支援文章說明：iPhone 15 或後續機型用 USB-C 連接線，更早的 iPhone 用 USB-C 對 Lightning 連接線；搭配 Apple 18W 或更高功率的 USB-C 電源轉接器，或支援 USB-PD 的同級第三方 USB-C 轉接器。",
+      "Apple 支援文章說明：iPhone 17、iPhone 17 Pro、iPhone 17 Pro Max 用 40W 或更高功率的轉接器快充，約 20 分鐘最高可達 50% 電量；iPhone 17e 和 iPhone Air 用 20W 或更高功率的轉接器，約 30 分鐘最高可達 50% 電量。",
+      "Apple 支援文章說明：iPhone 18 Pro 和 iPhone 18 Pro Max 快充約 15 分鐘最高可達 50% 電量，要用盒內隨附的 USB-C 連接線，加上 Apple 40W 動態電源轉接器（最高輸出 60W），或支援可調式電壓供電（AVS）與 USB-PD 3.2 的 60W 以上第三方轉接器。測試說明寫到有線快充須使用支援 60W 的 USB-C 連接線。",
+      "Apple 支援文章說明：無線快充時，iPhone 16、iPhone 17 和 iPhone Air 用 MagSafe 充電器搭配 30W 以上的 USB-C 轉接器；iPhone 15 和更早機型搭配 20W 以上轉接器，最高 15W。",
+      "Apple 註明充電時間會依轉接器、設定、使用情況和環境而不同，過冷或過熱時可能無法快充。不要寫成保證的充電時間，也不要寫支援文章沒列的機型。"
+    ],
+    "related": [
+      "/guides/charger-buying-guide/",
+      "/guides/usb-pd-pps-phone-charging/",
+      "/guides/usb-c-cable-watts-speed/"
+    ]
+  },
+  {
+    "slug": "samsung-pps-charger-25w-45w",
+    "category": "tech",
+    "title": "三星手機要買 PPS 充電器嗎？25W 和 45W 超快速充電怎麼看",
+    "description": "三星的超快速充電要靠 PPS 輸出。先查手機官方規格寫的是 25W 還是 45W，再看充電器有沒有列 PPS，並用 5A 的線。",
+    "sources": [
+      {
+        "title": "台灣三星 45W 快充旅充組 EP-T4511",
+        "url": "https://www.samsung.com/tw/mobile-accessories/45w-power-adapter-black-ep-t4511xbtgtw/"
+      },
+      {
+        "title": "台灣三星 25W 快充通用型旅充頭 EP-T2510",
+        "url": "https://www.samsung.com/tw/mobile-accessories/25w-power-adapter-white-without-cable-ep-t2510nwtgtw/"
+      }
+    ],
+    "facts": [
+      "台灣三星 45W 旅充（EP-T4511）的官方頁說明：PD 3.0 是 USB-IF 制訂的 USB Type-C 快充標準；PDO 充電支援設定電壓和電流；PPS 會依裝置的充電狀態即時調整電壓和電流，提供高功率充電。",
+      "同一頁建議使用包裝中提供的三星 5A 原廠線，才能達到最佳充電效果。",
+      "台灣三星 25W 旅充（EP-T2510）的官方頁說明：可為與 USB Type-C 傳輸線相容的裝置提供最高 25W 的超快速充電，並採用氮化鎵（GaN）材料，體積較小。",
+      "手機能用 25W 還是 45W，要看那支手機在三星官網的規格。不要列出未查核的支援機型，也不要寫 45W 一定比 25W 快多少。"
+    ],
+    "related": [
+      "/guides/usb-pd-pps-phone-charging/",
+      "/guides/charger-buying-guide/",
+      "/guides/usb-c-cable-watts-speed/"
+    ]
+  },
+  {
+    "slug": "overnight-oats-cold-soak",
+    "category": "food",
+    "title": "隔夜燕麥怎麼泡？冷牛奶要泡多久，用哪種燕麥片",
+    "description": "依桂格官網的冰冰吃食譜，把燕麥片和鮮奶放進有蓋容器，冷藏靜置 6 小時以上就能吃。泡好的燕麥和還沒泡的乾燕麥片，保存方式不同。",
+    "sources": [
+      {
+        "title": "台灣桂格 冰冰吃食譜：櫻桃藍莓冰冰燕麥片",
+        "url": "https://www.sfworldwide.com/quakercereal/recipes-list-202-product126"
+      },
+      {
+        "title": "家樂氏台灣 常見問題",
+        "url": "https://www.kelloggs.com/zh-tw/faq.html"
+      }
+    ],
+    "facts": [
+      "台灣桂格官網的冰冰吃食譜：準備一個有蓋子的容器，依序放入桂格大燕麥片、低脂鮮奶、水果和蜂蜜，蓋好蓋子放入冰箱冷藏靜置 6 小時以上即完成。",
+      "家樂氏台灣常見問題列出的隔夜吃法，是把燕麥片和冰牛奶倒進杯中，放冰箱冷藏一晚。",
+      "家樂氏建議還沒泡的乾燕麥片開封後放密封罐或用密封夾夾住，放在室溫陰涼乾燥處，不建議冷藏；這和泡好冷藏的隔夜燕麥是兩回事。",
+      "不要寫未查核的隔夜燕麥可冷藏天數，也不要寫營養或減重效果。"
+    ],
+    "related": [
+      "/guides/instant-vs-rolled-oats/",
+      "/guides/rolled-oats-storage-after-opening/"
+    ]
+  },
+  {
+    "slug": "how-to-brew-drip-bag-coffee",
+    "category": "food",
+    "title": "濾掛咖啡怎麼泡？水溫、水量和悶蒸時間",
+    "description": "先看包裝的每包克重和沖泡建議。以 10 公克的濾掛為例，可以從約 90–92°C 的水、總水量 150–180ml 開始，先悶蒸再分次注水。",
+    "sources": [
+      {
+        "title": "黑沃咖啡：濾掛咖啡怎麼泡？耳掛式咖啡全攻略",
+        "url": "https://www.hwccoffee-shop.com/Article/Detail/94202"
+      },
+      {
+        "title": "星巴克台灣派克市場烘焙掛耳咖啡",
+        "url": "https://www.starbucks.com.tw/coffee/our-coffees/product.jspx?id=165"
+      }
+    ],
+    "facts": [
+      "黑沃咖啡官網建議先依包裝的建議水溫與總水量；以 10g 濾掛為例，可從約 90–92°C、總水量 150–180ml 試起，再依味道調整。",
+      "黑沃咖啡官網的步驟：濾掛包掛穩在杯緣，先用少量水均勻潤濕咖啡粉，悶蒸約 20–30 秒後分段緩慢注水，避免水從濾紙外側繞流。",
+      "黑沃咖啡官網說明：一般滴濾型濾掛滴完就取下，不必長時間泡在咖啡裡；產品另有浸泡建議時依包裝。",
+      "每包克重不同，例如星巴克派克市場烘焙掛耳咖啡每包 9 公克，黑沃的濾掛每包 10 公克；水量要依自己那一包的克重和包裝建議調整。"
+    ],
+    "related": [
+      "/guides/drip-coffee-single-serve-pack-size/",
+      "/guides/drip-bag-vs-instant-coffee/"
+    ]
   }
 ]
