@@ -1,13 +1,19 @@
 ---
 import Guide from '../../layouts/Guide.astro';
 import { categories } from '../../data/categories.js';
+import { faq } from '../../lib/seo.js';
 
 const { title, description } = categories.find(category => category.id === 'tech').guides.find(guide => guide.href === Astro.url.pathname);
+const questions = [
+  ['PD 線是什麼？', '一般說的 PD 線，是指能配合 USB PD 快充的 USB-C 線。真正要看的是線材標示的瓦數：通過 USB-IF 認證的 USB-C 對 USB-C 線會標 60W 或 240W，比商品名稱寫「PD」更好判斷。'],
+  ['60W 和 240W 的線差在哪？', '差在能承受的充電功率上限。手機和輕薄裝置用 60W 的線通常夠；筆電需要超過 60W 時，要選標示 240W 的線，否則會被線材限制在較低功率。線材瓦數只是上限，實際速度也取決於充電器和裝置。'],
+  ['沒標瓦數的充電線算幾瓦？', '看不出來。沒有瓦數標示，就無法確認它能跑到多少。先找原廠規格頁或包裝上的 USB-IF 標誌，找不到就當作不確定，不要拿來給高瓦數筆電充電。'],
+];
 ---
 
-<Guide {title} {description}>
+<Guide {title} {description} jsonLd={[faq(questions)]}>
   <h1>{title}</h1>
-  <p>替筆電換線，先用原廠建議的充電瓦數篩選。要接外接硬碟或螢幕，再另外查<strong>資料傳輸和影像相容性</strong>。例如 Apple 的 2 公尺 240W USB-C 充電線，原廠標示資料傳輸仍是 USB 2 速率。</p>
+  <p>充電線規格看三項：<strong>充電瓦數、傳輸速度、能不能接螢幕</strong>。替筆電換線，先用原廠建議的充電瓦數篩選。要接外接硬碟或螢幕，再另外查<strong>資料傳輸和影像相容性</strong>。例如 Apple 的 2 公尺 240W USB-C 充電線，原廠標示資料傳輸仍是 USB 2 速率。</p>
 
   <h2>同一個 USB-C 接頭，三種用途看三種規格</h2>
   <table>
@@ -27,5 +33,9 @@ const { title, description } = categories.find(category => category.id === 'tech
 
   <p>要用 USB-C 接 4K 螢幕，轉接頭和多合一 Hub 的差別在<a href="/compare/usb-c-hdmi-adapter-vs-hub/">接 4K 螢幕用轉接頭還是多合一 Hub</a>。</p>
   <p><a href="/guides/usb-c-65w-dual-port/">看 65W 充電器雙埠同時使用時怎麼分配功率</a></p>
-  <p>查核日 <time datetime="2026-12-07">2026 年 12 月 7 日</time>。<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Cables+and+Connectors">USB-IF 線材標誌要求</a>、<a href="https://www.apple.com/tw/shop/product/myqt3fe/a/240w-usb-c-%E5%85%85%E9%9B%BB%E9%80%A3%E6%8E%A5%E7%B7%9A-2-%E5%85%AC%E5%B0%BA">Apple 240W 充電線規格</a>、<a href="https://support.apple.com/zh-tw/118204">Apple Thunderbolt Pro 影像規格</a>。</p>
+  <h2>常見問題</h2>
+  {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
+
+  <p>想挑充電頭，可以看<a href="/guides/charger-buying-guide/">充電器怎麼挑</a>。</p>
+  <p>查核日 <time datetime="2026-12-28">2026 年 12 月 28 日</time>。<a href="https://compliance.usb.org/index.asp?Format=Standard&amp;UpdateFile=Cables+and+Connectors">USB-IF 線材標誌要求</a>、<a href="https://www.apple.com/tw/shop/product/myqt3fe/a/240w-usb-c-%E5%85%85%E9%9B%BB%E9%80%A3%E6%8E%A5%E7%B7%9A-2-%E5%85%AC%E5%B0%BA">Apple 240W 充電線規格</a>、<a href="https://support.apple.com/zh-tw/118204">Apple Thunderbolt Pro 影像規格</a>。</p>
 </Guide>

@@ -8,6 +8,8 @@ const { title, description } = categories.find(category => category.id === 'food
 const questions = [
   ['燕麥一定要泡熱水嗎？', '不一定。即食燕麥片多半用熱水沖就能吃，大燕麥片則要看包裝是煮、微波還是可以直接沖。台灣桂格官網的吃法裡也有「冰冰吃」的做法。想用冷牛奶或做隔夜燕麥，先看你買的那一包有沒有寫這種吃法。'],
   ['桂格大燕麥片要煮嗎？', '看是哪一款。台灣桂格的大燕麥片系列裡，有標示「即沖即食」的款式，也有原味、薄片等不同款。下單和沖泡前，以那一包包裝上的沖泡說明為準。'],
+  ['燕麥要泡多久？', '看你用什麼泡和買哪一款。台灣桂格的原味大燕麥片標示熱水沖泡約 3 分鐘即可食用；桂格官網的冰冰吃食譜，是把燕麥片和鮮奶放進有蓋容器，冷藏靜置 6 小時以上。用鍋子煮的時間，以包裝上的爐煮說明為準。'],
+  ['桂格大燕麥片和薄片差在哪？', '口感不同。台灣桂格官網形容嚴選薄片大燕麥片「細緻好吞嚥」，原味大燕麥片則是麥片比較厚、口感比較有彈性。喜歡軟一點、或家裡有長輩要吃，可以先看薄片款。'],
   ['即食燕麥和大燕麥片的營養一樣嗎？', '本頁只比較沖泡方式和口感，不比較營養。想比較成分和糖量，可以看大燕麥片怎麼挑那一篇的成分表看法。'],
 ];
 ---
@@ -28,6 +30,17 @@ const questions = [
     </tbody>
   </table>
 
+  <h2>燕麥要泡多久？熱水、冷牛奶和爐煮分開看</h2>
+  <table>
+    <thead><tr><th scope="col">怎麼泡</th><th scope="col">原廠寫的時間</th><th scope="col">出處</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">熱水沖</th><td>原味大燕麥片沖泡後約 3 分鐘即可食用。</td><td>台灣桂格原味大燕麥片產品頁。</td></tr>
+      <tr><th scope="row">冷牛奶冰冰吃</th><td>燕麥片和鮮奶放進有蓋容器，冷藏靜置 6 小時以上。</td><td>台灣桂格官網冰冰吃食譜。</td></tr>
+      <tr><th scope="row">爐煮</th><td>傳統原片約 5 分鐘，Quick 1-Minute Oats 約 1 分鐘。</td><td>美國桂格烹調說明，台灣款以包裝為準。</td></tr>
+    </tbody>
+  </table>
+  <p>上面是原廠舉的例子。每一款的時間和水量不同，泡之前看你那一包的沖泡說明。</p>
+
   <h2>同一品牌的烹調時間也會不同</h2>
   <p>以美國桂格的爐煮說明為例，傳統原片煮約 5 分鐘，Quick 1-Minute Oats 煮約 1 分鐘。台灣桂格則有標示「即沖即食」的薄片大燕麥片。比對自己要買的版本時，注意爐煮、微波和加熱水靜置是三種不同做法，時間應看相應欄位。</p>
 
@@ -37,5 +50,5 @@ const questions = [
   <h2>常見問題</h2>
   {questions.map(([question, answer]) => <><h3>{question}</h3><p>{answer}</p></>)}
 
-  <p>查核日 <time datetime="2026-12-16">2026 年 12 月 16 日</time>。<a href="https://www.quakeroats.com/cooking-and-recipes/how-to-prepare-oats">Quaker 各款燕麥烹調說明</a>、<a href="https://www.sfworldwide.com/quakercereal/product-oats">台灣桂格燕麥片產品資料</a>。</p>
+  <p>查核日 <time datetime="2026-12-28">2026 年 12 月 28 日</time>。<a href="https://www.quakeroats.com/cooking-and-recipes/how-to-prepare-oats">Quaker 各款燕麥烹調說明</a>、<a href="https://www.sfworldwide.com/quakercereal/product-oats">台灣桂格燕麥片產品資料</a>、<a href="https://www.sfworldwide.com/quakercereal/oatmeal01-175-product179">台灣桂格原味大燕麥片</a>、<a href="https://www.sfworldwide.com/quakercereal/recipes-list-202-product126">台灣桂格冰冰吃食譜</a>。</p>
 </Guide>
