@@ -9,7 +9,11 @@ export const giftGroups = [
     title: '年菜圍爐',
     description: '先算幾個人吃、冰箱放不放得下，再看賣場標示的到貨日。常溫、冷藏和冷凍的保存方式不同，下單前先分清楚。',
     placement: 'cny_food',
-    picks: [],
+    picks: [
+      { id: 'coupang-696811656167436', note: '常溫罐頭佛跳牆禮盒，不占冷凍庫。先看內容量夠幾人吃。' },
+      { id: 'coupang-737085543563320', note: '想加一道海鮮羹時可以看。下單前核對份量、保存溫度和加熱方式。' },
+      { id: 'coupang-507019547082754', note: '圍爐想加一鍋熱湯時可以看。先確認保存方式和淨重。' },
+    ],
     guides: [
       ['年菜宅配什麼時候訂', '/guides/reunion-dinner-delivery-order/'],
       ['年菜幾人份怎麼抓', '/guides/reunion-dinner-portions/'],
@@ -38,7 +42,13 @@ export const giftGroups = [
     title: '新年家飾',
     description: '春聯先量門框和門板寬度；鐵門可先拿磁鐵試吸。跨境商品另外核對字體和到貨日。',
     placement: 'cny_decor',
-    picks: [],
+    picks: [
+      { id: 'coupang-493267401474060', note: '先量門框和門板，再對照賣場標示的春聯尺寸。' },
+      { id: 'coupang-490741331623938', note: '商品名標示 50.5 × 17.5 公分，適合先量好張貼位置再買。' },
+      { id: 'coupang-760259911991338', note: '立體毛絨福字貼。先確認張貼面材質能不能黏、撕下會不會留膠。' },
+      { id: 'coupang-763310181728282', note: '羊年造型紅包袋。下單前看入數，以及紙鈔放不放得下。' },
+      { id: 'coupang-643651436576804', note: '想找較素雅的紅包袋時可以看。先看尺寸和入數。' },
+    ],
     guides: [
       ['年前大掃除收納怎麼準備', '/guides/year-end-declutter-storage/'],
     ],
