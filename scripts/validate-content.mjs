@@ -67,8 +67,13 @@ for (const pick of giftPicks) {
   required(pick, ['id', 'note']);
   assert(ids.has(pick.id) && offers.some(offer => offer.product_id === pick.id && offer.platform === 'coupang'), `Unknown Coupang gift: ${pick.id}`);
 }
-assert(giftGroups.find(group => group.id === 'kids-gifts').picks.every(pick =>
-  products.some(product => product.product_id === pick.id && product.category === 'toys')), 'Children’s gifts must come from the toys category');
+for (const group of giftGroups) {
+  for (const [, href] of group.guides) {
+    const slug = href.slice(1, -1);
+    assert(existsSync(new URL(`../src/pages/${slug}.astro`, import.meta.url)) ||
+      existsSync(new URL(`../src/data/generated-guides/${slug.replace('guides/', '')}.json`, import.meta.url)), `Unknown theme guide: ${href}`);
+  }
+}
 
 unique(budgetBands, band => band.placement);
 for (const band of budgetBands) {

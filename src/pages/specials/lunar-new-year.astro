@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import OutboundLink from '../../components/OutboundLink.astro';
+import catalog from '../../data/catalog.json';
+import { giftGroups, lunarNewYearPageSlug, lunarNewYearPath } from '../../data/coupang-theme.js';
+
+const title = '過年採購清單：年菜、禮盒、家飾';
+const description = '2027 年除夕是 2 月 5 日。年菜圍爐、新年禮盒、新年家飾下單前要看的到貨日、保存方式和尺寸。';
+const groups = giftGroups.map(group => ({
+  ...group,
+  cards: group.picks.flatMap(({ id, note }) => {
+    const product = catalog.products.find(product => product.product_id === id);
+    const offer = catalog.offers.find(offer => offer.product_id === id && offer.platform === 'coupang' && offer.availability !== 'unavailable');
+    return product && offer ? [{ product, offer, note }] : [];
+  }),
+}));
+---
+
+<Base {title} {description} wide crumbs={[[title, lunarNewYearPath]]}>
+  <header class="cny-heading">
+    <h1>{title}</h1>
+    <p>除夕 2 月 5 日（五），春節連假 2 月 4 日到 2 月 10 日。先排到貨日，再挑東西。</p>
+  </header>
+  <ul class="timeline">
+    <li><strong>1 月 25 日前</strong>訂年菜、挑禮盒</li>
+    <li><strong>1 月 26 日到 2 月 4 日</strong>家飾、零食挑現貨</li>
+    <li><strong>連假期間</strong>剩菜分裝、<a href="/guides/lunar-new-year-board-games/">全家玩桌遊</a></li>
+  </ul>
+  {groups.map(group => (
+    <section id={group.id} class="cny-group" aria-labelledby={`${group.id}-title`}>
+      <h2 id={`${group.id}-title`}>{group.title}</h2>
+      <p>{group.description}</p>
+      {group.cards.length > 0 && (
+        <div class="cny-grid">
+          {group.cards.map(({ product, offer, note }) => (
+            <article class="cny-card">
+              {product.image_url && <img src={product.image_url} alt={product.name} width="400" height="240" loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+              <h3>{product.name}</h3>
+              <p>{note}</p>
+              <OutboundLink href={offer.affiliate_url} pageSlug={lunarNewYearPageSlug} productId={product.product_id} platform="coupang" placement={group.placement}>去看看</OutboundLink>
+            </article>
+          ))}
+        </div>
+      )}
+      <ul>{group.guides.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul>
+    </section>
+  ))}
+  <aside class="disclosure" aria-label="聯盟連結揭露">本頁含酷澎聯盟連結。透過這些連結購買，本站可能取得佣金。價格與庫存以賣場為準。 <a href="/disclosure/">聯盟揭露</a></aside>
+</Base>
+
+<style>
+  .cny-heading { padding: clamp(1.55rem, 5vw, 3rem); border-radius: 1.35rem; background: #8e2f22; color: #fff8ea; }
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; padding: 0; list-style: none; }
+  .timeline li { padding: 1rem; border-radius: 1rem; background: #efe4d5; }
+  .timeline strong { display: block; }
+  .cny-group { margin-top: clamp(2.2rem, 5vw, 4rem); scroll-margin-top: 1rem; }
+  .cny-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+  .cny-card { display: flex; flex-direction: column; align-items: start; gap: .7rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 1.15rem; background: var(--surface); }
+  .cny-card img { aspect-ratio: 5 / 3; object-fit: contain; border-radius: .65rem; background: white; }
+  .cny-card h3 { font: 700 1.1rem/1.45 var(--serif); }
+  .cny-card :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: auto; padding: .45rem 1rem; border-radius: 99px; background: var(--pine); color: var(--surface); font-weight: 700; text-decoration: none; }
+  .disclosure { margin-top: 2rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--soft-ink); font-size: .9rem; }
+</style>
