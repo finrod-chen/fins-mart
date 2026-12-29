@@ -317,5 +317,69 @@
       "/guides/drip-coffee-single-serve-pack-size/",
       "/guides/drip-bag-vs-instant-coffee/"
     ]
+  },
+  {
+    "slug": "reunion-dinner-delivery-order",
+    "category": "food",
+    "title": "年菜宅配什麼時候訂？下單前看到貨日、運費和退貨條件",
+    "description": "2027 年除夕是 2 月 5 日。網購年菜下單前，核對內容物與淨重、含運總價、到貨日期和能不能退。",
+    "sources": [
+      {
+        "title": "衛福部：網購年菜「看內容、查資訊、謹慎下單、取貨留意」",
+        "url": "https://www.mohw.gov.tw/cp-2641-21089-1.html"
+      },
+      {
+        "title": "食藥署新聞：春節年菜顧溫度，安心團圓過好年（2024 年 1 月 17 日）",
+        "url": "https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=t622390"
+      },
+      {
+        "title": "商周轉載中央社：消保處提醒網購年菜收貨應儘快檢查",
+        "url": "https://smart.businessweekly.com.tw/Channel/IndepArticle.aspx?id=6009964"
+      }
+    ],
+    "facts": [
+      "看內容物名稱、數量和淨重，不要只看擺盤照片。圖片裡的盤飾和配菜，可能不在商品內。名廚掛名的年菜，也可以看清楚實際由哪家廠商製造。",
+      "確認總價是否含運費，以及商品的交付日期或期間。要趕在除夕上桌的菜，到貨日寫不清楚時，下單前先問賣家，並保留對話紀錄。",
+      "收貨時檢查包裝是否完整、標示是否清楚，看儲存溫度和保存期限。冷藏食品保持在攝氏 0 到 7 度，冷凍食品保持在零下 18 度以下，避免反覆解凍又冷凍。",
+      "發現內容或份量不符，儘快拍照或錄影存證並通知業者。冰箱空間要在到貨前先清出來，免得整箱年菜在室溫等位置。"
+    ],
+    "related": [
+      "/guides/reunion-dinner-portions/",
+      "/guides/lunar-new-year-leftovers-storage/"
+    ]
+  },
+  {
+    "slug": "reunion-dinner-portions",
+    "category": "food",
+    "title": "年菜幾人份怎麼抓？看淨重、算菜數，再量冷凍庫",
+    "description": "賣場寫的「幾人份」標準不一。用淨重、固形物和整桌菜數估份量，下單前確認冰箱放得下。",
+    "sources": [
+      {
+        "title": "衛福部：春節食安，預防食品中毒五要原則",
+        "url": "https://mohw.gov.tw/cp-2704-46202-1.html"
+      },
+      {
+        "title": "衛福部：網購年菜「看內容、查資訊、謹慎下單、取貨留意」",
+        "url": "https://www.mohw.gov.tw/cp-2641-21089-1.html"
+      },
+      {
+        "title": "食藥署新聞：春節年菜顧溫度，安心團圓過好年（2024 年 1 月 17 日）",
+        "url": "https://www.fda.gov.tw/TC/newsContent.aspx?cid=4&id=t622390"
+      },
+      {
+        "title": "食藥署新聞稿：春節食安掌握 352 口訣，健康平安過好年（2026 年 2 月 11 日）",
+        "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639063274654989746"
+      }
+    ],
+    "facts": [
+      "下單前找商品頁的內容物、數量和淨重。湯品和羹類的總重量包含湯汁，有標固形物重量的話，用它比較實際吃得到的料。",
+      "兩款年菜價格接近時，用相同基準比較，例如每 100 公克的價格。頁面沒有寫淨重的商品，先問賣家，問不到就換一款。",
+      "先算實際會上桌的人數，老人和小孩的食量分開想。再把自己要煮的菜、親戚帶來的菜一起列出來，宅配年菜只補不足的部分。",
+      "食藥署提醒，購買食材前先計畫好烹煮和食用的份量。菜色已經很多時，選小份量的款式，比整套大組合容易吃完。"
+    ],
+    "related": [
+      "/guides/reunion-dinner-delivery-order/",
+      "/guides/lunar-new-year-leftovers-storage/"
+    ]
   }
 ]

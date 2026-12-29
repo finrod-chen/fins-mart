@@ -11,6 +11,8 @@ export const giftGroups = [
     placement: 'cny_food',
     picks: [],
     guides: [
+      ['年菜宅配什麼時候訂', '/guides/reunion-dinner-delivery-order/'],
+      ['年菜幾人份怎麼抓', '/guides/reunion-dinner-portions/'],
       ['過年剩菜怎麼收', '/guides/lunar-new-year-leftovers-storage/'],
       ['玻璃與塑膠保鮮盒怎麼選', '/guides/glass-vs-plastic-food-containers/'],
     ],
