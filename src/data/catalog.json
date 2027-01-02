@@ -3395,6 +3395,26 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/rw27_WuePYalAPz5r-Ao2ht11G316NpV4p-pSLTnkEaprmeohHXc79LZ69-nuUSLjK0TtN7Jp1P31cOsdpnGG6KRkfkbRfJPIN1e3A0XVx9LRV9sn-FlJFGNh6KVu9oHkB3mEXYluR5HSfSiDSAiBt-FvyhU9pENUZ2UfXAHLk-3mbVpdQwAx_t5kE0F7xS5__TKBehwYofi2_zChdPFYy5tQr6adIr9Oz1U5RDdbqXHUWwFkY7g25WrGjIWa0ftBAkhMikcb72cAbo2-FrSGJG1HnPbeIqCERyZG3Nmc1vWo3i0zPHCITq4yZ9XhNX3Q0vqTXLAZQCSyaN_UZbQFEpqeQ==",
       "suitable_for": "喜愛拼搭冬季場景、追求靜謐花園氛圍或想挑戰細微部件的成人與進階玩家。",
       "avoid_if": "先核對所選款式的適用年齡、商品檢驗標識、中文警語和零件清單。"
+    },
+    {
+      "product_id": "coupang-21009281638201",
+      "name": "STARBUCKS 星巴克 濾掛式咖啡禮盒",
+      "category": "food",
+      "source": "coupang_search",
+      "reviewed_at": "2027-01-02T12:00:15.703Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/_o_zDUHvqG7WNVKg_m81RzfgfU-56bCtz_994EGq0lZxbTul79n-WT73FHFihIC7zOvTCZ68UCtCCVvREsNqDiEiCdJA2u27pCaBB4t5je6qpg9qCBf8OEOxlISSOdAsydKqpzb5aD0eFbmGq04YfPsVu5ieXuK-x-f1WyntrRDJ-j6tAeYQMJtZRhrPtKO9eY5Rkl05PhbKq0poL91-zDmjgodVHdo4elQZDV0zBKtk7Rq8LMZYWXKij8BxKci_jBr9_pfDN2fiLYDa8VjAaMgs4efwmV0J8SqRm1N1fBh32jYQLj3K3AXuMLLj0BFYAb1oYXjCFa6G-sux4nbQedSrJQ==",
+      "suitable_for": "適合尋找即沖即飲方案、重視品牌風味與包裝外觀的讀者，作為節慶贈禮或日常飲用皆佳。",
+      "avoid_if": "下單前先核對包裝上的成分標示與淨重，確認是否含有您過敏的原物料，並檢查保鮮狀態是否符合預期。"
+    },
+    {
+      "product_id": "coupang-527354052902912",
+      "name": "FL 生活 無邊際可疊加積木收納箱 FL-327 23L",
+      "category": "home",
+      "source": "coupang_search",
+      "reviewed_at": "2027-01-02T12:00:15.703Z",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/2se2WjxXSTm7c5DI2nYHq2S8pBXWAzz5uG8CPPnu8V2tyrGRuFpvs5QQieYSVXb06zdfa-bO1yKcKXCbaQO9iHRZKFILKUHTX_V_uVy_OovLULOP1Jft8qU4RPji5jFttdjfv-lSz_usNGhkRFU5m6RxAmhiXnw_0QvXu2stoTFD13lOLpnu5t_sFIXG40kc8S9Lwa4OpRJWnqpmzkG2L5BB3vxtsUjmaXDpEzW5WjcG0gxjFk_gkOvTsNgNWlBez21J6dOGyIRYK0q8uluJC4zihQhAcrNpfRd0I76H-xMZ_AL3W3q6dCQUhlwTySkuIEMZo00y5GTgDiNnUV2PsXc9Sg==",
+      "suitable_for": "適合想要整理大量積木，並需靈活運用空間層疊存放的使用者。",
+      "avoid_if": "先確認堆疊後的總高度是否符合置物空間限制，再進行下單。"
     }
   ],
   "offers": [
@@ -6785,6 +6805,26 @@
       "product_id": "coupang-754531717398530",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-fec051a443e4471f&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D754531717398530%26itemId%3D754531717365765%26vendorItemId%3D754531713269816&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D754531717398530%26itemId%3D754531717365765%26vendorItemId%3D754531713269816%26traceid%3DV0-153-fec051a443e4471f%26requestId%3D20270102140007758142161898%26token%3D31850C%257CGM%26pt%3D0%26slot%3D9&vtm_channel=open_search",
       "checked_at": "2027-01-02T06:00:15.682Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "21009281638201",
+      "variant_id": "unverified",
+      "product_id": "coupang-21009281638201",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-c524f87f6a9696fa&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D21009281638201%26itemId%3D21029070519138%26vendorItemId%3D21095996707785&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D21009281638201%26itemId%3D21029070519138%26vendorItemId%3D21095996707785%26traceid%3DV0-153-c524f87f6a9696fa%26requestId%3D20270102200006289031550147%26token%3D31850C%257CGM%26pt%3D0%26slot%3D10&vtm_channel=open_search",
+      "checked_at": "2027-01-02T12:00:15.703Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "527354052902912",
+      "variant_id": "unverified",
+      "product_id": "coupang-527354052902912",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-21276bed6c62be46&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D527354052902912%26itemId%3D527354052984832%26vendorItemId%3D515050867441664&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D527354052902912%26itemId%3D527354052984832%26vendorItemId%3D515050867441664%26traceid%3DV0-153-21276bed6c62be46%26requestId%3D20270102200007792100094717%26token%3D31850C%257CGM%26pt%3D0%26slot%3D3&vtm_channel=open_search",
+      "checked_at": "2027-01-02T12:00:15.703Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
