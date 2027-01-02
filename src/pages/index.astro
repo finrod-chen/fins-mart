@@ -3,6 +3,17 @@ import Base from '../layouts/Base.astro';
 import GuideList from '../components/GuideList.astro';
 import { guideCategories as categories } from '../lib/guides.js';
 import { organization, siteSummary, website } from '../lib/seo.js';
+import { giftGroups, lunarNewYearPath } from '../data/coupang-theme.js';
+import { pickPage } from '../data/pick-pages.js';
+
+const teasers = { 'reunion-dinner': '份量、保存、到貨日', 'gift-boxes': '依對象挑，先看效期', 'home-decor': '先量尺寸，再挑春聯' };
+const gifts = pickPage('/guides/lunar-new-year-gifts/');
+const allGuides = categories.flatMap(category => category.guides);
+const seasonalGuides = [
+  { href: gifts.path, title: gifts.title, description: gifts.description, checked: gifts.published },
+  ...['/guides/lunar-new-year-leftovers-storage/', '/guides/lunar-new-year-board-games/', '/guides/year-end-declutter-storage/']
+    .flatMap(href => allGuides.filter(guide => guide.href === href)),
+];
 ---
 <Base title="買之前，先搞懂" description={siteSummary} wide jsonLd={[organization(), website()]}>
   <section class="hero" aria-labelledby="hero-title">
@@ -24,12 +35,15 @@ import { organization, siteSummary, website } from '../lib/seo.js';
     />
   </section>
 
-  <section class="campaign-strip" aria-labelledby="special-title">
-    <div>
-      <h2 id="special-title">酷澎聖誕專題</h2>
-      <p>挑兒童禮物、<a href="/guides/exchange-gift-budget/">依 300、500、1000 元預算挑交換禮物</a>、<a href="/guides/lunar-new-year-gifts/">準備過年送禮</a>，也可以查看當期每日推薦。</p>
+  <section class="campaign" aria-labelledby="special-title">
+    <h2 id="special-title">酷澎年節專題</h2>
+    <p>2027 年除夕是 2 月 5 日。年菜、禮盒、佈置，下單前先看到貨日。</p>
+    <div class="campaign-cards">
+      {giftGroups.map(group => (
+        <a href={`${lunarNewYearPath}#${group.id}`}><h3>{group.title}</h3><span>{teasers[group.id]}</span></a>
+      ))}
     </div>
-    <a href="/specials/coupang/" class="button-link">逛酷澎專題 <span aria-hidden="true">↗</span></a>
+    <a href={lunarNewYearPath} class="button-link button-link--light">逛年節專題 <span aria-hidden="true">↗</span></a>
   </section>
 
   <section id="categories" class="guide-section" aria-labelledby="category-title">
@@ -53,7 +67,7 @@ import { organization, siteSummary, website } from '../lib/seo.js';
       <h2 id="guide-title">近期選購指南</h2>
       <a href="/guides/" class="text-link">查看全部指南</a>
     </div>
-    <GuideList guides={categories.flatMap(category => category.guides.slice(0, 1))} />
+    <GuideList guides={seasonalGuides} />
   </section>
 </Base>
 
@@ -78,8 +92,10 @@ import { organization, siteSummary, website } from '../lib/seo.js';
   .entry h3 { font: 700 clamp(1.25rem, 2.4vw, 1.85rem)/1.40 var(--serif); }
   .entry p { font-size: .89rem; }
   .entry-action { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 750; margin-top: .6rem; }
-  .campaign-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: clamp(2.7rem, 6vw, 4rem); padding: clamp(1.35rem, 4vw, 2.25rem); border-radius: 1.15rem; background: #efe3d1; }
-  .campaign-strip p { color: var(--soft-ink); margin-top: .35rem; }
+  .campaign { margin-top: clamp(2.7rem, 6vw, 4rem); padding: clamp(1.35rem, 4vw, 2.5rem); border-radius: 1.15rem; background: #8e2f22; color: #fff8ea; }
+  .campaign-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-block: 1.25rem; }
+  .campaign-cards a { padding: 1.25rem; border-radius: 1rem; background: #fff8ea; color: var(--ink); text-decoration: none; }
+  .campaign-cards h3 { font-family: var(--serif); }
   @media (max-width: 65rem) {
     .entry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

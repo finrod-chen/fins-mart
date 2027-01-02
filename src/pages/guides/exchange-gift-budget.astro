@@ -5,8 +5,8 @@ import catalog from '../../data/catalog.json';
 import { budgetBands, exchangeGiftFaq, exchangeGiftPageSlug } from '../../data/exchange-gifts.js';
 import { faq, itemList } from '../../lib/seo.js';
 
-const title = '交換禮物 300、500、1000 元怎麼挑？先看對方用不用得到';
-const description = '依交換禮物的金額上限，挑每天用得到、拆開就能用的咖啡、充電器和桌遊，並在下單前確認價格與到貨日。';
+const title = '尾牙抽獎、交換禮物 300、500、1000 元怎麼挑？';
+const description = '依尾牙抽獎或交換禮物的金額上限，挑每天用得到、拆開就能用的咖啡、充電器和桌遊，並在下單前確認價格與到貨日。';
 const bands = budgetBands.map(band => ({
   ...band,
   cards: band.picks.flatMap(({ id, note, checked }) => {
@@ -23,7 +23,7 @@ const jsonLd = [
 
 <Guide {title} {description} published="2026-12-12" productLink={false} {jsonLd}>
   <h1>{title}</h1>
-  <p>先照聚會的金額上限挑，再選對方每天用得到、拆開就能用的東西。不知道對方喜好時，咖啡這類消耗品、充電器這類大家都用得到的 3C 小物，或拆完就能一起玩的桌遊，都比擺飾安全。</p>
+  <p>尾牙抽獎、年後開工聚會或朋友交換禮物，都先照金額上限挑，再選對方每天用得到、拆開就能用的東西。不知道對方喜好時，咖啡這類消耗品、充電器這類大家都用得到的 3C 小物，或拆完就能一起玩的桌遊，都比擺飾安全。</p>
   <p class="price-note">下面的商品依 2026 年 12 月查價時的價格分組，本站不列出價格。酷澎價格常變動，下單前請在賣場確認結帳總額仍在預算內。</p>
 
   <nav class="band-jumps" aria-label="預算分區">
@@ -56,7 +56,7 @@ const jsonLd = [
     </>
   ))}
 
-  <p>想找孩子的禮物，可以看<a href="/specials/coupang/#kids-gifts">兒童聖誕禮物</a>或<a href="/guides/children-toy-labels/">玩具選購前要核對的標示</a>；送充電器前，可以先讀<a href="/guides/usb-c-65w-dual-port/">65W 充電器能不能同時充筆電和手機</a>。</p>
+  <p>想找孩子的禮物，可以看<a href="/guides/lunar-new-year-gifts/#kids">過年送小孩的禮物</a>或<a href="/guides/children-toy-labels/">玩具選購前要核對的標示</a>；送充電器前，可以先讀<a href="/guides/usb-c-65w-dual-port/">65W 充電器能不能同時充筆電和手機</a>。</p>
   <aside class="disclosure" aria-label="聯盟連結揭露">本頁含酷澎聯盟連結。透過這些連結購買，本站可能取得佣金。 <a href="/disclosure/">聯盟揭露</a></aside>
 </Guide>
 

@@ -1,6 +1,6 @@
 import catalog from './data/catalog.json';
 import { categories, productCategory } from './data/categories.js';
-import { giftGroups } from './data/coupang-theme.js';
+import { giftGroups, lunarNewYearPageSlug } from './data/coupang-theme.js';
 import { budgetBands, exchangeGiftPageSlug } from './data/exchange-gifts.js';
 import { pickPages } from './data/pick-pages.js';
 import { dealsPageSlug, dealsPath, fetchDeals, renderDealsPage } from './lib/coupang-deals.js';
@@ -46,7 +46,7 @@ export default {
     const isCatalogClick = (fitsCategory || fitsDesk) && visibleOffers.has(`${id}:${platform}`) && placement === 'product_card';
     const isDealClick = page === dealsPageSlug && placement === 'deal_card' && platform === 'coupang' &&
       (await fetchDeals())?.products.some(product => product.id === id);
-    const isGiftClick = page === dealsPageSlug && platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
+    const isGiftClick = (page === dealsPageSlug || page === lunarNewYearPageSlug) && platform === 'coupang' && visibleOffers.has(`${id}:${platform}`) &&
       giftGroups.some(group => group.placement === placement && group.picks.some(pick => pick.id === id));
     const isDailyPick = page === dealsPageSlug && placement === dailyPickPlacement && platform === 'coupang' &&
       visibleOffers.has(`${id}:${platform}`);
