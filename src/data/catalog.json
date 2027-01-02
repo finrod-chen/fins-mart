@@ -3304,6 +3304,17 @@
       "image_url": "https://ads-partners.tw.coupang.com/image1/GE5UANJ7gt4s8IXKGH4-rloWlAIeojRCszLWUzYPkb4FzoTpMwR58UouS6O0_YPDCJi7fDLNwmwDzZFf8oIHRxRd5GoKf0TZqIMZHeDqF-SeN8GjFSVgSICrX2g707IeF4qr7AIGIF2WcwTgLj-GqD1pc5ypgeyAKmxIbLXVrP1L0f6ubwWQ3DeUBUR8nfSNMeFb-kjFkqwgz9dhfqJNetBFpfwr4NJfS88r6ExxLgl_sqKSYoIEpU0LlAEcEwdpMXnM8g42R-aZgECj7rsF8BBjr2d0Fv4NY40Mwzt0gxSzzdAAl7PZRuF-_dhDRT7gx5z1c7HgbVeGntjYJSRVATUSh5go",
       "suitable_for": "適合需要將 Type-C 介面筆電或手機畫面輸出至 HDMI 螢幕的使用者。",
       "avoid_if": "下單前核對您的裝置是否支援影音輸出，且轉接器須相容於 HDMI 接收端。"
+    },
+    {
+      "product_id": "coupang-765072796057677",
+      "name": "桌下集線器 電線收納架 免打孔理線槽",
+      "category": "home",
+      "source": "coupang_search",
+      "reviewed_at": "2027-01-02T01:00:15.675Z",
+      "topic": "desk-organization",
+      "image_url": "https://ads-partners.tw.coupang.com/image1/E4240sDtuSt_Aqi7E_kyJ4R69yXs7NS7KuH9rhiI6rasU5qt5H4BZo17g3MRMtrivM_evo1M_gETFC9t21PEbQLifLcq2ZLXO_1zKJAvlFQuOEs4i5kkeFRpF2UrGLXnMmGHKXwCQfacn8vv-jjRegSrEWNjrM6YidDS7qIKpOtTxqUf1Ith7QiZBmPyULIwPSu7pqPrQ09t_vHaayFu3lfKD0FKN54NAGZUa4LWpYOWAiffkeIBXR-ehuxOpJZ8Gt1MEnhmu2ECvpoCGUoRYOt-Jvcnpq3ThvCEYUCyyoGyxJlE1G0p-Qfi8U8RGMkTTNwt-bMTT81NJserD6YqgtK870EqDZ2cvDcXH-QbPwkbrf8qFg==",
+      "suitable_for": "適合希望免打孔整理桌面下電線，追求空間整潔的使用者。",
+      "avoid_if": "下單前核對桌面空間與電線粗細，確認此設計符合您的收納需求。"
     }
   ],
   "offers": [
@@ -6604,6 +6615,16 @@
       "product_id": "coupang-686461879615545",
       "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-7264f2b58faa551e&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D686461879615545%26itemId%3D686461879599161%26vendorItemId%3D686461879730218&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D686461879615545%26itemId%3D686461879599161%26vendorItemId%3D686461879730218%26traceid%3DV0-153-7264f2b58faa551e%26requestId%3D20270101140001733142162188%26token%3D31850C%257CGM%26pt%3D0%26slot%3D1&vtm_channel=open_search",
       "checked_at": "2027-01-01T06:00:15.304Z",
+      "availability": "unknown",
+      "source": "coupang_search"
+    },
+    {
+      "platform": "coupang",
+      "merchant_item_id": "765072796057677",
+      "variant_id": "unverified",
+      "product_id": "coupang-765072796057677",
+      "affiliate_url": "https://coupang.onelink.me/yowQ?pid=coupang_partners&c=AF5690718&is_retargeting=true&af_reengagement_window=7d&af_c_id=AF5690718&af_sub5=TWAFSDP&af_click_lookback=7d&af_sub4=V0-153-b708e6217c83a8b7&deep_link_value=coupang%3A%2F%2Fproduct%3FpId%3D765072796057677%26itemId%3D765072800366596%26vendorItemId%3D765072754098182&af_r=https%3A%2F%2Flink.tw.coupang.com%2Fre2%2FTWAFSDP%3Flptag%3DAF5690718%26pageKey%3D765072796057677%26itemId%3D765072800366596%26vendorItemId%3D765072754098182%26traceid%3DV0-153-b708e6217c83a8b7%26requestId%3D20270102090000243142164389%26token%3D31850C%257CGM%26pt%3D0%26slot%3D7&vtm_channel=open_search",
+      "checked_at": "2027-01-02T01:00:15.675Z",
       "availability": "unknown",
       "source": "coupang_search"
     }
